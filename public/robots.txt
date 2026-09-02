@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macebuildz.com/sitemap.xml

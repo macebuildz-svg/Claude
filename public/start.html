@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  MACE BUILDZ — "Start a Build" wizard. Standalone page, self-contained
+  (inline <style>/<script>, no shared bundle with index.html — same
+  no-build-step approach, just a second file). Design tokens, nav, and
+  footer are duplicated from index.html on purpose to keep both pages
+  independently deployable with zero missing-asset risk.
+
+  Contact routes are LIVE and real: macebuildz@gmail.com,
+  https://www.instagram.com/macebuildz/ — do not treat as placeholders.
+
+  FORM SUBMISSION — Netlify Forms, not mailto. #build-form POSTs directly
+  to Netlify via fetch (see the SUBMIT section in <script>), which forwards
+  it straight to whatever inbox is configured in the site's Notification
+  settings. The visitor never leaves the page or opens a mail client.
+
+  TWO ONE-TIME STEPS IN THE NETLIFY DASHBOARD — this file can't do either:
+    1. Site configuration → Forms → turn Form detection ON, then trigger a
+       new deploy. Netlify scans for forms at DEPLOY time, so if this page
+       was already live before detection was enabled, the existing deploy
+       was never scanned — a fresh deploy is required, not just flipping
+       the toggle.
+    2. Site configuration → Forms → Form notifications → add an email
+       notification pointed at macebuildz@gmail.com (or wherever
+       submissions should land). Without this step, submissions are
+       collected in the Netlify dashboard but nothing gets emailed.
+  Until both are done, submitting this form on the live site will fail
+  (404 from Netlify) since it isn't registered as a form yet.
+
+  STRIPE CONSULTATION PAYMENT LINK — LIVE, not a placeholder. Every
+  "Pay $75 & Book" button below points at a real Stripe Payment Link via
+  the CONSULT_LINK constant in the <script>. To change the price, product,
+  or link itself, edit it in the Stripe Dashboard under Payment Links —
+  this file has no API key and can't create or modify the link, only point
+  at it. If you generate a new link, update CONSULT_LINK here AND in
+  index.html.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFA">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K82MWVRFGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K82MWVRFGR');
+</script>
+
+<title>Start a Build — Get an Exact Scope &amp; Price | Mace Buildz</title>
+<meta name="description" content="Walk through five quick steps and get a written scope and price back, usually same day. Every project starts with a $75 consultation, paid upfront and non-refundable. Flat-rate builds from $700.">
+<meta name="author" content="Mace Buildz">
+<link rel="canonical" href="https://macebuildz.com/start.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mace Buildz">
+<meta property="og:title" content="Start a Build — Mace Buildz">
+<meta property="og:description" content="Tell us what you're building and get an exact scope and price back, usually same day. $75 consultation to start, non-refundable.">
+<meta property="og:url" content="https://macebuildz.com/start.html">
+<!-- og:image intentionally omitted — see index.html's head comment for why. -->
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Start a Build — Mace Buildz">
+<meta name="twitter:description" content="Five quick steps. A real scope and price back, usually same day.">
+
+<meta name="geo.region" content="US-NY">
+<meta name="geo.placename" content="Bronx, New York">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23FF8A00' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://macebuildz.com/start.html#webpage",
+      "url": "https://macebuildz.com/start.html",
+      "name": "Start a Build — Mace Buildz",
+      "description": "Walk through five quick steps and get a written scope and price back. Every project starts with a $75 consultation, paid upfront and non-refundable.",
+      "isPartOf": { "@id": "https://macebuildz.com/#business" },
+      "about": { "@id": "https://macebuildz.com/#business" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://macebuildz.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Start a Build", "item": "https://macebuildz.com/start.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   TOKENS + RESET — identical to index.html
+   ============================================================ */
+:root{
+  --bg:#FAFAFA;
+  --surface:#FFFFFF;
+  --surface-2:#F3F3F5;
+  --border:#E4E4E7;
+  --border-strong:#D4D4D8;
+  --text:#111113;
+  --muted:#52525B;
+  --muted-dim:#666670;
+  --accent:#B45309;
+  --accent-hover:#92400E;
+  --accent-soft:rgba(180,83,9,.08);
+  --cool:#3B82F6;
+  --cool-soft:rgba(59,130,246,.10);
+
+  --font-display:"Space Grotesk","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --max:1200px;
+  --nav-h:68px;
+  --r:14px;
+  --r-sm:8px;
+  --t:200ms ease;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+img,svg,canvas{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+.skip-link{
+  position:absolute;top:-100px;left:16px;z-index:200;
+  background:var(--accent);color:#FFFFFF;font-weight:600;
+  padding:10px 18px;border-radius:0 0 var(--r-sm) var(--r-sm);transition:top var(--t);
+}
+.skip-link:focus{top:0;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px;}
+.section{padding-block:64px;}
+.accent{color:var(--accent);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;
+}
+
+/* ============================================================
+   BUTTONS — identical to index.html
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-body);font-weight:600;font-size:15px;line-height:1;
+  padding:14px 24px;border-radius:var(--r-sm);border:1px solid transparent;
+  cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t),box-shadow var(--t);
+  white-space:nowrap;
+}
+.btn--primary{background:var(--accent);color:#FFFFFF;}
+.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.28);}
+.btn--primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--border-strong);}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.btn--sm{padding:10px 18px;font-size:14px;}
+.btn--block{width:100%;}
+
+/* ============================================================
+   NAV — identical to index.html, links point back to index.html
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);display:flex;align-items:center;
+  background:rgba(250,250,250,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:background var(--t),border-color var(--t);
+}
+.nav.is-stuck{background:var(--bg);border-bottom-color:var(--border);}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px;}
+.wordmark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;transition:opacity var(--t);}
+.wordmark:hover{opacity:.8;}
+.wordmark__mark{width:24px;height:24px;flex:none;border:1.5px solid var(--accent);border-radius:6px;display:grid;place-items:center;color:var(--accent);font-size:13px;line-height:1;}
+.nav__links{display:none;align-items:center;gap:4px;}
+.nav__link{font-size:14px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:var(--r-sm);transition:color var(--t),background var(--t);}
+.nav__link:hover{color:var(--text);background:var(--surface);}
+.nav__right{display:flex;align-items:center;gap:10px;}
+.nav__cta{display:none;}
+.hamburger{
+  width:42px;height:42px;flex:none;display:grid;place-items:center;
+  background:transparent;border:1px solid var(--border);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--t),background var(--t);
+}
+.hamburger:hover{border-color:var(--border-strong);background:var(--surface);}
+.hamburger span{display:block;width:17px;height:1.5px;background:var(--text);border-radius:2px;transition:transform var(--t),opacity var(--t);}
+.hamburger span + span{margin-top:4.5px;}
+body.menu-open .hamburger span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+body.menu-open .hamburger span:nth-child(2){opacity:0;}
+body.menu-open .hamburger span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+.mobile-menu{
+  position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--nav-h) + 24px) 28px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity var(--t),transform var(--t),visibility var(--t);
+}
+body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none;}
+body.menu-open{overflow:hidden;}
+.mobile-menu a{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(28px,8vw,38px);letter-spacing:-.03em;
+  padding-block:14px;border-bottom:1px solid var(--border);transition:color var(--t),padding-left var(--t);
+}
+.mobile-menu a:hover{color:var(--accent);padding-left:8px;}
+.mobile-menu .btn{margin-top:28px;}
+
+/* ============================================================
+   HERO-LITE — no 3D canvas; this page should load fast and stay focused
+   ============================================================ */
+.hero-lite{padding-top:calc(var(--nav-h) + 56px);padding-bottom:8px;border-bottom:1px solid var(--border);}
+.hero-lite h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-.03em;max-width:20ch;}
+.hero-lite__sub{color:var(--muted);font-size:clamp(15px,1.8vw,18px);max-width:62ch;margin-top:16px;}
+.hero-lite__foot{padding-bottom:48px;}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress{margin-top:40px;}
+.progress__track{position:relative;display:flex;justify-content:space-between;}
+.progress__line{
+  position:absolute;top:13px;left:20px;right:20px;height:2px;background:var(--border);z-index:0;
+}
+.progress__fill{
+  position:absolute;top:13px;left:20px;height:2px;background:var(--accent);z-index:1;
+  width:0%;transition:width 320ms ease;
+}
+.progress__step{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:0;flex:1;}
+.progress__step:disabled{cursor:default;}
+.progress__dot{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface);border:2px solid var(--border-strong);color:var(--muted-dim);
+  font-family:var(--font-display);font-weight:700;font-size:12px;
+  transition:background var(--t),border-color var(--t),color var(--t);
+}
+.progress__step.is-active .progress__dot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.progress__step.is-done .progress__dot{background:var(--accent);border-color:var(--accent);color:#FFFFFF;}
+.progress__label{font-size:11px;font-weight:600;color:var(--muted-dim);letter-spacing:.04em;text-align:center;display:none;}
+.progress__step.is-active .progress__label{color:var(--accent);}
+
+/* ============================================================
+   WIZARD
+   ============================================================ */
+.wizard{
+  margin-top:36px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 22px;
+}
+.wiz-step{display:none;}
+.wiz-step.is-active{display:block;}
+.wiz-step__head h2{font-size:clamp(21px,3vw,27px);}
+.wiz-step__head p{color:var(--muted);font-size:14.5px;margin-top:8px;}
+.wiz-sub{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dim);margin:22px 0 12px;}
+.wiz-sub:first-of-type{margin-top:24px;}
+
+.card-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px;}
+.pick-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:14px 16px;cursor:pointer;transition:border-color var(--t),background var(--t),transform var(--t);
+}
+.pick-card:hover{border-color:var(--border-strong);transform:translateY(-2px);}
+.pick-card.is-selected{border-color:var(--accent);background:var(--accent-soft);}
+.pick-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;}
+.pick-card__name{font-weight:600;font-size:14.5px;font-family:var(--font-display);letter-spacing:-.01em;}
+.pick-card__price{font-size:12.5px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.pick-card__tag{font-size:12.5px;color:var(--muted);}
+.pick-card__check{
+  width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border-strong);flex:none;
+  display:grid;place-items:center;transition:border-color var(--t),background var(--t);
+}
+.pick-card.is-selected .pick-card__check{border-color:var(--accent);background:var(--accent);}
+.pick-card__check svg{width:9px;height:9px;color:#FFFFFF;opacity:0;transition:opacity var(--t);}
+.pick-card.is-selected .pick-card__check svg{opacity:1;}
+.pick-card__row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;}
+
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--text);}
+.field .req{color:var(--accent);}
+.field input,.field textarea{
+  width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 14px;font-size:15px;transition:border-color var(--t),box-shadow var(--t);
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.15);}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted-dim);}
+.field.has-error input{border-color:#EF4444;}
+.field__err{display:none;font-size:12.5px;color:#B91C1C;margin-top:6px;}
+.field.has-error .field__err{display:block;}
+.field-row{display:grid;grid-template-columns:1fr;gap:0;}
+
+.summary{
+  margin-top:22px;padding:16px 18px;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-sm);
+}
+.summary h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dim);margin-bottom:10px;}
+.summary__row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:13.5px;border-bottom:1px solid var(--border);}
+.summary__row:last-child{border-bottom:0;}
+.summary__k{color:var(--muted);}
+.summary__v{font-weight:600;text-align:right;}
+
+.wiz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--border);}
+.wiz-nav__spacer{flex:1;}
+
+.wiz-success{display:none;text-align:center;padding:40px 10px;}
+.wiz-success.is-on{display:block;}
+.wiz-success__ico{
+  width:56px;height:56px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
+}
+.wiz-success__ico--ok{background:var(--accent-soft);border:1px solid rgba(180,83,9,.3);color:var(--accent);}
+.wiz-success__ico--err{display:none;background:rgba(185,28,28,.08);border:1px solid rgba(185,28,28,.3);color:#B91C1C;}
+.wiz-success h3{font-size:24px;}
+.wiz-success p{color:var(--muted);font-size:15px;margin-top:12px;max-width:46ch;margin-inline:auto;}
+.wiz-success__msg--err{display:none;}
+.wiz-success.is-error .wiz-success__ico--ok,
+.wiz-success.is-error .wiz-success__msg--ok{display:none;}
+.wiz-success.is-error .wiz-success__ico--err,
+.wiz-success.is-error h3.wiz-success__msg--err,
+.wiz-success.is-error p.wiz-success__msg--err{display:block;}
+.wiz-success.is-error .wiz-success__ico--err{display:grid;}
+.consult-cta{
+  margin-top:26px;padding:22px;border:1px solid rgba(180,83,9,.3);border-radius:var(--r);
+  background:linear-gradient(120deg,var(--surface),rgba(180,83,9,.06));text-align:left;
+}
+.consult-cta h4{font-size:17px;}
+.consult-cta p{color:var(--muted);font-size:13.5px;margin-top:6px;}
+.consult-cta .btn{margin-top:16px;}
+
+/* ============================================================
+   CONTACT PANEL — same pattern as index.html
+   ============================================================ */
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px 22px;margin-top:22px;}
+.contact-card h3{font-size:18px;}
+.contact-card > p{color:var(--muted);font-size:14px;margin-top:8px;}
+.contact-list{margin-top:18px;display:flex;flex-direction:column;gap:10px;}
+.contact-item{
+  display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--border);
+  border-radius:var(--r-sm);background:var(--bg);transition:border-color var(--t),transform var(--t);
+}
+.contact-item:hover{border-color:var(--accent);transform:translateX(3px);}
+.contact-item__ico{
+  width:36px;height:36px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(180,83,9,.2);
+}
+.contact-item__ico svg{width:16px;height:16px;}
+.contact-item__l{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-dim);font-weight:600;}
+.contact-item__v{font-size:15px;font-weight:600;margin-top:1px;word-break:break-word;}
+.fast{margin-top:16px;padding:14px;border:1px solid rgba(180,83,9,.25);border-radius:var(--r-sm);background:var(--accent-soft);font-size:13.5px;color:var(--text);line-height:1.6;}
+.fast b{color:var(--accent);}
+
+/* ============================================================
+   FOOTER — identical to index.html
+   ============================================================ */
+.footer{border-top:1px solid var(--border);background:var(--surface);padding-top:52px;margin-top:24px;}
+.footer__grid{display:grid;grid-template-columns:1fr;gap:34px;padding-bottom:40px;}
+.footer__tag{color:var(--muted);font-size:14px;margin-top:14px;max-width:32ch;}
+.footer__h{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dim);margin-bottom:14px;}
+.footer__links{display:flex;flex-direction:column;gap:9px;}
+.footer__links a{font-size:14.5px;color:var(--muted);transition:color var(--t);}
+.footer__links a:hover{color:var(--accent);}
+.socials{display:flex;gap:9px;margin-top:16px;}
+.social{width:38px;height:38px;border-radius:var(--r-sm);display:grid;place-items:center;border:1px solid var(--border);color:var(--muted);transition:border-color var(--t),color var(--t),background var(--t);}
+.social:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.social svg{width:17px;height:17px;}
+.footer__bar{border-top:1px solid var(--border);padding-block:22px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted-dim);}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 520ms ease,transform 520ms ease;}
+.reveal.is-in{opacity:1;transform:none;}
+
+/* ============================================================
+   BREAKPOINTS
+   ============================================================ */
+@media (min-width:560px){
+  .card-grid{grid-template-columns:1fr 1fr;}
+  .field-row{grid-template-columns:1fr 1fr;gap:0 16px;}
+}
+@media (min-width:640px){
+  .footer__bar{flex-direction:row;align-items:center;justify-content:space-between;}
+  .progress__label{display:block;}
+}
+@media (min-width:768px){
+  .section{padding-block:80px;}
+  .wizard{padding:36px 34px;}
+  .contact-card{padding:28px 24px;}
+  .footer__grid{grid-template-columns:1.5fr 1fr 1fr;}
+}
+@media (min-width:900px){
+  .card-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+@media (min-width:1024px){
+  .nav__links{display:flex;}
+  .nav__cta{display:inline-flex;}
+  .hamburger{display:none;}
+  .hero-lite{padding-top:calc(var(--nav-h) + 84px);}
+  .layout{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start;}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .reveal{opacity:1 !important;transform:none !important;}
+  .pick-card:hover,.btn--primary:hover{transform:none;}
+}
+</style>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"54874826132a3d16b363c93dae3870ab"})});</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="wordmark" href="index.html" aria-label="Mace Buildz — back to home">
+      <span class="wordmark__mark" aria-hidden="true">M</span>
+      Mace Buildz
+    </a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <a class="nav__link" href="index.html#work">Work</a>
+      <a class="nav__link" href="index.html#templates">Templates</a>
+      <a class="nav__link" href="index.html#pricing">Pricing</a>
+      <a class="nav__link" href="index.html#process">Process</a>
+      <a class="nav__link" href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--ghost btn--sm nav__cta" href="index.html">← Back to Site</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="index.html#work">Work</a>
+  <a href="index.html#templates">Templates</a>
+  <a href="index.html#pricing">Pricing</a>
+  <a href="index.html#process">Process</a>
+  <a href="index.html#faq">FAQ</a>
+  <a class="btn btn--ghost btn--block" href="index.html">← Back to Site</a>
+</div>
+
+<main id="main">
+<section class="hero-lite">
+  <div class="container">
+    <p class="eyebrow reveal">Get Started</p>
+    <h1 class="reveal">Tell us what you're building. <span class="accent">Get a real price back.</span></h1>
+    <p class="hero-lite__sub reveal">Five quick steps. You'll get an exact scope and a written price — usually the same day. Every project starts with a $75 consultation, paid upfront and non-refundable.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px;" id="wizard-section">
+  <div class="container">
+    <div class="layout">
+      <div>
+
+        <!-- ============ PROGRESS ============ -->
+        <div class="progress" aria-hidden="false">
+          <div class="progress__track" role="tablist" aria-label="Build request progress">
+            <div class="progress__line"></div>
+            <div class="progress__fill" id="progress-fill"></div>
+            <button type="button" class="progress__step is-active" data-step="0" id="pstep-0">
+              <span class="progress__dot">1</span><span class="progress__label">Project</span>
+            </button>
+            <button type="button" class="progress__step" data-step="1" id="pstep-1" disabled>
+              <span class="progress__dot">2</span><span class="progress__label">Situation</span>
+            </button>
+            <button type="button" class="progress__step" data-step="2" id="pstep-2" disabled>
+              <span class="progress__dot">3</span><span class="progress__label">Budget</span>
+            </button>
+            <button type="button" class="progress__step" data-step="3" id="pstep-3" disabled>
+              <span class="progress__dot">4</span><span class="progress__label">Details</span>
+            </button>
+            <button type="button" class="progress__step" data-step="4" id="pstep-4" disabled>
+              <span class="progress__dot">5</span><span class="progress__label">You</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============ WIZARD ============ -->
+        <div class="wizard reveal" id="wizard">
+        <form name="build-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="build-form">
+          <input type="hidden" name="form-name" value="build-request">
+          <input type="hidden" name="subject" id="hidden-subject" value="New build request">
+          <input type="hidden" name="looking" id="hidden-looking">
+          <input type="hidden" name="current" id="hidden-current">
+          <input type="hidden" name="timeline" id="hidden-timeline">
+          <input type="hidden" name="budget" id="hidden-budget">
+          <input type="hidden" name="source" id="hidden-source">
+          <p style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label>Leave this blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <!-- STEP 1 -->
+          <div class="wiz-step is-active" data-step="0">
+            <div class="wiz-step__head">
+              <h2 tabindex="-1">What are you looking for?</h2>
+              <p>Pick whichever's closest — we'll fine-tune it on the call.</p>
+            </div>
+            <div class="card-grid">
+              <button type="button" class="pick-card" data-field="looking" data-value="The One-Pager ($700)">
+                <span class="pick-card__row"><span class="pick-card__name">The One-Pager</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Single page, 3 days</span><span class="pick-card__price">$700</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="The Local Business Site ($900)">
+                <span class="pick-card__row"><span class="pick-card__name">Local Business Site</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Local SEO, 4–5 days</span><span class="pick-card__price">$900</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="The Portfolio ($1,200)">
+                <span class="pick-card__row"><span class="pick-card__name">The Portfolio</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Image-first, 5 days</span><span class="pick-card__price">$1,200</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Service Business Engine ($3,500)">
+                <span class="pick-card__row"><span class="pick-card__name">Service Business Engine</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Lead engine, 1–2 wks</span><span class="pick-card__price">$3,500</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Booking & Scheduling (quoted)">
+                <span class="pick-card__row"><span class="pick-card__name">Booking &amp; Scheduling</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Self-serve booking, 2–3 wks</span><span class="pick-card__price">Quoted</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Storefront ($5,000)">
+                <span class="pick-card__row"><span class="pick-card__name">The Storefront</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Full e-commerce, 3–4 wks</span><span class="pick-card__price">$5,000</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Regional Business Engine ($7,500)">
+                <span class="pick-card__row"><span class="pick-card__name">Regional Business Engine</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Multi-location, 2–3 wks</span><span class="pick-card__price">$7,500</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Redesign of my existing site">
+                <span class="pick-card__row"><span class="pick-card__name">Redesign my site</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">I'll send the URL</span></span>
+              </button>
+              <button type="button" class="pick-card" data-field="looking" data-value="Not sure yet">
+                <span class="pick-card__row"><span class="pick-card__name">Not sure yet</span><span class="pick-card__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="pick-card__top" style="margin-top:2px;"><span class="pick-card__tag">Help me figure it out</span></span>
+              </button>
+            </div>
+            <div class="wiz-nav">
+              <span class="wiz-nav__spacer"></span>
+              <button type="button" class="btn btn--primary" data-next>Next →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="wiz-step" data-step="1">
+            <div class="wiz-step__head">
+              <h2 tabindex="-1">Where are you starting from?</h2>
+              <p>Two quick ones.</p>
+            </div>
+            <p class="wiz-sub">Do you have a website now?</p>
+            <div class="card-grid">
+              <button type="button" class="pick-card" data-field="current" data-value="No, starting fresh"><span class="pick-card__row"><span class="pick-card__name">No, starting fresh</span></span></button>
+              <button type="button" class="pick-card" data-field="current" data-value="Yes, needs a rebuild"><span class="pick-card__row"><span class="pick-card__name">Yes, needs a rebuild</span></span></button>
+              <button type="button" class="pick-card" data-field="current" data-value="Yes, just needs updates"><span class="pick-card__row"><span class="pick-card__name">Yes, just needs updates</span></span></button>
+            </div>
+            <p class="wiz-sub">Timeline?</p>
+            <div class="card-grid">
+              <button type="button" class="pick-card" data-field="timeline" data-value="ASAP"><span class="pick-card__row"><span class="pick-card__name">ASAP</span></span></button>
+              <button type="button" class="pick-card" data-field="timeline" data-value="Within 2 weeks"><span class="pick-card__row"><span class="pick-card__name">Within 2 weeks</span></span></button>
+              <button type="button" class="pick-card" data-field="timeline" data-value="Within a month"><span class="pick-card__row"><span class="pick-card__name">Within a month</span></span></button>
+              <button type="button" class="pick-card" data-field="timeline" data-value="Just exploring"><span class="pick-card__row"><span class="pick-card__name">Just exploring</span></span></button>
+            </div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--ghost" data-back>← Back</button>
+              <span class="wiz-nav__spacer"></span>
+              <button type="button" class="btn btn--primary" data-next>Next →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="wiz-step" data-step="2">
+            <div class="wiz-step__head">
+              <h2 tabindex="-1">What's the budget?</h2>
+              <p>A real range helps us point you at the right build.</p>
+            </div>
+            <div class="card-grid">
+              <button type="button" class="pick-card" data-field="budget" data-value="$700–900"><span class="pick-card__row"><span class="pick-card__name">$700–900</span></span></button>
+              <button type="button" class="pick-card" data-field="budget" data-value="$900–1,500"><span class="pick-card__row"><span class="pick-card__name">$900–1,500</span></span></button>
+              <button type="button" class="pick-card" data-field="budget" data-value="$1,500–3,000"><span class="pick-card__row"><span class="pick-card__name">$1,500–3,000</span></span></button>
+              <button type="button" class="pick-card" data-field="budget" data-value="$3,000–5,000"><span class="pick-card__row"><span class="pick-card__name">$3,000–5,000</span></span></button>
+              <button type="button" class="pick-card" data-field="budget" data-value="$5,000+"><span class="pick-card__row"><span class="pick-card__name">$5,000+</span></span></button>
+              <button type="button" class="pick-card" data-field="budget" data-value="Not sure, tell me what it costs"><span class="pick-card__row"><span class="pick-card__name">Not sure — tell me</span></span></button>
+            </div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--ghost" data-back>← Back</button>
+              <span class="wiz-nav__spacer"></span>
+              <button type="button" class="btn btn--primary" data-next>Next →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="wiz-step" data-step="3">
+            <div class="wiz-step__head">
+              <h2 tabindex="-1">Tell us about it</h2>
+              <p>The more specific, the faster we can scope it.</p>
+            </div>
+            <div class="field">
+              <label for="f-biz">Business or project name</label>
+              <input type="text" id="f-biz" name="business" placeholder="e.g. Chams Delivery" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-about">What does your business do, and what do you want the site to accomplish?</label>
+              <textarea id="f-about" name="about" placeholder="Tell us about your customers and your goal for the site."></textarea>
+            </div>
+            <p class="wiz-sub">How did you find us?</p>
+            <div class="card-grid">
+              <button type="button" class="pick-card" data-field="source" data-value="Instagram"><span class="pick-card__row"><span class="pick-card__name">Instagram</span></span></button>
+              <button type="button" class="pick-card" data-field="source" data-value="TikTok"><span class="pick-card__row"><span class="pick-card__name">TikTok</span></span></button>
+              <button type="button" class="pick-card" data-field="source" data-value="Google"><span class="pick-card__row"><span class="pick-card__name">Google</span></span></button>
+              <button type="button" class="pick-card" data-field="source" data-value="Referral"><span class="pick-card__row"><span class="pick-card__name">Referral</span></span></button>
+              <button type="button" class="pick-card" data-field="source" data-value="Saw another site we built"><span class="pick-card__row"><span class="pick-card__name">Saw a site we built</span></span></button>
+              <button type="button" class="pick-card" data-field="source" data-value="Other"><span class="pick-card__row"><span class="pick-card__name">Other</span></span></button>
+            </div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--ghost" data-back>← Back</button>
+              <span class="wiz-nav__spacer"></span>
+              <button type="button" class="btn btn--primary" data-next>Next →</button>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="wiz-step" data-step="4">
+            <div class="wiz-step__head">
+              <h2 tabindex="-1">Almost there</h2>
+              <p>Where should we send your scope and price?</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="e-name">
+                <span class="field__err" id="e-name">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email" required aria-describedby="e-email">
+                <span class="field__err" id="e-email">Please enter a valid email address.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span style="color:var(--muted-dim);font-weight:400;">(optional)</span></label>
+              <input type="tel" id="f-phone" name="phone" placeholder="(347) 000-0000" autocomplete="tel">
+            </div>
+
+            <div class="summary" id="summary" aria-live="polite">
+              <h3>Your request so far</h3>
+              <div id="summary-rows"></div>
+            </div>
+
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--ghost" data-back>← Back</button>
+              <span class="wiz-nav__spacer"></span>
+              <button type="submit" class="btn btn--primary" id="submit-btn">Send It →</button>
+            </div>
+          </div>
+        </form>
+
+          <!-- SUCCESS / ERROR -->
+          <div class="wiz-success" id="wiz-success" role="status" aria-live="polite">
+            <div class="wiz-success__ico wiz-success__ico--ok" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="wiz-success__ico wiz-success__ico--err" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </div>
+
+            <h3 class="wiz-success__msg--ok">Got it — on its way</h3>
+            <p class="wiz-success__msg--ok">Your request just landed straight in our inbox. We'll get back to you with a real scope and price, usually the same day.</p>
+
+            <h3 class="wiz-success__msg--err">That didn't go through</h3>
+            <p class="wiz-success__msg--err">Something broke on the way — nothing sent. Email us directly at <a class="accent" href="mailto:macebuildz@gmail.com" style="font-weight:600;">macebuildz@gmail.com</a> and we'll get your details that way instead.</p>
+
+            <button type="button" class="btn btn--ghost btn--sm" id="wiz-reset" style="margin-top:22px;">Start a new request</button>
+
+            <div class="consult-cta wiz-success__msg--ok">
+              <h4>Next: reserve your consultation</h4>
+              <p>$75, paid upfront and non-refundable — it holds your time and pays for a real scope and price, whether or not we move forward.</p>
+              <a class="btn btn--primary" id="consult-link-1" href="#" target="_blank" rel="noopener noreferrer">Pay $75 &amp; Book →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CONTACT PANEL -->
+      <aside class="contact-card reveal">
+        <h3>Prefer to just talk?</h3>
+        <p>Skip the form. Say what you need and we'll tell you what it costs.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:macebuildz@gmail.com">
+            <span class="contact-item__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,6 12,13 22,6"/></svg>
+            </span>
+            <span><span class="contact-item__l">Email</span><span class="contact-item__v">macebuildz@gmail.com</span></span>
+          </a>
+          <a class="contact-item" href="https://www.instagram.com/macebuildz/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-item__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span><span class="contact-item__l">Instagram</span><span class="contact-item__v">@macebuildz</span></span>
+          </a>
+        </div>
+        <p class="fast"><b>Every project starts with a $75 consultation</b> — paid upfront, non-refundable, separate from the build cost. It buys real time and a real answer.</p>
+        <a class="btn btn--ghost btn--block" id="consult-link-2" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:14px;">Pay $75 &amp; Book →</a>
+      </aside>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="index.html">
+          <span class="wordmark__mark" aria-hidden="true">M</span>
+          Mace Buildz
+        </a>
+        <p class="footer__tag">Websites for people who need the phone to ring.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <div class="footer__h">Sections</div>
+        <div class="footer__links">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#templates">Templates</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#process">Process</a>
+          <a href="index.html#addons">Add-Ons</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="#wizard-section">Start a Build</a>
+        </div>
+      </nav>
+      <div>
+        <div class="footer__h">Contact</div>
+        <div class="footer__links">
+          <a href="mailto:macebuildz@gmail.com">macebuildz@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/macebuildz/" target="_blank" rel="noopener noreferrer" aria-label="Mace Buildz on Instagram (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social" href="mailto:macebuildz@gmail.com" aria-label="Email Mace Buildz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,6 12,13 22,6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>© 2026 Mace Buildz. All rights reserved.</span>
+      <span>Built by hand, not by template.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* $75 consultation Payment Link, created in the Stripe Dashboard.
+     Kept in sync with the same constant in index.html. */
+  var CONSULT_LINK = 'https://buy.stripe.com/3cI8wP3wv0BGgtcdii1Jm03';
+  $$('#consult-link-1, #consult-link-2').forEach(function (a) { a.href = CONSULT_LINK; });
+
+  /* ---------- NAV: stuck state + mobile menu ---------- */
+  var nav = $('#nav');
+  var onScroll = function () { nav.classList.toggle('is-stuck', window.scrollY > 60); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var burger = $('#hamburger');
+  var menu   = $('#mobile-menu');
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) { menu.removeAttribute('hidden'); }
+    else { window.setTimeout(function () { if (!document.body.classList.contains('menu-open')) menu.setAttribute('hidden', ''); }, 220); }
+  }
+  burger.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+  $$('#mobile-menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); burger.focus(); }
+  });
+
+  /* ---------- SCROLL REVEALS (hero + contact panel only) ---------- */
+  var reveals = $$('.reveal');
+  function revealAll() { reveals.forEach(function (el) { el.classList.add('is-in'); }); }
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var revObs = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        obs.unobserve(en.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { revObs.observe(el); });
+    window.setTimeout(function () { if (!document.querySelector('.reveal.is-in')) revealAll(); }, 1600);
+  }
+
+  /* ============================================================
+     WIZARD
+     ============================================================ */
+  // Card-select values live in hidden form inputs (#hidden-<field>), not a
+  // JS object — that's what makes them show up in the actual form
+  // submission Netlify collects, alongside the plain text fields.
+  var steps = $$('.wiz-step[data-step]');
+  var pSteps = $$('.progress__step');
+  var current = 0;
+  var furthest = 0;
+  var TOTAL = steps.length;
+
+  var LABELS = {
+    looking: 'Looking for', current: 'Website now', timeline: 'Timeline',
+    budget: 'Budget', source: 'Found us via'
+  };
+
+  // Card groups: click selects (radio behavior within the same data-field), stores value.
+  $$('.pick-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var field = card.dataset.field;
+      $$('.pick-card[data-field="' + field + '"]').forEach(function (c) { c.classList.remove('is-selected'); });
+      card.classList.add('is-selected');
+      var hidden = document.getElementById('hidden-' + field);
+      if (hidden) hidden.value = card.dataset.value;
+    });
+  });
+
+  function updateProgress() {
+    var pct = TOTAL > 1 ? (current / (TOTAL - 1)) * 100 : 0;
+    $('#progress-fill').style.width = pct + '%';
+    pSteps.forEach(function (b, i) {
+      b.classList.toggle('is-active', i === current);
+      b.classList.toggle('is-done', i < current);
+      b.disabled = i > furthest;
+    });
+  }
+
+  function fieldVal(k) {
+    var el = document.getElementById('hidden-' + k);
+    return el ? el.value : '';
+  }
+
+  function renderSummary() {
+    var rows = [];
+    ['looking','current','timeline','budget'].forEach(function (k) {
+      var v = fieldVal(k);
+      if (v) rows.push('<div class="summary__row"><span class="summary__k">' + LABELS[k] + '</span><span class="summary__v">' + v.replace(/</g,'&lt;') + '</span></div>');
+    });
+    var biz = $('#f-biz').value.trim();
+    if (biz) rows.push('<div class="summary__row"><span class="summary__k">Project</span><span class="summary__v">' + biz.replace(/</g,'&lt;') + '</span></div>');
+    var source = fieldVal('source');
+    if (source) rows.push('<div class="summary__row"><span class="summary__k">' + LABELS.source + '</span><span class="summary__v">' + source.replace(/</g,'&lt;') + '</span></div>');
+    $('#summary-rows').innerHTML = rows.length ? rows.join('') : '<div class="summary__row"><span class="summary__k">Nothing selected yet — that\'s fine, just fill in your name and email.</span></div>';
+  }
+
+  function goToStep(n) {
+    current = n;
+    if (n > furthest) furthest = n;
+    steps.forEach(function (s) { s.classList.toggle('is-active', +s.dataset.step === n); });
+    updateProgress();
+    if (n === 4) renderSummary();
+    var head = steps[n].querySelector('.wiz-step__head h2');
+    if (head) head.focus({ preventScroll: true });
+    var wiz = $('#wizard');
+    var rect = wiz.getBoundingClientRect();
+    if (rect.top < 0) wiz.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  $$('[data-next]').forEach(function (btn) { btn.addEventListener('click', function () { goToStep(Math.min(current + 1, TOTAL - 1)); }); });
+  $$('[data-back]').forEach(function (btn) { btn.addEventListener('click', function () { goToStep(Math.max(current - 1, 0)); }); });
+  pSteps.forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) goToStep(+b.dataset.step); }); });
+
+  /* ---------- SUBMIT ----------
+     Real Netlify Forms submission — POSTs directly to Netlify, which emails
+     it straight to the inbox configured in the site's Notification
+     settings. No mail client involved, nothing for the visitor to do after
+     clicking Send. See the file header for the two one-time Netlify
+     dashboard steps this requires (enable Forms, set the notification
+     email) — this code can't do either of those itself. */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var nameInput  = $('#f-name');
+  var emailInput = $('#f-email');
+  var buildForm  = $('#build-form');
+  var submitBtn  = $('#submit-btn');
+  function setError(input, on) { input.closest('.field').classList.toggle('has-error', on); input.setAttribute('aria-invalid', String(on)); }
+  nameInput.addEventListener('input',  function () { if (nameInput.value.trim()) setError(nameInput, false); });
+  emailInput.addEventListener('input', function () { if (EMAIL_RE.test(emailInput.value.trim())) setError(emailInput, false); });
+
+  function val(id) { var el = document.getElementById(id); return el && el.value.trim() ? el.value.trim() : '—'; }
+
+  function showResult(ok) {
+    $('.progress').style.display = 'none';
+    steps.forEach(function (s) { s.classList.remove('is-active'); });
+    var successEl = $('#wiz-success');
+    successEl.classList.toggle('is-error', !ok);
+    successEl.classList.add('is-on');
+    successEl.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  buildForm.addEventListener('submit', function (e) {
+    // Always block the native POST/page-reload — this page controls what
+    // happens next. Also guards against an Enter-key press on an earlier
+    // step trying to submit before the user has reached the last one.
+    e.preventDefault();
+    if (current !== TOTAL - 1) return;
+
+    var okName  = nameInput.value.trim().length > 0;
+    var okEmail = EMAIL_RE.test(emailInput.value.trim());
+    setError(nameInput, !okName);
+    setError(emailInput, !okEmail);
+    if (!okName)  { nameInput.focus();  return; }
+    if (!okEmail) { emailInput.focus(); return; }
+
+    $('#hidden-subject').value = 'New build request — ' + val('f-name') + (val('f-biz') !== '—' ? ' (' + val('f-biz') + ')' : '');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(buildForm)).toString()
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Netlify Forms responded ' + res.status);
+      showResult(true);
+    }).catch(function () {
+      showResult(false);
+    }).finally(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send It →';
+    });
+  });
+
+  $('#wiz-reset').addEventListener('click', function () {
+    $('#wiz-success').classList.remove('is-on', 'is-error');
+    $('.progress').style.display = '';
+    $$('.pick-card.is-selected').forEach(function (c) { c.classList.remove('is-selected'); });
+    $$('.field.has-error').forEach(function (f) { f.classList.remove('has-error'); });
+    ['f-biz','f-about','f-name','f-email','f-phone'].forEach(function (id) { $('#' + id).value = ''; });
+    ['looking','current','timeline','budget','source'].forEach(function (k) {
+      var el = document.getElementById('hidden-' + k);
+      if (el) el.value = '';
+    });
+    furthest = 0;
+    goToStep(0);
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

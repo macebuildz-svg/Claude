@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  MACE BUILDZ — two-file site (this page + start.html). No build step, no
+  framework, no bundler, no shared assets between the two — each file is
+  independently deployable. The "Start a Build" flow lives entirely on
+  start.html now (multi-step wizard); this page only links out to it.
+
+  LIVE CONTACT DETAILS — these are real, do not treat them as placeholders:
+    Email     macebuildz@gmail.com  (footer, mail icon, JSON-LD)
+    Instagram https://www.instagram.com/macebuildz/  (footer + JSON-LD sameAs)
+  No phone and no TikTok on the site — email and Instagram are the only routes.
+
+  DOMAIN: macebuildz.com is now LIVE and canonical — registered, Netlify DNS
+  connected, and confirmed serving this site (not a placeholder). Canonical
+  tags, og:url, and every schema @id across both pages point here. If the
+  domain ever changes again, update it in both index.html and start.html.
+
+  OG IMAGE: intentionally omitted (no og:image / twitter:image tag) on both
+  pages. No 1200x630 asset exists yet, and a tag pointing at a missing file
+  renders worse in link previews than no tag at all. Once real art exists,
+  add <meta property="og:image" content="<domain>/og-image.jpg"> (+ width/
+  height) and the matching twitter:image tag, and switch twitter:card back
+  to "summary_large_image" — on both pages.
+
+  STRIPE CONSULTATION PAYMENT LINK — LIVE, not a placeholder. The $75
+  consultation "Pay & Book" buttons on this page (pricing note, FAQ) point
+  at a real Stripe Payment Link via the CONSULT_LINK constant in the
+  <script> below. To change the price, product, or link itself, edit it in
+  the Stripe Dashboard under Payment Links — this file has no API key and
+  can't create or modify the link, only point at it. If you generate a new
+  link, update CONSULT_LINK here AND in start.html.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFA">
+<meta name="google-site-verification" content="WRJw86pp9As332x7Y4S_EzI0bukDtuc9AWLQCRNqQe4">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K82MWVRFGR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K82MWVRFGR');
+</script>
+
+<title>Mace Buildz — Websites That Bring The Work In | Bronx, NYC &amp; Remote</title>
+<meta name="description" content="Fast, clean, conversion-focused websites for small businesses and creatives. Flat rates from $700, live in 3–7 days, SEO built in. Bronx / NYC and remote.">
+<meta name="author" content="Mace Buildz">
+<link rel="canonical" href="https://macebuildz.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mace Buildz">
+<meta property="og:title" content="Mace Buildz — Websites That Bring The Work In">
+<meta property="og:description" content="We design and build complete sites for small businesses and creatives — structured for search, fast on mobile, and live in days, not months.">
+<meta property="og:url" content="https://macebuildz.com/">
+<!-- og:image intentionally omitted: no image asset exists yet. A missing tag
+     degrades gracefully to a text-only preview card; a tag pointing at a
+     404 can render as a broken-image icon on some platforms, which is worse.
+     Add og:image + twitter:image (1200x630) once real art exists. -->
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mace Buildz — Websites That Bring The Work In">
+<meta name="twitter:description" content="Flat-rate websites for small businesses and creatives. From $700. Live in 3–7 days. SEO built in.">
+
+<!-- Geo / local -->
+<meta name="geo.region" content="US-NY">
+<meta name="geo.placename" content="Bronx, New York">
+<meta name="keywords" content="web design Bronx, website builder NYC, small business website, local SEO Bronx, affordable web design, portfolio website designer">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23FF8A00' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://macebuildz.com/#business",
+      "name": "Mace Buildz",
+      "description": "Web design studio building fast, clean, conversion-focused websites for small local businesses and independent creatives.",
+      "url": "https://macebuildz.com/",
+      "email": "macebuildz@gmail.com",
+      "priceRange": "$75-$7500",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bronx",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.8448,
+        "longitude": -73.8648
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Bronx" },
+        { "@type": "City", "name": "New York" },
+        { "@type": "AdministrativeArea", "name": "Westchester County" },
+        { "@type": "Country", "name": "Remote / United States" }
+      ],
+      "sameAs": ["https://www.instagram.com/macebuildz/"],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultation" }, "price": "75", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The One-Pager" }, "price": "700", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Local Business Site" }, "price": "900", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Portfolio" }, "price": "1200", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Service Business Engine" }, "price": "3500", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Storefront" }, "price": "5000", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Regional Business Engine" }, "price": "7500", "priceCurrency": "USD" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://macebuildz.com/#service-webdesign",
+      "serviceType": "Website Design and Development",
+      "provider": { "@id": "https://macebuildz.com/#business" },
+      "areaServed": "Bronx, New York, Westchester, Connecticut, Remote",
+      "description": "Hand-coded marketing sites, portfolios, booking systems and storefronts with local SEO built in.",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "700",
+        "highPrice": "7500"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://macebuildz.com/#service-seo",
+      "serviceType": "Local SEO and Site Management",
+      "provider": { "@id": "https://macebuildz.com/#business" },
+      "description": "Ongoing site management from $120/mo and SEO management from $500/mo.",
+      "areaServed": "Bronx, New York, Westchester, Connecticut, Remote"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://macebuildz.com/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "How long does a site take?", "acceptedAnswer": { "@type": "Answer", "text": "Standard builds are 3–5 days from the point we have your content. Interactive builds run 1–4 weeks depending on scope. We give you a real date up front, not an estimate that slides." } },
+        { "@type": "Question", "name": "Do I need to have my content ready?", "acceptedAnswer": { "@type": "Answer", "text": "It helps, but no. If you don't have copy or photos, tell us — we can write the copy and work with stock or your existing social images." } },
+        { "@type": "Question", "name": "What if I don't like it?", "acceptedAnswer": { "@type": "Answer", "text": "Every build includes a revision round. We show you a live preview partway through so you're not seeing it for the first time at the end." } },
+        { "@type": "Question", "name": "Do I own the site?", "acceptedAnswer": { "@type": "Answer", "text": "Completely. You get the full source code, and it's connected to a domain in your name. There's no platform you're locked into and no monthly fee required to keep it up." } },
+        { "@type": "Question", "name": "What about hosting and the domain?", "acceptedAnswer": { "@type": "Answer", "text": "Those are separate and paid by you directly to the provider — typically $10–15/year for a domain and often free hosting for a static site. We don't mark those up, and we'll walk you through setting them up." } },
+        { "@type": "Question", "name": "Can you fix or redo the site I already have?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Send us the URL and we'll tell you honestly whether it needs a rebuild or just repairs." } },
+        { "@type": "Question", "name": "Do you do SEO?", "acceptedAnswer": { "@type": "Answer", "text": "Every build has SEO fundamentals in it — meta tags, schema, sitemap, clean semantic structure, mobile speed. Ongoing keyword and content work is a monthly add-on." } },
+        { "@type": "Question", "name": "Do you charge for the consultation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — $75, paid upfront before we book a time. It's non-refundable and separate from the build cost. It pays for real time: we review your business and hand you an exact scope and price in writing, whether or not you move forward." } },
+        { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "The $75 consultation is paid first, on its own. After that: standard builds are half up front, half at launch. Interactive builds are milestone-based, laid out in the quote before we start." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   1. TOKENS + RESET
+   ============================================================ */
+:root{
+  /* LIGHT THEME. Card surfaces sit brighter than the page (white-on-off-
+     white), the inverse of the old dark stack (surface lighter than bg). */
+  --bg:#FAFAFA;
+  --surface:#FFFFFF;
+  --surface-2:#F3F3F5;
+  --border:#E4E4E7;
+  --border-strong:#D4D4D8;
+  --text:#111113;
+  /* #52525B: 7.72:1 on --bg / 7.35:1 on --surface — matches the old
+     --muted's contrast ratio, just flipped for a light ground. */
+  --muted:#52525B;
+  /* #666670: 5.28:1 on --bg / 4.80:1 on --surface. Zinc-500 (#71717A) was
+     tried first and fails the --surface pairing at 4.39:1 — this token
+     carries real copy (pricing sub-labels, hosting note, footer bar). */
+  --muted-dim:#666670;
+  /* Amber-700, not the brand's original neon #FF8A00: FF8A00 measures only
+     2.36:1 as text/border against this light bg — fails AA outright. B45309
+     clears 4.82:1 on --bg / 5.03:1 on --surface, so one token now safely
+     covers every text, icon, border, and focus-ring use of "accent" in the
+     file. Fills that need a light-on-accent pairing (buttons, badges) use
+     #FFFFFF text instead of the old dark #0A0A0B — a mid-tone accent needs
+     light text on top, not dark. */
+  --accent:#B45309;
+  --accent-hover:#92400E;
+  --accent-soft:rgba(180,83,9,.08);
+  /* Kept vibrant (not darkened) — used only for the WebGL 3D card interiors,
+     which stay a dark "device screen" floating in the light card and are
+     canvas pixels, not CSS text subject to contrast rules. */
+  --cool:#3B82F6;
+  --cool-soft:rgba(59,130,246,.10);
+
+  --font-display:"Space Grotesk","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --max:1200px;
+  --nav-h:68px;
+  --r:14px;
+  --r-sm:8px;
+  --t:200ms ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 20px);
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg,canvas{display:block;max-width:100%;}
+img{height:auto;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.03em;
+  line-height:1.08;
+  margin:0;
+}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+
+/* Focus rings — visible, accent, never removed */
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.skip-link{
+  position:absolute;top:-100px;left:16px;z-index:200;
+  background:var(--accent);color:#FFFFFF;font-weight:600;
+  padding:10px 18px;border-radius:0 0 var(--r-sm) var(--r-sm);
+  transition:top var(--t);
+}
+.skip-link:focus{top:0;}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ============================================================
+   2. LAYOUT PRIMITIVES
+   ============================================================ */
+.container{
+  width:100%;
+  max-width:var(--max);
+  margin-inline:auto;
+  padding-inline:20px;
+}
+.section{padding-block:88px;}
+.section--tight{padding-block:64px;}
+.section-head{max-width:720px;margin-bottom:48px;}
+.section-head.center{margin-inline:auto;text-align:center;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-body);
+  font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:16px;
+}
+h2.h2{font-size:clamp(30px,4.6vw,46px);}
+.sub{color:var(--muted);font-size:17px;margin-top:16px;max-width:60ch;}
+.section-head.center .sub{margin-inline:auto;}
+.accent{color:var(--accent);}
+.hr{height:1px;background:var(--border);border:0;margin:0;}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-body);
+  font-weight:600;font-size:15px;line-height:1;
+  padding:14px 24px;
+  border-radius:var(--r-sm);
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:background var(--t),border-color var(--t),color var(--t),transform var(--t),box-shadow var(--t);
+  white-space:nowrap;
+}
+.btn--primary{background:var(--accent);color:#FFFFFF;}
+.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.28);}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--border-strong);}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.btn--sm{padding:10px 18px;font-size:14px;}
+.btn--block{width:100%;}
+
+/* ============================================================
+   4. NAV
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  background:rgba(250,250,250,.72);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:background var(--t),border-color var(--t);
+}
+.nav.is-stuck{background:var(--bg);border-bottom-color:var(--border);}
+.nav__inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px;
+}
+.wordmark{
+  font-family:var(--font-display);font-weight:700;
+  font-size:18px;letter-spacing:-.02em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:opacity var(--t);
+}
+.wordmark:hover{opacity:.8;}
+.wordmark__mark{
+  width:24px;height:24px;flex:none;
+  border:1.5px solid var(--accent);border-radius:6px;
+  display:grid;place-items:center;
+  color:var(--accent);font-size:13px;line-height:1;
+}
+.nav__links{display:none;align-items:center;gap:4px;}
+.nav__link{
+  position:relative;
+  font-size:14px;font-weight:500;color:var(--muted);
+  padding:8px 14px;border-radius:var(--r-sm);
+  transition:color var(--t),background var(--t);
+}
+.nav__link:hover{color:var(--text);background:var(--surface);}
+.nav__link.is-active{color:var(--accent);}
+.nav__right{display:flex;align-items:center;gap:10px;}
+.nav__cta{display:none;}
+
+.hamburger{
+  width:42px;height:42px;flex:none;
+  display:grid;place-items:center;
+  background:transparent;border:1px solid var(--border);border-radius:var(--r-sm);
+  cursor:pointer;transition:border-color var(--t),background var(--t);
+}
+.hamburger:hover{border-color:var(--border-strong);background:var(--surface);}
+.hamburger span{
+  display:block;width:17px;height:1.5px;background:var(--text);border-radius:2px;
+  transition:transform var(--t),opacity var(--t);
+}
+.hamburger span + span{margin-top:4.5px;}
+body.menu-open .hamburger span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+body.menu-open .hamburger span:nth-child(2){opacity:0;}
+body.menu-open .hamburger span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:99;
+  background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--nav-h) + 24px) 28px 40px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity var(--t),transform var(--t),visibility var(--t);
+}
+body.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none;}
+body.menu-open{overflow:hidden;}
+.mobile-menu a{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(28px,8vw,38px);letter-spacing:-.03em;
+  padding-block:14px;border-bottom:1px solid var(--border);
+  transition:color var(--t),padding-left var(--t);
+}
+.mobile-menu a:hover{color:var(--accent);padding-left:8px;}
+.mobile-menu .btn{margin-top:28px;}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding-top:calc(var(--nav-h) + 72px);
+  padding-bottom:80px;
+  border-bottom:1px solid var(--border);
+}
+#hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:.3;pointer-events:none;z-index:0;
+}
+.hero__fade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(1000px 520px at 50% 0%, rgba(180,83,9,.10), transparent 68%),
+    linear-gradient(180deg, transparent 45%, var(--bg) 100%);
+}
+.hero__grain{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero .container{position:relative;z-index:3;}
+
+.hero__tag{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;padding:7px 16px 7px 13px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  margin-bottom:26px;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 0 rgba(255,138,0,.55);
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,138,0,.5);}
+  70%{box-shadow:0 0 0 8px rgba(255,138,0,0);}
+  100%{box-shadow:0 0 0 0 rgba(255,138,0,0);}
+}
+.hero h1{
+  font-size:clamp(38px,7.6vw,74px);
+  font-weight:700;letter-spacing:-.035em;
+  max-width:16ch;
+}
+.hero__sub{
+  color:var(--muted);font-size:clamp(16px,2.1vw,19px);
+  max-width:58ch;margin-top:22px;
+}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  margin-top:60px;
+  background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;
+}
+.stat{background:var(--bg);padding:20px 18px;}
+.stat__n{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(22px,3.4vw,28px);letter-spacing:-.03em;color:var(--accent);
+}
+.stat__l{font-size:13px;color:var(--muted);margin-top:4px;}
+
+/* ============================================================
+   6. TRUST STRIP
+   ============================================================ */
+.trust{border-bottom:1px solid var(--border);background:var(--surface);}
+.trust__grid{
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+.trust__item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:22px 0;
+  border-bottom:1px solid var(--border);
+}
+.trust__item:last-child{border-bottom:0;}
+.trust__ico{
+  width:36px;height:36px;flex:none;border-radius:var(--r-sm);
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid rgba(255,138,0,.2);
+}
+.trust__ico svg{width:17px;height:17px;}
+.trust__t{font-weight:600;font-size:15px;font-family:var(--font-display);letter-spacing:-.01em;}
+.trust__d{font-size:14px;color:var(--muted);margin-top:2px;}
+
+/* ============================================================
+   7. WORK / CASE STUDIES
+   ============================================================ */
+.work__grid{display:grid;grid-template-columns:1fr;gap:28px;}
+.case{
+  display:flex;flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;
+  transition:transform var(--t),border-color var(--t),box-shadow var(--t);
+}
+.case:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+  box-shadow:0 16px 44px rgba(24,24,27,.12);
+}
+
+/* Browser chrome mockup */
+.mock{
+  padding:14px 14px 0;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border-bottom:1px solid var(--border);
+}
+.mock__win{
+  border:1px solid var(--border);
+  border-bottom:0;
+  border-radius:10px 10px 0 0;
+  overflow:hidden;
+  background:#FFFFFF;
+}
+.mock__bar{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;
+  background:#F4F4F6;
+  border-bottom:1px solid var(--border);
+}
+.mock__dots{display:flex;gap:5px;flex:none;}
+.mock__dots i{width:9px;height:9px;border-radius:50%;background:var(--border-strong);display:block;}
+.mock__url{
+  flex:1;min-width:0;
+  background:#FFFFFF;border:1px solid var(--border);border-radius:100px;
+  padding:4px 12px;
+  font-size:11px;color:var(--muted-dim);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.mock__view{
+  aspect-ratio:16/9;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:24px 26px;
+}
+.mock__view--courier{
+  background:
+    radial-gradient(520px 240px at 15% 0%, rgba(180,83,9,.20), transparent 62%),
+    linear-gradient(150deg,#FFF4E4 0%,#FBE7CC 48%,#F3D8AC 100%);
+}
+.mock__view--photo{
+  background:
+    radial-gradient(460px 300px at 82% 12%, rgba(255,255,255,.9), transparent 60%),
+    linear-gradient(135deg,#F6F6F7 0%,#E6E6E9 50%,#D6D6DA 100%);
+}
+.mock__view--urgentcare{
+  background:
+    radial-gradient(520px 240px at 85% 0%, rgba(220,38,38,.24), transparent 62%),
+    linear-gradient(150deg,#0B1F33 0%,#122A44 48%,#0A1826 100%);
+}
+.mock__view--urgentcare .mock__kicker,
+.mock__view--urgentcare .mock__h{color:#F3F6FA;}
+.mock__view--urgentcare .mock__bars i{background:rgba(243,246,250,.24);}
+.mock__view--urgentcare .mock__bars i:nth-child(1){background:#DC2626;}
+.mock__kicker{
+  position:relative;z-index:1;
+  font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(17,17,19,.58);
+}
+.mock__h{
+  position:relative;z-index:1;
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(19px,3.4vw,27px);letter-spacing:-.03em;
+  margin-top:8px;line-height:1.12;
+  color:var(--text);
+}
+.mock__bars{position:relative;z-index:1;display:flex;gap:6px;margin-top:16px;}
+.mock__bars i{height:7px;border-radius:100px;background:rgba(17,17,19,.16);display:block;}
+.mock__bars i:nth-child(1){width:56px;background:var(--accent);}
+.mock__bars i:nth-child(2){width:38px;}
+.mock__bars i:nth-child(3){width:24px;}
+.mock__view--photo .mock__bars i:nth-child(1){background:var(--text);}
+
+.case__body{padding:26px 24px 24px;display:flex;flex-direction:column;flex:1;}
+.tag{
+  display:inline-flex;align-self:flex-start;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--border);border-radius:100px;padding:4px 11px;
+  margin-bottom:14px;
+}
+.case__title{font-size:clamp(23px,3.2vw,29px);}
+.case__one{color:var(--accent);font-size:15px;font-weight:500;margin-top:8px;}
+.case__block{margin-top:20px;}
+.case__label{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-dim);margin-bottom:7px;
+}
+.case__text{color:var(--muted);font-size:14.5px;line-height:1.72;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.chip{
+  font-size:12px;font-weight:500;
+  border:1px solid var(--border);border-radius:100px;
+  padding:5px 11px;color:var(--muted);
+  background:var(--bg);
+  transition:border-color var(--t),color var(--t);
+}
+.chip--result{border-color:rgba(255,138,0,.28);color:var(--accent);background:var(--accent-soft);}
+.case:hover .chip{border-color:var(--border-strong);}
+.case__link{
+  margin-top:auto;padding-top:22px;
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  font-weight:600;font-size:14.5px;color:var(--text);
+  transition:color var(--t),gap var(--t);
+}
+.case__link:hover{color:var(--accent);gap:11px;}
+
+/* ============================================================
+   8. TEMPLATES (3D)
+   ============================================================ */
+.tpl__grid{display:grid;grid-template-columns:1fr;gap:22px;}
+.tpl{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:var(--r);
+  overflow:hidden;
+  transition:transform var(--t),border-color var(--t),box-shadow var(--t);
+}
+.tpl:hover{transform:translateY(-4px);border-color:var(--muted-dim);}
+.tpl--interactive{border-color:rgba(255,138,0,.42);}
+.tpl--interactive:hover{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px rgba(255,138,0,.18),0 18px 50px rgba(255,138,0,.13);
+}
+.tpl__badge{
+  position:absolute;top:12px;right:12px;z-index:3;
+  font-size:10px;font-weight:700;letter-spacing:.14em;
+  background:var(--accent);color:#FFFFFF;
+  border-radius:100px;padding:4px 10px;
+}
+.tpl__stage{
+  position:relative;
+  aspect-ratio:4/3;
+  background:radial-gradient(460px 320px at 50% 40%, #F8F8F9, #ECECEF 78%);
+  border-bottom:1px solid var(--border);
+  touch-action:pan-y;
+  cursor:grab;
+}
+.tpl__stage:active{cursor:grabbing;}
+.tpl__stage canvas{width:100%;height:100%;}
+.tpl__hint{
+  position:absolute;left:0;right:0;bottom:10px;
+  text-align:center;font-size:11px;color:var(--muted-dim);
+  letter-spacing:.06em;pointer-events:none;
+  opacity:0;transition:opacity var(--t);
+}
+.tpl:hover .tpl__hint{opacity:1;}
+
+/* Scan-line sweep on hover — pure CSS, no render cost */
+.tpl__stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 42%,rgba(180,83,9,.16) 50%,transparent 58%);
+  background-size:250% 250%;background-position:120% 120%;
+  opacity:0;transition:opacity 240ms ease;
+}
+.tpl:hover .tpl__stage::after{
+  opacity:1;background-position:-20% -20%;
+  transition:background-position 850ms ease,opacity 240ms ease;
+}
+
+/* HUD overlay — corner brackets + status readout, injected per card in JS */
+.tpl__hud{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity var(--t);}
+.tpl:hover .tpl__hud{opacity:1;}
+.tpl__corner{position:absolute;width:14px;height:14px;border:var(--accent) solid;opacity:.65;}
+.tpl__corner--tl{top:10px;left:10px;border-width:1.5px 0 0 1.5px;}
+.tpl__corner--tr{top:10px;right:10px;border-width:1.5px 1.5px 0 0;}
+.tpl__corner--bl{bottom:10px;left:10px;border-width:0 0 1.5px 1.5px;}
+.tpl__corner--br{bottom:10px;right:10px;border-width:0 1.5px 1.5px 0;}
+.tpl__readout{
+  position:absolute;top:10px;left:32px;
+  display:flex;align-items:center;gap:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);
+}
+.tpl__readout i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;animation:tplPulse 1.6s infinite;}
+@keyframes tplPulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+/* CSS fallback stack when WebGL is unavailable */
+.tpl__fallback{
+  position:absolute;inset:0;
+  display:none;place-items:center;
+  perspective:800px;
+}
+.tpl__stage.no-webgl .tpl__fallback{display:grid;}
+.fb{
+  width:58%;transform:rotateX(52deg) rotateZ(-38deg);
+  transform-style:preserve-3d;
+}
+.fb i{
+  display:block;width:100%;
+  border:1px solid var(--accent);
+  background:rgba(255,138,0,.06);
+  border-radius:3px;
+  margin-bottom:14px;
+}
+.fb i:nth-child(1){height:12px;}
+.fb i:nth-child(2){height:38px;border-color:var(--cool);background:rgba(59,130,246,.07);}
+.fb i:nth-child(3){height:26px;}
+.fb i:nth-child(4){height:16px;}
+.fb i:nth-child(5){height:10px;}
+
+.tpl__body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;}
+.tpl__top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.tpl__name{font-size:20px;}
+.tpl__price{
+  font-family:var(--font-display);font-weight:700;
+  font-size:20px;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;
+}
+.tpl__price--quote{font-size:14px;color:var(--accent);letter-spacing:0;}
+.tpl__tagline{color:var(--muted);font-size:14px;font-style:italic;margin-top:8px;}
+.tpl__list{margin-top:16px;display:flex;flex-direction:column;gap:7px;}
+.tpl__list li{
+  position:relative;padding-left:20px;
+  font-size:13.5px;color:var(--muted);line-height:1.55;
+}
+.tpl__list li::before{
+  content:"";position:absolute;left:2px;top:8px;
+  width:6px;height:6px;border-radius:1px;
+  background:var(--accent);opacity:.75;
+}
+.tpl__meta{
+  margin-top:auto;padding-top:18px;
+  border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:6px;
+  font-size:13px;color:var(--muted);
+}
+.tpl__meta b{color:var(--text);font-weight:600;}
+.tpl__cta{margin-top:16px;}
+
+/* ============================================================
+   9. PRICING
+   ============================================================ */
+.price__grid{display:grid;grid-template-columns:1fr;gap:22px;}
+.price-col{
+  display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 24px;
+}
+.price-col--quote{border-color:rgba(255,138,0,.35);}
+.price-col__h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.price-col__h h3{font-size:22px;}
+.price-col__range{font-size:13px;color:var(--muted);font-weight:500;}
+.price-col__intro{color:var(--muted);font-size:14.5px;margin-top:12px;}
+.price-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 0;border-bottom:1px solid var(--border);
+}
+.price-row:last-of-type{border-bottom:0;}
+.price-row__name{font-weight:600;font-size:15px;}
+.price-row__for{font-size:13px;color:var(--muted-dim);margin-top:2px;}
+.price-row__amt{
+  font-family:var(--font-display);font-weight:700;font-size:19px;
+  color:var(--accent);white-space:nowrap;
+}
+.included{
+  margin-top:20px;padding:18px;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);
+}
+.included h4{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-dim);font-family:var(--font-body);margin-bottom:12px;
+}
+.included li{
+  display:flex;gap:9px;align-items:flex-start;
+  font-size:14px;color:var(--muted);padding-block:5px;
+}
+.included li svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--accent);}
+.note{
+  font-size:13px;color:var(--muted-dim);
+  margin-top:14px;padding-left:12px;border-left:2px solid var(--border-strong);
+  line-height:1.6;
+}
+.mgmt{
+  margin-top:20px;padding:18px;
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(255,138,0,.05),transparent);
+}
+.mgmt h4{font-size:15px;margin-bottom:8px;}
+.mgmt p{font-size:13.5px;color:var(--muted);}
+.mgmt__rows{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.mgmt__pill{
+  border:1px solid var(--border);border-radius:100px;
+  padding:6px 13px;font-size:13px;background:var(--bg);
+}
+.mgmt__pill b{color:var(--accent);font-weight:600;}
+
+.callout{
+  margin-top:26px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+  padding:26px 24px;
+  border:1px solid var(--border);border-radius:var(--r);
+  background:linear-gradient(120deg,var(--surface),rgba(255,138,0,.05));
+}
+.callout h3{font-size:21px;}
+.callout p{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:52ch;}
+
+/* ============================================================
+   10. PROCESS
+   ============================================================ */
+.proc__grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.step{position:relative;background:var(--bg);padding:32px 24px;overflow:hidden;}
+.step__n{
+  position:absolute;top:-10px;right:6px;
+  font-family:var(--font-display);font-weight:700;font-size:96px;
+  line-height:1;color:var(--text);opacity:.05;pointer-events:none;
+  letter-spacing:-.06em;
+}
+.step__t{font-size:19px;position:relative;}
+.step__d{color:var(--muted);font-size:14.5px;margin-top:10px;position:relative;}
+
+/* ============================================================
+   11. ADD-ONS
+   ============================================================ */
+.addon__grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.addon{
+  display:flex;flex-direction:column;
+  border:1px solid var(--border);border-radius:var(--r);
+  background:var(--surface);padding:20px;
+  transition:border-color var(--t),transform var(--t);
+}
+.addon:hover{border-color:var(--border-strong);transform:translateY(-3px);}
+.addon__h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.addon__n{font-size:16px;font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;}
+.addon__p{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.addon__d{font-size:13.5px;color:var(--muted);margin-top:8px;}
+
+/* ============================================================
+   12. FAQ
+   ============================================================ */
+.faq{max-width:860px;margin-inline:auto;border-top:1px solid var(--border);}
+.faq__item{border-bottom:1px solid var(--border);}
+.faq__q{
+  width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  background:none;border:0;cursor:pointer;text-align:left;
+  padding:20px 4px;
+  font-family:var(--font-display);font-weight:700;font-size:16.5px;letter-spacing:-.02em;
+  transition:color var(--t);
+}
+.faq__q:hover{color:var(--accent);}
+.faq__ico{
+  position:relative;width:16px;height:16px;flex:none;margin-top:4px;
+  color:var(--accent);
+}
+.faq__ico::before,.faq__ico::after{
+  content:"";position:absolute;background:currentColor;border-radius:2px;
+  left:50%;top:50%;
+}
+.faq__ico::before{width:14px;height:1.5px;transform:translate(-50%,-50%);}
+.faq__ico::after{width:1.5px;height:14px;transform:translate(-50%,-50%);transition:transform var(--t),opacity var(--t);}
+.faq__q[aria-expanded="true"] .faq__ico::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+.faq__a{overflow:hidden;max-height:0;transition:max-height 260ms ease;}
+.faq__a p{color:var(--muted);font-size:15px;padding:0 40px 22px 4px;}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--border);background:var(--surface);padding-top:52px;}
+.footer__grid{display:grid;grid-template-columns:1fr;gap:34px;padding-bottom:40px;}
+.footer__tag{color:var(--muted);font-size:14px;margin-top:14px;max-width:32ch;}
+.footer__h{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-dim);margin-bottom:14px;
+}
+.footer__links{display:flex;flex-direction:column;gap:9px;}
+.footer__links a{font-size:14.5px;color:var(--muted);transition:color var(--t);}
+.footer__links a:hover{color:var(--accent);}
+.socials{display:flex;gap:9px;margin-top:16px;}
+.social{
+  width:38px;height:38px;border-radius:var(--r-sm);
+  display:grid;place-items:center;
+  border:1px solid var(--border);color:var(--muted);
+  transition:border-color var(--t),color var(--t),background var(--t);
+}
+.social:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.social svg{width:17px;height:17px;}
+.footer__bar{
+  border-top:1px solid var(--border);
+  padding-block:22px;
+  display:flex;flex-direction:column;gap:6px;
+  font-size:13px;color:var(--muted-dim);
+}
+
+/* ============================================================
+   15. SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 520ms ease,transform 520ms ease;will-change:opacity,transform;}
+.reveal.is-in{opacity:1;transform:none;}
+
+/* ============================================================
+   16. BREAKPOINTS
+   ============================================================ */
+@media (min-width:640px){
+  .stats{grid-template-columns:repeat(4,1fr);}
+  .field-row{grid-template-columns:1fr 1fr;gap:0 16px;}
+  .footer__bar{flex-direction:row;align-items:center;justify-content:space-between;}
+  .addon__grid{grid-template-columns:repeat(2,1fr);}
+  .mock__view{padding:28px 32px;}
+}
+@media (min-width:768px){
+  .section{padding-block:110px;}
+  .trust__grid{grid-template-columns:repeat(2,1fr);gap:0 32px;}
+  .tpl__grid{grid-template-columns:repeat(2,1fr);}
+  .price__grid{grid-template-columns:1fr 1fr;}
+  .proc__grid{grid-template-columns:repeat(2,1fr);}
+  .price-col,.form-card,.contact-card{padding:32px 28px;}
+  .case__body{padding:30px 28px 28px;}
+  .footer__grid{grid-template-columns:1.5fr 1fr 1fr;}
+}
+@media (min-width:1024px){
+  .nav__links{display:flex;}
+  .nav__cta{display:inline-flex;}
+  .hamburger{display:none;}
+  .hero{padding-top:calc(var(--nav-h) + 100px);padding-bottom:100px;}
+  .trust__grid{grid-template-columns:repeat(4,1fr);gap:0 28px;}
+  .trust__item{border-bottom:0;padding:28px 0;}
+  .work__grid{grid-template-columns:1fr 1fr;}
+  .work__grid > .case:last-child:nth-child(odd){grid-column:1 / -1;max-width:calc(50% - 14px);margin-inline:auto;}
+  .tpl__grid{grid-template-columns:repeat(3,1fr);}
+  .tpl__grid > .tpl:last-child:nth-child(3n+1){grid-column:1 / -1;max-width:calc((100% - 44px)/3);margin-inline:auto;}
+  .proc__grid{grid-template-columns:repeat(4,1fr);}
+  .addon__grid{grid-template-columns:repeat(4,1fr);}
+  .form__grid{grid-template-columns:1.55fr 1fr;gap:30px;}
+}
+
+/* ============================================================
+   17. REDUCED MOTION — kills all animation, keeps everything visible
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{opacity:1 !important;transform:none !important;}
+  .case:hover,.tpl:hover,.addon:hover,.btn--primary:hover{transform:none;}
+  #hero-canvas{display:none;}
+}
+</style>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"54874826132a3d16b363c93dae3870ab"})});</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="wordmark" href="#top" aria-label="Mace Buildz — back to top">
+      <span class="wordmark__mark" aria-hidden="true">M</span>
+      Mace Buildz
+    </a>
+
+    <nav class="nav__links" aria-label="Main navigation">
+      <a class="nav__link" href="#work">Work</a>
+      <a class="nav__link" href="#templates">Templates</a>
+      <a class="nav__link" href="#pricing">Pricing</a>
+      <a class="nav__link" href="#process">Process</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+      <a class="nav__link" href="bootcamp-course.html">Bootcamp</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--primary btn--sm nav__cta" href="start.html">Start a Build</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#work">Work</a>
+  <a href="#templates">Templates</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#process">Process</a>
+  <a href="#faq">FAQ</a>
+  <a href="bootcamp-course.html">Bootcamp</a>
+  <a class="btn btn--primary btn--block" href="start.html">Start a Build</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero__fade" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="container">
+    <p class="hero__tag reveal"><span class="dot" aria-hidden="true"></span>Taking new builds — Bronx / NYC &amp; remote</p>
+
+    <h1 class="reveal">Websites that <span class="accent">actually bring the work in.</span></h1>
+
+    <p class="hero__sub reveal">We design and build complete sites for small businesses and creatives — structured for search, fast on mobile, and live in days, not months.</p>
+
+    <div class="hero__ctas reveal">
+      <a class="btn btn--primary" href="#pricing">See Pricing →</a>
+      <a class="btn btn--ghost" href="#work">View Our Work</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__n">3+</div><div class="stat__l">Sites Live</div></div>
+      <div class="stat"><div class="stat__n">From $700</div><div class="stat__l">Flat Rate</div></div>
+      <div class="stat"><div class="stat__n">3–7 Days</div><div class="stat__l">Turnaround</div></div>
+      <div class="stat"><div class="stat__n">SEO</div><div class="stat__l">Built In</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST STRIP ==================== -->
+<section class="trust" aria-label="Why work with Mace Buildz">
+  <div class="container">
+    <div class="trust__grid">
+
+      <div class="trust__item">
+        <div class="trust__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div>
+          <div class="trust__t">Built, not assembled</div>
+          <div class="trust__d">Hand-coded, not a drag-and-drop export</div>
+        </div>
+      </div>
+
+      <div class="trust__item">
+        <div class="trust__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div>
+          <div class="trust__t">SEO from day one</div>
+          <div class="trust__d">Schema, meta, local keywords, sitemap</div>
+        </div>
+      </div>
+
+      <div class="trust__item">
+        <div class="trust__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+        </div>
+        <div>
+          <div class="trust__t">You own everything</div>
+          <div class="trust__d">Full code handoff, no lock-in</div>
+        </div>
+      </div>
+
+      <div class="trust__item">
+        <div class="trust__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        </div>
+        <div>
+          <div class="trust__t">Direct line</div>
+          <div class="trust__d">You talk to the team building it, not a support queue</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WORK ==================== -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Live Client Sites</p>
+      <h2 class="h2">Work We've Shipped</h2>
+      <p class="sub">Three real businesses. Three very different jobs.</p>
+    </div>
+
+    <div class="work__grid">
+
+      <!-- CASE 1 -->
+      <article class="case reveal">
+        <div class="mock">
+          <div class="mock__win">
+            <div class="mock__bar">
+              <div class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="mock__url">deliverybychamsllc.com</div>
+            </div>
+            <div class="mock__view mock__view--courier" role="img" aria-label="Preview of the Delivery By Chams LLC website — a same-day courier marketing site in warm orange and asphalt tones.">
+              <span class="mock__kicker">Same-Day Courier</span>
+              <div class="mock__h">Delivery By Chams</div>
+              <div class="mock__bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case__body">
+          <span class="tag">Local Service Business</span>
+          <h3 class="case__title">Delivery By Chams LLC</h3>
+          <p class="case__one">Same-day courier service serving the Bronx, Harlem, Westchester &amp; Connecticut.</p>
+
+          <div class="case__block">
+            <div class="case__label">The brief</div>
+            <p class="case__text">A local courier competing against national carriers needed to be findable the moment someone searched "same day delivery Bronx." No brand recognition, no ad budget — organic search and word of mouth were the whole strategy.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">What we built</div>
+            <p class="case__text">A full single-page marketing site with four dedicated service landing pages, a structured quote-request form with source attribution, geo-targeted local SEO (schema markup, geo meta tags, location keywords across the Bronx/Westchester/CT corridor), a customer testimonial section, an FAQ block written to capture long-tail search queries, and a complete Terms &amp; Conditions section.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Result</div>
+            <div class="chips">
+              <span class="chip chip--result">4 Service Landing Pages</span>
+              <span class="chip chip--result">Local SEO + Geo Schema</span>
+              <span class="chip chip--result">Lead Capture Form</span>
+              <span class="chip chip--result">Mobile-First</span>
+            </div>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Built with</div>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Schema.org</span>
+              <span class="chip">Local SEO</span>
+            </div>
+          </div>
+
+          <a class="case__link" href="https://deliverybychamsllc.com/" target="_blank" rel="noopener noreferrer">
+            Visit Live Site ↗<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CASE 2 -->
+      <article class="case reveal">
+        <div class="mock">
+          <div class="mock__win">
+            <div class="mock__bar">
+              <div class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="mock__url">new.express.adobe.com/webpage/sY9KW8hGJbBlg</div>
+            </div>
+            <div class="mock__view mock__view--photo" role="img" aria-label="Preview of the UNFAZEDREALITY photography portfolio — a high-contrast monochrome, image-first layout.">
+              <span class="mock__kicker">Photography</span>
+              <div class="mock__h">UNFAZEDREALITY</div>
+              <div class="mock__bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case__body">
+          <span class="tag">Photography Portfolio</span>
+          <h3 class="case__title">UNFAZEDREALITY</h3>
+          <p class="case__one">Visual portfolio for a photographer — the work up front, nothing in its way.</p>
+
+          <div class="case__block">
+            <div class="case__label">The brief</div>
+            <p class="case__text">A photographer needed a portfolio where the images carry the entire page. The goal was zero friction between someone landing and someone seeing the work — no splash screens, no heavy nav, no scroll traps.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">What we built</div>
+            <p class="case__text">An image-forward portfolio layout with full-bleed photography, a clean vertical scroll rhythm that lets each frame breathe, minimal typographic overlay so nothing competes with the images, and a direct contact path for booking inquiries. Built to load fast on mobile, since that's where most of the traffic comes from social.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Result</div>
+            <div class="chips">
+              <span class="chip chip--result">Image-First Layout</span>
+              <span class="chip chip--result">Full-Bleed Gallery</span>
+              <span class="chip chip--result">Mobile Optimized</span>
+              <span class="chip chip--result">Direct Booking Path</span>
+            </div>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Built with</div>
+            <div class="chips">
+              <span class="chip">Visual Design</span>
+              <span class="chip">Layout</span>
+              <span class="chip">Responsive</span>
+              <span class="chip">Portfolio UX</span>
+            </div>
+          </div>
+
+          <a class="case__link" href="https://new.express.adobe.com/webpage/sY9KW8hGJbBlg" target="_blank" rel="noopener noreferrer">
+            Visit Live Site ↗<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CASE 3 -->
+      <article class="case reveal">
+        <div class="mock">
+          <div class="mock__win">
+            <div class="mock__bar">
+              <div class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="mock__url">urgentcareofnj.com</div>
+            </div>
+            <div class="mock__view mock__view--urgentcare" role="img" aria-label="Preview of the Urgent Care of NJ website — a bilingual medical practice site in navy and red.">
+              <span class="mock__kicker">Urgent Care · Two Locations</span>
+              <div class="mock__h">Urgent Care of NJ</div>
+              <div class="mock__bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case__body">
+          <span class="tag">Healthcare / Medical Practice</span>
+          <h3 class="case__title">Urgent Care of NJ</h3>
+          <p class="case__one">Bilingual, physician-led walk-in care across two Edison, NJ locations.</p>
+
+          <div class="case__block">
+            <div class="case__label">The brief</div>
+            <p class="case__text">A two-location medical practice needed patients — often anxious, in a hurry, sometimes more comfortable in Spanish than English — to find hours, services, and a path to care in seconds. Trust carries more weight here than in almost any other local business: people are deciding where to bring a sick kid or an injured parent, right now.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">What we built</div>
+            <p class="case__text">A fully bilingual site with an English/Español toggle, live open-or-closed status and hours for both locations, a nine-line service catalog spanning everything from pediatric care to DOT and immigration physicals, a physician credibility section built around 20+ years of practice and five spoken languages, a direct insurance-acceptance list, and a scheduling flow kept separate from the walk-in path so neither gets in the other's way.</p>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Result</div>
+            <div class="chips">
+              <span class="chip chip--result">Bilingual (EN/ES)</span>
+              <span class="chip chip--result">9 Service Lines</span>
+              <span class="chip chip--result">Two Locations</span>
+              <span class="chip chip--result">Dedicated Scheduling Flow</span>
+            </div>
+          </div>
+
+          <div class="case__block">
+            <div class="case__label">Built with</div>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Responsive Design</span>
+            </div>
+          </div>
+
+          <a class="case__link" href="https://urgentcareofnj.com/" target="_blank" rel="noopener noreferrer">
+            Visit Live Site ↗<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== TEMPLATES (3D) ==================== -->
+<section class="section" id="templates">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Formats &amp; Templates</p>
+      <h2 class="h2">What We Can Build</h2>
+      <p class="sub">Rotate any card to see the structure. Standard builds are flat-rate. Interactive builds are quoted to the job.</p>
+    </div>
+
+    <div class="tpl__grid" id="tpl-grid">
+
+      <!-- 1 -->
+      <article class="tpl reveal">
+        <div class="tpl__stage" data-tpl="one-pager" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The One-Pager</h3>
+            <span class="tpl__price">$700 flat</span>
+          </div>
+          <p class="tpl__tagline">Single scrolling page. Everything above one fold and one scroll.</p>
+          <ul class="tpl__list">
+            <li>Hero + headline</li>
+            <li>About block</li>
+            <li>Services list</li>
+            <li>Contact section</li>
+            <li>Mobile responsive</li>
+            <li>Basic meta tags</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> freelancers, personal brands, "I just need something at my domain."</span>
+            <span><b>Delivery:</b> 3 days</span>
+          </div>
+          <a class="btn btn--ghost btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="tpl reveal">
+        <div class="tpl__stage" data-tpl="local" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Local Business Site</h3>
+            <span class="tpl__price">$900 flat</span>
+          </div>
+          <p class="tpl__tagline">Built to be found by people searching your service in your area.</p>
+          <ul class="tpl__list">
+            <li>Everything in the One-Pager</li>
+            <li>Services grid</li>
+            <li>Testimonials section</li>
+            <li>FAQ block</li>
+            <li>Google Maps embed</li>
+            <li>Local SEO meta + geo tags</li>
+            <li>Click-to-call bar on mobile</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> contractors, couriers, barbers, cleaners, food trucks, tradespeople.</span>
+            <span><b>Delivery:</b> 4–5 days</span>
+          </div>
+          <a class="btn btn--ghost btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="tpl reveal">
+        <div class="tpl__stage" data-tpl="portfolio" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Portfolio</h3>
+            <span class="tpl__price">$1,200 flat</span>
+          </div>
+          <p class="tpl__tagline">Image-first. The work does the talking.</p>
+          <ul class="tpl__list">
+            <li>Full-bleed gallery layout</li>
+            <li>Lightbox image viewer</li>
+            <li>Project / case detail sections</li>
+            <li>About + bio</li>
+            <li>Contact and booking form</li>
+            <li>Social links</li>
+            <li>Image compression + lazy loading</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> photographers, designers, artists, videographers, models.</span>
+            <span><b>Delivery:</b> 5 days</span>
+          </div>
+          <a class="btn btn--ghost btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="tpl tpl--interactive reveal">
+        <span class="tpl__badge">INTERACTIVE</span>
+        <div class="tpl__stage" data-tpl="engine" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Service Business Engine</h3>
+            <span class="tpl__price">$3,500 flat</span>
+          </div>
+          <p class="tpl__tagline">A lead machine, not a brochure. Fixed price, no scoping call required.</p>
+          <ul class="tpl__list">
+            <li>Everything in the Local Business Site</li>
+            <li>Multiple dedicated service landing pages, each independently SEO-targeted</li>
+            <li>Multi-step quote form with conditional logic</li>
+            <li>Lead source attribution tracking</li>
+            <li>Google Business Profile setup included</li>
+            <li>3 months of local rank tracking included</li>
+            <li>Schema.org structured data, XML sitemap, blog / updates section</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> plumbers, HVAC, electricians, couriers, movers, landscapers — any business that quotes jobs.</span>
+            <span><b>Delivery:</b> 1–2 weeks</span>
+          </div>
+          <a class="btn btn--primary btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="tpl tpl--interactive reveal">
+        <span class="tpl__badge">INTERACTIVE</span>
+        <div class="tpl__stage" data-tpl="booking" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Booking &amp; Scheduling Site</h3>
+            <span class="tpl__price tpl__price--quote">Request a Quote</span>
+          </div>
+          <p class="tpl__tagline">Customers book themselves. You stop playing phone tag.</p>
+          <ul class="tpl__list">
+            <li>Calendar availability view</li>
+            <li>Appointment booking flow</li>
+            <li>Automated confirmation emails</li>
+            <li>Service / duration selection</li>
+            <li>Deposit or payment collection at booking</li>
+            <li>Admin view of upcoming appointments</li>
+            <li>SMS / email reminders</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> barbers, salons, tattoo artists, photographers, consultants, personal trainers.</span>
+            <span><b>Delivery:</b> 2–3 weeks</span>
+          </div>
+          <a class="btn btn--primary btn--sm btn--block tpl__cta" href="start.html">Request a quote</a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="tpl tpl--interactive reveal">
+        <span class="tpl__badge">INTERACTIVE</span>
+        <div class="tpl__stage" data-tpl="storefront" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Storefront</h3>
+            <span class="tpl__price">$5,000 flat</span>
+          </div>
+          <p class="tpl__tagline">Sell products directly, no marketplace cut. Fixed price, no scoping call required.</p>
+          <ul class="tpl__list">
+            <li>Shopify integration and setup</li>
+            <li>Product catalog with variants</li>
+            <li>Cart, checkout, and payment processing</li>
+            <li>Inventory tracking</li>
+            <li>Order confirmation flow</li>
+            <li>Shipping / pickup options</li>
+            <li>Customer account area</li>
+            <li>Email automation setup (order &amp; abandoned-cart flows)</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> clothing brands, makers, food producers, anyone currently selling through DMs.</span>
+            <span><b>Delivery:</b> 3–4 weeks</span>
+          </div>
+          <a class="btn btn--primary btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="tpl tpl--interactive reveal">
+        <span class="tpl__badge">INTERACTIVE</span>
+        <div class="tpl__stage" data-tpl="regional" aria-hidden="true">
+          <div class="tpl__fallback"><div class="fb"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="tpl__hint">Drag to rotate</span>
+        </div>
+        <div class="tpl__body">
+          <div class="tpl__top">
+            <h3 class="tpl__name">The Regional Business Engine</h3>
+            <span class="tpl__price">$7,500 flat</span>
+          </div>
+          <p class="tpl__tagline">One brand, several locations, one search strategy that covers all of them.</p>
+          <ul class="tpl__list">
+            <li>10-page multi-location build</li>
+            <li>Dedicated landing page per location, independently SEO-targeted</li>
+            <li>Multi-market local SEO</li>
+            <li>Facebook &amp; Google paid ads account setup</li>
+            <li>3 months of monthly strategy calls included</li>
+            <li>Schema.org structured data, XML sitemap, blog / updates section</li>
+          </ul>
+          <div class="tpl__meta">
+            <span><b>Best for:</b> regional HVAC / plumbing chains, multi-location dental or medical practices, any brand operating in more than one market.</span>
+            <span><b>Delivery:</b> 2–3 weeks</span>
+          </div>
+          <a class="btn btn--primary btn--sm btn--block tpl__cta" href="start.html">Start this build</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== BOOTCAMP PREORDER ==================== -->
+<section class="section" id="bootcamp" style="background:var(--accent-soft);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">New — Preorder Now</p>
+      <h2 class="h2">Learn to do this yourself: the <span class="accent">Local SEO Bootcamp</span></h2>
+      <p class="sub">The exact local SEO process behind every site on this page — checklists, scripts, and templates included, not simplified for teaching. 12 lessons, 4 weeks. Doors open September 20, 2026 — preorder now to lock in $497.</p>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <a class="btn btn--primary" href="bootcamp-course.html">See the curriculum &amp; preorder</a>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== PRICING ==================== -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h2">Straightforward Pricing</h2>
+      <p class="sub">Flat rates on standard builds. No hourly billing, no scope games.</p>
+    </div>
+
+    <div class="price__grid">
+
+      <!-- LEFT -->
+      <div class="price-col reveal">
+        <div class="price-col__h">
+          <h3>Standard Builds</h3>
+          <span class="price-col__range">$700 – $1,200</span>
+        </div>
+        <p class="price-col__intro">One price, agreed before we start. You know the number and the date on day one.</p>
+
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">The One-Pager</div>
+            <div class="price-row__for">Freelancers &amp; personal brands · 3 days</div>
+          </div>
+          <div class="price-row__amt">$700</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">The Local Business Site</div>
+            <div class="price-row__for">Contractors, couriers, trades · 4–5 days</div>
+          </div>
+          <div class="price-row__amt">$900</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">The Portfolio</div>
+            <div class="price-row__for">Photographers &amp; creatives · 5 days</div>
+          </div>
+          <div class="price-row__amt">$1,200</div>
+        </div>
+
+        <div class="included">
+          <h4>Always included</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobile responsive</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Basic SEO setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Contact form</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>One round of revisions</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Full source code handoff</li>
+          </ul>
+        </div>
+
+        <p class="note">Domain registration and setup is an additional <b>$50 one-time</b> charge if you want us to handle it.</p>
+
+        <div class="mgmt">
+          <h4>Add Monthly Management</h4>
+          <p>Any standard build can be paired with ongoing support. Optional, month to month, cancel whenever.</p>
+          <div class="mgmt__rows">
+            <span class="mgmt__pill">Site Management <b>from $120/mo</b></span>
+            <span class="mgmt__pill">SEO Management <b>from $500/mo</b></span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;">Site Management covers updates, fixes, and uptime monitoring. SEO Management covers monthly keyword tracking, listing maintenance, and rank reporting.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="price-col price-col--quote reveal">
+        <div class="price-col__h">
+          <h3>Interactive Builds</h3>
+          <span class="price-col__range">$3,500 – $7,500</span>
+        </div>
+        <p class="price-col__intro">Three of these four are now fixed packages — real scope, real price, no scoping call required. Booking &amp; Scheduling stays quoted, because appointment and payment logic genuinely varies too much business to business to price sight-unseen.</p>
+
+        <div class="included">
+          <h4>Why Booking &amp; Scheduling is still quoted</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Deposit and payment rules differ by business</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Single-provider vs. multi-staff calendars aren't the same build</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Some need to sync an existing calendar system, some don't</li>
+          </ul>
+        </div>
+
+        <p class="note">The three fixed packages are exactly what's listed for them — no surprises, no scoping call. Booking &amp; Scheduling still gets a written quote upfront instead, and that price doesn't move unless the scope does.</p>
+
+        <div class="price-row" style="margin-top:8px;">
+          <div>
+            <div class="price-row__name">Service Business Engine</div>
+            <div class="price-row__for">1–2 weeks</div>
+          </div>
+          <div class="price-row__amt" style="font-size:14px;">$3,500</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">Booking &amp; Scheduling Site</div>
+            <div class="price-row__for">2–3 weeks</div>
+          </div>
+          <div class="price-row__amt" style="font-size:14px;">Quoted</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">The Storefront</div>
+            <div class="price-row__for">3–4 weeks</div>
+          </div>
+          <div class="price-row__amt" style="font-size:14px;">$5,000</div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="price-row__name">Regional Business Engine</div>
+            <div class="price-row__for">2–3 weeks</div>
+          </div>
+          <div class="price-row__amt" style="font-size:14px;">$7,500</div>
+        </div>
+
+        <div class="mgmt">
+          <h4>Add Monthly Management</h4>
+          <p>Any interactive build can be paired with ongoing support and fixes, or continuous keyword targeting and content optimization.</p>
+          <div class="mgmt__rows">
+            <span class="mgmt__pill">Site Management <b>from $120/mo</b></span>
+            <span class="mgmt__pill">SEO Management <b>from $500/mo</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note reveal" style="margin-top:26px;max-width:70ch;">
+      <b>Every project starts with a $75 consultation.</b> Paid upfront, non-refundable, and separate from the build cost. It buys real time — we review your business and hand you an exact scope and price in writing, whether or not you move forward.
+      <a class="accent" id="consult-link-1" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:600;display:inline-block;margin-top:6px;">Pay $75 &amp; Book →</a>
+    </p>
+
+    <p class="note reveal" style="margin-top:14px;max-width:70ch;">
+      <b>One more thing, so there are no surprises:</b> hosting and domain costs are separate and paid directly by you to your provider. We don't mark those up and we don't resell them. A domain typically runs $10–15 a year and static hosting is often free.
+    </p>
+
+    <div class="callout reveal">
+      <div>
+        <h3>Not sure which one you need?</h3>
+        <p>Tell us what your business does and what you want the site to accomplish. We'll tell you which build fits — and if a cheaper one does the job, we'll say so.</p>
+      </div>
+      <a class="btn btn--primary" href="start.html">Start a Build →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== PROCESS ==================== -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="h2">Process</h2>
+      <p class="sub">Four steps. One flat consultation fee, no proposal decks, no runaround.</p>
+    </div>
+
+    <div class="proc__grid reveal">
+      <div class="step">
+        <span class="step__n" aria-hidden="true">01</span>
+        <h3 class="step__t">Tell us what you need</h3>
+        <p class="step__d">A message with your business, your goal, and any site you currently have. Free, no obligation.</p>
+      </div>
+      <div class="step">
+        <span class="step__n" aria-hidden="true">02</span>
+        <h3 class="step__t">Book a $75 consultation</h3>
+        <p class="step__d">Paid upfront, non-refundable. In exchange you get real time and a real answer — the exact scope and the exact number, in writing.</p>
+      </div>
+      <div class="step">
+        <span class="step__n" aria-hidden="true">03</span>
+        <h3 class="step__t">We build it</h3>
+        <p class="step__d">You get a live preview link partway through, not just at the end. One round of revisions included.</p>
+      </div>
+      <div class="step">
+        <span class="step__n" aria-hidden="true">04</span>
+        <h3 class="step__t">It goes live and it's yours</h3>
+        <p class="step__d">Connected to your domain, full code handed over. No monthly lock-in unless you want ongoing management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== ADD-ONS ==================== -->
+<section class="section" id="addons">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Extras</p>
+      <h2 class="h2">Add-Ons</h2>
+      <p class="sub">Bolt these onto any build.</p>
+    </div>
+
+    <div class="addon__grid">
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Ongoing Site Management</span><span class="addon__p">from $120/mo</span></div>
+        <p class="addon__d">Updates, fixes, uptime monitoring, content changes.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">SEO Management</span><span class="addon__p">from $500/mo</span></div>
+        <p class="addon__d">Monthly keyword tracking, local listing maintenance, rank reporting.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Copywriting</span><span class="addon__p">Quoted</span></div>
+        <p class="addon__d">Headlines, service descriptions, and page copy written for search and conversion.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Logo &amp; Brand Kit</span><span class="addon__p">Quoted</span></div>
+        <p class="addon__d">Logo, color palette, and font system to match the site.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Social Media Setup</span><span class="addon__p">Quoted</span></div>
+        <p class="addon__d">Profile builds and branded templates that match the site.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Google Business Profile Setup</span><span class="addon__p">$70</span></div>
+        <p class="addon__d">The single highest-ROI thing a local business can do for search visibility.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Site Rescue / Redesign</span><span class="addon__p">Quoted</span></div>
+        <p class="addon__d">Rebuild of an existing slow, broken, or dated site.</p>
+      </div>
+      <div class="addon reveal">
+        <div class="addon__h"><span class="addon__n">Speed &amp; SEO Audit</span><span class="addon__p">$60</span></div>
+        <p class="addon__d">A written report on what's wrong with your current site and what to fix first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 class="h2">FAQ</h2>
+      <p class="sub">The things people ask before they hire us.</p>
+    </div>
+
+    <div class="faq reveal" id="faq-list">
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+          <span>How long does a site take?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <p>Standard builds are 3–5 days from the point we have your content. Interactive builds run 1–4 weeks depending on scope. We give you a real date up front, not an estimate that slides.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+          <span>Do I need to have my content ready?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <p>It helps, but no. If you don't have copy or photos, tell us — we can write the copy and work with stock or your existing social images.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+          <span>What if I don't like it?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <p>Every build includes a revision round. We show you a live preview partway through so you're not seeing it for the first time at the end.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+          <span>Do I own the site?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <p>Completely. You get the full source code, and it's connected to a domain in your name. There's no platform you're locked into and no monthly fee required to keep it up.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+          <span>What about hosting and the domain?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <p>Those are separate and paid by you directly to the provider — typically $10–15/year for a domain and often free hosting for a static site. We don't mark those up, and we'll walk you through setting them up.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+          <span>Can you fix or redo the site I already have?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+          <p>Yes. Send us the URL and we'll tell you honestly whether it needs a rebuild or just repairs.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+          <span>Do you do SEO?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+          <p>Every build has SEO fundamentals in it — meta tags, schema, sitemap, clean semantic structure, mobile speed. Ongoing keyword and content work is a monthly add-on.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
+          <span>Do you charge for the consultation?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-q8">
+          <p>Yes — $75, paid upfront before we book a time. It's non-refundable and separate from the build cost. It pays for real time: we review your business and hand you an exact scope and price in writing, whether or not you move forward. <a class="accent" id="consult-link-2" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:600;">Pay $75 &amp; Book →</a></p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">
+          <span>How do I pay?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a9" role="region" aria-labelledby="faq-q9">
+          <p>The $75 consultation is paid first, on its own. After that: standard builds are half up front, half at launch. Interactive builds are milestone-based, laid out in the quote before we start.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ==================== START TEASER ==================== -->
+<section class="section" id="start">
+  <div class="container">
+    <div class="callout reveal" style="flex-direction:column;align-items:flex-start;text-align:left;">
+      <div>
+        <p class="eyebrow">Get Started</p>
+        <h2 class="h2" style="font-size:clamp(28px,4.2vw,42px);">Ready to start a build?</h2>
+        <p class="sub" style="margin-top:14px;">Walk through five quick steps and get an exact scope and price back — usually the same day. Every project starts with a $75 consultation, paid upfront and non-refundable.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+        <a class="btn btn--primary" href="start.html">Start a Build →</a>
+        <a class="btn btn--ghost" href="mailto:macebuildz@gmail.com">Email Us Instead</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="wordmark" href="#top">
+          <span class="wordmark__mark" aria-hidden="true">M</span>
+          Mace Buildz
+        </a>
+        <p class="footer__tag">Websites for people who need the phone to ring.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <div class="footer__h">Sections</div>
+        <div class="footer__links">
+          <a href="#work">Work</a>
+          <a href="#templates">Templates</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#process">Process</a>
+          <a href="#addons">Add-Ons</a>
+          <a href="#faq">FAQ</a>
+          <a href="bootcamp-course.html">Bootcamp</a>
+          <a href="start.html">Start a Build</a>
+        </div>
+      </nav>
+
+      <div>
+        <div class="footer__h">Contact</div>
+        <div class="footer__links">
+          <a href="mailto:macebuildz@gmail.com">macebuildz@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.instagram.com/macebuildz/" target="_blank" rel="noopener noreferrer" aria-label="Mace Buildz on Instagram (opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social" href="mailto:macebuildz@gmail.com" aria-label="Email Mace Buildz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,6 12,13 22,6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <span>© 2026 Mace Buildz. All rights reserved.</span>
+      <span>Built by hand, not by template.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* $75 consultation Payment Link, created in the Stripe Dashboard.
+     Kept in sync with the same constant in start.html. */
+  var CONSULT_LINK = 'https://buy.stripe.com/3cI8wP3wv0BGgtcdii1Jm03';
+  $$('#consult-link-1, #consult-link-2').forEach(function (a) { a.href = CONSULT_LINK; });
+
+  /* ============================================================
+     NAV — stuck state, mobile overlay, active section
+     ============================================================ */
+  var nav = $('#nav');
+  var onScroll = function () {
+    nav.classList.toggle('is-stuck', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var burger = $('#hamburger');
+  var menu   = $('#mobile-menu');
+
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) { menu.removeAttribute('hidden'); }
+    else { window.setTimeout(function () { if (!document.body.classList.contains('menu-open')) menu.setAttribute('hidden', ''); }, 220); }
+  }
+  burger.addEventListener('click', function () {
+    setMenu(!document.body.classList.contains('menu-open'));
+  });
+  $$('#mobile-menu a').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+
+  // Highlight the nav link for whichever section is on screen.
+  var navLinks = $$('.nav__link');
+  var watched  = navLinks
+    .map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && watched.length) {
+    var visible = {};
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+      var current = null;
+      for (var i = 0; i < watched.length; i++) {
+        if (visible[watched[i].id]) { current = watched[i].id; break; }
+      }
+      navLinks.forEach(function (l) {
+        l.classList.toggle('is-active', l.getAttribute('href') === '#' + current);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    watched.forEach(function (s) { navObs.observe(s); });
+  }
+
+  /* ============================================================
+     SCROLL REVEALS
+     ============================================================ */
+  var reveals = $$('.reveal');
+  function revealAll() { reveals.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var revObs = new IntersectionObserver(function (entries, obs) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        window.setTimeout(function () { el.classList.add('is-in'); }, n * 80);
+        n++;
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { revObs.observe(el); });
+
+    // Failsafe: content must never be stuck at opacity 0. If the observer
+    // hasn't reported a single element by now — bfcache restore, throttled
+    // background tab, an engine that delivers entries late — show everything
+    // rather than serve what looks like a blank page.
+    window.setTimeout(function () {
+      if (!document.querySelector('.reveal.is-in')) revealAll();
+    }, 1600);
+  }
+
+  /* ============================================================
+     FAQ ACCORDION — one open at a time
+     ============================================================ */
+  var questions = $$('.faq__q');
+  function closeAll(except) {
+    questions.forEach(function (q) {
+      if (q === except) return;
+      q.setAttribute('aria-expanded', 'false');
+      q.nextElementSibling.style.maxHeight = '0px';
+    });
+  }
+  questions.forEach(function (q) {
+    var panel = q.nextElementSibling;
+    q.addEventListener('click', function () {
+      var open = q.getAttribute('aria-expanded') === 'true';
+      closeAll(q);
+      q.setAttribute('aria-expanded', String(!open));
+      panel.style.maxHeight = open ? '0px' : panel.scrollHeight + 'px';
+    });
+  });
+  // Keep an open panel correctly sized if the viewport reflows.
+  window.addEventListener('resize', function () {
+    questions.forEach(function (q) {
+      if (q.getAttribute('aria-expanded') === 'true') {
+        q.nextElementSibling.style.maxHeight = q.nextElementSibling.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ============================================================
+     THREE.JS — loaded on demand, never render-blocking
+     ============================================================ */
+  var threePromise = null;
+  function loadThree() {
+    if (threePromise) return threePromise;
+    threePromise = new Promise(function (resolve, reject) {
+      if (window.THREE) return resolve(window.THREE);
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.integrity = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+      s.crossOrigin = 'anonymous';
+      s.async = true;
+      s.onload  = function () { window.THREE ? resolve(window.THREE) : reject(new Error('THREE missing')); };
+      s.onerror = function () { reject(new Error('three.js failed to load')); };
+      document.head.appendChild(s);
+    });
+    return threePromise;
+  }
+
+  function hasWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (err) { return false; }
+  }
+
+  var WEBGL = hasWebGL();
+  var DPR   = Math.min(window.devicePixelRatio || 1, 2);
+
+  /* ---------- Hero: drifting wireframe floor ---------- */
+  function initHero() {
+    var canvas = $('#hero-canvas');
+    if (!canvas || REDUCED || !WEBGL) { if (canvas) canvas.style.display = 'none'; return; }
+
+    loadThree().then(function (THREE) {
+      var host = canvas.parentElement;
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(DPR);
+      renderer.setClearColor(0x000000, 0);
+
+      var scene  = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(58, 1, 0.1, 300);
+      camera.position.set(0, 2.6, 9);
+      camera.lookAt(0, 0, -22);
+
+      // Two identical grids leapfrogging each other = seamless infinite drift.
+      var CELL = 4, SPAN = 120;
+      var geo  = new THREE.PlaneGeometry(SPAN, SPAN, SPAN / CELL, SPAN / CELL);
+      var mat  = new THREE.LineBasicMaterial({ color: 0x3B82F6, transparent: true, opacity: 0.45 });
+      var tiles = [];
+      for (var i = 0; i < 2; i++) {
+        var t = new THREE.LineSegments(new THREE.WireframeGeometry(geo), mat);
+        t.rotation.x = -Math.PI / 2;
+        t.position.z = -SPAN * i;
+        scene.add(t);
+        tiles.push(t);
+      }
+
+      function size() {
+        var w = host.clientWidth, h = host.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      size();
+      window.addEventListener('resize', size, { passive: true });
+
+      var raf = null, running = false;
+      function frame() {
+        tiles.forEach(function (t) {
+          t.position.z += 0.045;
+          if (t.position.z > SPAN / 2) t.position.z -= SPAN * 2;
+        });
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(frame);
+      }
+      function start() { if (!running) { running = true; frame(); } }
+      function stop()  { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries[0].isIntersecting ? start() : stop();
+        }, { threshold: 0 }).observe(host);
+      } else {
+        start();
+      }
+      document.addEventListener('visibilitychange', function () {
+        document.hidden ? stop() : start();
+      });
+    }).catch(function () {
+      canvas.style.display = 'none';
+    });
+  }
+
+  /* ---------- Template cards: stacked-plane page mockups ---------- */
+
+  // Each plane = one page region. h drives its height, tint its fill.
+  // Light tints, not dark — these render on a light stage now, so every
+  // fill is a pale tint rather than a near-black block. edge falls back to
+  // ACCENT when unset (see below); the "hero" plane in most recipes gets an
+  // explicit blue edge as a highlight, per the brief's "cool accent for 3D
+  // highlights."
+  var RECIPES = {
+    'one-pager': {
+      planes: [
+        { h: 0.22, w: 2.5, tint: 0xF0F0F2 },
+        { h: 1.05, w: 2.5, tint: 0xFBEDD8, edge: 0x3B82F6 },
+        { h: 0.34, w: 2.5, tint: 0xF0F0F2 }
+      ]
+    },
+    'local': {
+      planes: [
+        { h: 0.20, w: 2.6, tint: 0xEFF3F8 },
+        { h: 0.92, w: 2.6, tint: 0xFCEEDD, edge: 0x3B82F6 },
+        { h: 0.58, w: 2.6, tint: 0xEFF3F8, grid: 3 },
+        { h: 0.26, w: 2.6, tint: 0xEAEAEE }
+      ]
+    },
+    'portfolio': {
+      planes: [
+        { h: 0.18, w: 2.3, tint: 0xF1F1F2 },
+        { h: 1.20, w: 2.7, tint: 0xE8E8EA, edge: 0x27272A },
+        { h: 0.52, w: 2.7, tint: 0xF1F1F2, grid: 3 },
+        { h: 0.22, w: 2.3, tint: 0xEAEAEC }
+      ]
+    },
+    'engine': {
+      planes: [
+        { h: 0.20, w: 2.6, tint: 0xFBEEE0 },
+        { h: 0.80, w: 2.6, tint: 0xFCE6C8, edge: 0x3B82F6 },
+        { h: 0.50, w: 2.6, tint: 0xF7E4CE, grid: 4 },
+        { h: 0.46, w: 2.6, tint: 0xF3DCC0, grid: 2 },
+        { h: 0.24, w: 2.6, tint: 0xEFE0CC }
+      ],
+      orbit: true
+    },
+    'booking': {
+      planes: [
+        { h: 0.20, w: 2.6, tint: 0xFBEEE0 },
+        { h: 0.66, w: 2.6, tint: 0xFCE6C8, edge: 0x3B82F6 },
+        { h: 0.74, w: 2.6, tint: 0xF7E4CE, grid: 5 },
+        { h: 0.40, w: 2.6, tint: 0xF3DCC0, grid: 2 },
+        { h: 0.24, w: 2.6, tint: 0xEFE0CC }
+      ],
+      orbit: true
+    },
+    'storefront': {
+      planes: [
+        { h: 0.20, w: 2.6, tint: 0xFBEEE0 },
+        { h: 0.58, w: 2.6, tint: 0xFCE6C8, edge: 0x3B82F6 },
+        { h: 0.62, w: 2.6, tint: 0xF7E4CE, grid: 3 },
+        { h: 0.62, w: 2.6, tint: 0xF7E4CE, grid: 3 },
+        { h: 0.24, w: 2.6, tint: 0xEFE0CC }
+      ],
+      orbit: true
+    },
+    'regional': {
+      planes: [
+        { h: 0.20, w: 2.6, tint: 0xFBEEE0 },
+        { h: 0.64, w: 2.6, tint: 0xFCE6C8, edge: 0x3B82F6 },
+        { h: 0.44, w: 2.6, tint: 0xF7E4CE, grid: 5 },
+        { h: 0.44, w: 2.6, tint: 0xF3DCC0, grid: 3 },
+        { h: 0.24, w: 2.6, tint: 0xEFE0CC }
+      ],
+      orbit: true
+    }
+  };
+
+  var ACCENT = 0xB45309;
+  var AUTO_SPIN = 0.003;
+
+  function buildCard(THREE, stage, recipe) {
+    var canvas = document.createElement('canvas');
+    stage.insertBefore(canvas, stage.firstChild);
+
+    // HUD overlay — corner brackets + a small "live" readout. Pure DOM,
+    // zero render cost; CSS handles the hover fade and pulse.
+    var hud = document.createElement('div');
+    hud.className = 'tpl__hud';
+    hud.innerHTML =
+      '<span class="tpl__corner tpl__corner--tl"></span>' +
+      '<span class="tpl__corner tpl__corner--tr"></span>' +
+      '<span class="tpl__corner tpl__corner--bl"></span>' +
+      '<span class="tpl__corner tpl__corner--br"></span>' +
+      '<span class="tpl__readout"><i aria-hidden="true"></i>' + (recipe.orbit ? 'LIVE.RENDER' : 'STACK.VIEW') + '</span>';
+    stage.appendChild(hud);
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(DPR);
+    renderer.setClearColor(0x000000, 0);
+
+    var scene  = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    var CAM_Y = 1.5, CAM_Z = 6.2;
+    camera.position.set(0, CAM_Y, CAM_Z);
+    camera.lookAt(0, 0, 0);
+
+    var group = new THREE.Group();
+    group.rotation.x = -0.34;
+    scene.add(group);
+
+    var planes = recipe.planes;
+    var GAP = 0.16;
+    var totalH = planes.reduce(function (a, p) { return a + p.h; }, 0) + GAP * (planes.length - 1);
+    var y = totalH / 2;
+    var zSpread = 0.13;
+    var zStart  = -((planes.length - 1) * zSpread) / 2;
+    var midIndex = (planes.length - 1) / 2;
+
+    // Per-plane object refs, so hovering can pull the stack apart along Z
+    // to reveal the layering — an "exploded view," like a CAD render.
+    var planeLayers = [];
+
+    planes.forEach(function (p, i) {
+      y -= p.h / 2;
+      var baseZ = zStart + i * zSpread;
+      var layer = { objs: [], baseZ: baseZ, dir: i - midIndex };
+
+      var box  = new THREE.BoxGeometry(p.w, p.h, 0.05);
+      var mesh = new THREE.Mesh(box, new THREE.MeshBasicMaterial({
+        color: p.tint, transparent: true, opacity: 0.92
+      }));
+      mesh.position.set(0, y, baseZ);
+
+      var edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(box),
+        new THREE.LineBasicMaterial({ color: p.edge || ACCENT, transparent: true, opacity: 0.85 })
+      );
+      edges.position.copy(mesh.position);
+
+      group.add(mesh, edges);
+      layer.objs.push(mesh, edges);
+
+      // Content-grid planes get little cards sitting proud of the surface.
+      if (p.grid) {
+        var cw   = (p.w - 0.28) / p.grid - 0.08;
+        var ch   = p.h * 0.52;
+        var cGeo = new THREE.BoxGeometry(cw, ch, 0.03);
+        for (var c = 0; c < p.grid; c++) {
+          var x = -p.w / 2 + 0.14 + cw / 2 + c * (cw + 0.08);
+          var cEdge = new THREE.LineSegments(
+            new THREE.EdgesGeometry(cGeo),
+            new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.45 })
+          );
+          cEdge.position.set(x, y, baseZ + 0.06);
+          group.add(cEdge);
+          layer.objs.push(cEdge);
+        }
+      }
+
+      planeLayers.push(layer);
+      y -= p.h / 2 + GAP;
+    });
+
+    // Faint ground grid beneath the stack — HUD/technical-drawing feel.
+    var floorY = -(totalH / 2 + 0.55);
+    var floorGeo = new THREE.PlaneGeometry(4.4, 4.4, 8, 8);
+    var floor = new THREE.LineSegments(
+      new THREE.WireframeGeometry(floorGeo),
+      new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.10 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = floorY;
+    group.add(floor);
+
+    // Interactive tier: a node orbiting the stack, with its path drawn in,
+    // plus a short fading comet trail for a sense of motion/energy.
+    var node = null, orbitAngle = 0, trail = [], trailHistory = [];
+    if (recipe.orbit) {
+      node = new THREE.Mesh(
+        new THREE.BoxGeometry(0.17, 0.17, 0.17),
+        new THREE.MeshBasicMaterial({ color: 0x3B82F6 })
+      );
+      var nodeEdge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.24, 0.24, 0.24)),
+        new THREE.LineBasicMaterial({ color: 0x1D4ED8, transparent: true, opacity: 0.9 })
+      );
+      node.add(nodeEdge);
+      group.add(node);
+
+      var ringPts = [];
+      for (var a = 0; a <= 64; a++) {
+        var th = (a / 64) * Math.PI * 2;
+        ringPts.push(new THREE.Vector3(Math.cos(th) * 1.85, 0, Math.sin(th) * 1.85));
+      }
+      var ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+      group.add(new THREE.Line(ringGeo, new THREE.LineBasicMaterial({
+        color: ACCENT, transparent: true, opacity: 0.35
+      })));
+
+      var TRAIL_N = 5;
+      for (var t = 0; t < TRAIL_N; t++) {
+        var ghost = new THREE.Mesh(
+          new THREE.BoxGeometry(0.1, 0.1, 0.1),
+          new THREE.MeshBasicMaterial({ color: 0x3B82F6, transparent: true, opacity: 0 })
+        );
+        group.add(ghost);
+        trail.push(ghost);
+      }
+    }
+
+    function size() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    size();
+
+    /* ---- pointer drag with inertia easing back to auto-spin ---- */
+    var dragging = false, lastX = 0, vel = AUTO_SPIN;
+    // Hover state drives the explode-apart and the camera parallax peek.
+    var hovering = false, explode = 0, camTX = 0, camTY = CAM_Y;
+
+    stage.addEventListener('pointerenter', function () { hovering = true; });
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      lastX = e.clientX;
+      vel = 0;
+      if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      var rect = stage.getBoundingClientRect();
+      var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      camTX = nx * 0.55;
+      camTY = CAM_Y - ny * 0.35;
+      if (!dragging) return;
+      var dx = e.clientX - lastX;
+      lastX = e.clientX;
+      group.rotation.y += dx * 0.008;
+      vel = dx * 0.008;
+    });
+    function release() { dragging = false; }
+    function leave() { dragging = false; hovering = false; camTX = 0; camTY = CAM_Y; }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('pointerleave', leave);
+
+    var raf = null, running = false;
+    function frame() {
+      if (!dragging) {
+        // Blend the throw velocity back toward the resting spin.
+        vel = vel * 0.92 + AUTO_SPIN * 0.08;
+        group.rotation.y += vel;
+      }
+
+      // Exploded view: ease each plane's Z toward its pulled-apart target.
+      explode += ((hovering ? 1 : 0) - explode) * 0.09;
+      if (explode > 0.001) {
+        planeLayers.forEach(function (layer) {
+          var z = layer.baseZ + layer.dir * 0.5 * explode;
+          layer.objs.forEach(function (o) { o.position.z = z; });
+        });
+      }
+
+      // Cursor parallax — camera drifts toward the pointer, always centered.
+      camera.position.x += (camTX - camera.position.x) * 0.08;
+      camera.position.y += (camTY - camera.position.y) * 0.08;
+      camera.lookAt(0, 0, 0);
+
+      if (node) {
+        orbitAngle += 0.014;
+        node.position.set(Math.cos(orbitAngle) * 1.85, Math.sin(orbitAngle * 1.6) * 0.5, Math.sin(orbitAngle) * 1.85);
+        node.rotation.x += 0.02;
+        node.rotation.y += 0.015;
+
+        trailHistory.unshift({ x: node.position.x, y: node.position.y, z: node.position.z });
+        if (trailHistory.length > trail.length * 3) trailHistory.pop();
+        trail.forEach(function (ghost, i) {
+          var h = trailHistory[(i + 1) * 3];
+          if (!h) { ghost.material.opacity = 0; return; }
+          ghost.position.set(h.x, h.y, h.z);
+          ghost.material.opacity = 0.32 * (1 - i / trail.length);
+          var s = 1 - i / trail.length * 0.6;
+          ghost.scale.set(s, s, s);
+        });
+      }
+
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(frame);
+    }
+
+    return {
+      start: function () { if (!running) { running = true; size(); frame(); } },
+      stop:  function () { running = false; if (raf) cancelAnimationFrame(raf); raf = null; },
+      size:  size,
+      still: function () { size(); renderer.render(scene, camera); }
+    };
+  }
+
+  function initTemplates() {
+    var stages = $$('.tpl__stage');
+    if (!stages.length) return;
+
+    if (!WEBGL) {
+      stages.forEach(function (s) { s.classList.add('no-webgl'); });
+      return;
+    }
+
+    var cards = [];
+
+    // Renderers are created the first time a card scrolls into view, and the
+    // loop is stopped the moment it scrolls out. Never six loops at once.
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var stage = en.target;
+
+        if (!en.isIntersecting) {
+          if (stage._card) stage._card.stop();
+          return;
+        }
+
+        if (stage._card) { stage._card.start(); return; }
+        if (stage._loading) return;
+        stage._loading = true;
+
+        loadThree().then(function (THREE) {
+          var recipe = RECIPES[stage.getAttribute('data-tpl')];
+          if (!recipe) return;
+          var card = buildCard(THREE, stage, recipe);
+          stage._card = card;
+          cards.push(card);
+          if (REDUCED) card.still();   // draw one frame, then leave it alone
+          else card.start();
+        }).catch(function () {
+          stage.classList.add('no-webgl');
+        });
+      });
+    }, { rootMargin: '160px 0px' });
+
+    stages.forEach(function (s) { obs.observe(s); });
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        cards.forEach(function (c) { c.size(); });
+      }, 150);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) cards.forEach(function (c) { c.stop(); });
+    });
+  }
+
+  // Kick the 3D off after first paint so it never competes with LCP.
+  function boot() { initHero(); initTemplates(); }
+  if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 1500 });
+  else window.setTimeout(boot, 400);
+})();
+</script>
+
+<script>
+(function () {
+  // Netlify Identity's confirmation/recovery/invite emails link back to the site's root
+  // URL, not /bootcamp-course.html — the widget has to be present here too so that link
+  // actually gets processed wherever it lands, then hands the visitor on to their bootcamp.
+  var identity = window.netlifyIdentity;
+  if (!identity) return;
+
+  var hash = window.location.hash || '';
+  var isAuthCallback = /confirmation_token=|recovery_token=|invite_token=/.test(hash);
+
+  identity.on('init', function (user) {
+    if (isAuthCallback && user) {
+      window.location.href = 'bootcamp-course.html';
+    }
+  });
+
+  identity.init();
+})();
+</script>
+
+</body>
+</html>
