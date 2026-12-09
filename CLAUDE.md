@@ -7,7 +7,9 @@ Hosted on Netlify. Contact email on the site: macebuildz@gmail.com.
 ## How the owner wants to work
 
 - **Claude does the code. Malachi approves changes and handles money.** Every change goes through a pull
-  request. Never push straight to `main`; `main` is production and deploys to macebuildz.com automatically.
+  request. Never push straight to the production branch: it deploys to macebuildz.com automatically.
+  The production (default) branch is currently `claude/mace-buildz-website-azandq`. If it gets renamed
+  to `main`, update this line and `.github/workflows/site-checks.yml`. Base every PR on the default branch.
 - Write PR descriptions in plain language (the owner isn't deeply technical). Fill in the PR template,
   and always say under **Needs Malachi** what only the owner can do (Stripe, Netlify dashboard, DNS,
   client sign-off, anything that costs money). Write "Nothing" if there's nothing.
@@ -62,14 +64,14 @@ node scripts/check-site.mjs          # broken internal links, SEO basics, sitema
 node scripts/check-site.mjs --live   # + live site, security headers, every external link
 ```
 
-Run the first one before opening any PR. It runs automatically on every PR (`.github/workflows/site-checks.yml`),
+Run the first one before opening any PR. It runs automatically on every PR and production push (`.github/workflows/site-checks.yml`),
 along with a compile check of the Functions. Errors fail the PR; warnings are advice.
 
 ## Automation
 
-- **Netlify** (linked to this repo): merge to `main` → production deploy. Every PR → deploy preview link
+- **Netlify** (linked to this repo): merge to the production branch → production deploy. Every PR → deploy preview link
   posted on the PR, so the owner can see the change before approving.
-- **Site checks** — every PR and push to `main`.
+- **Site checks** — every PR and every push to the production branch.
 - **Weekly health** — Mondays, checks the live site and opens an issue labelled `site-health` if
   anything broke; closes it again once the check passes.
 - **@claude** — writing `@claude <request>` in an issue or PR comment runs Claude in GitHub Actions

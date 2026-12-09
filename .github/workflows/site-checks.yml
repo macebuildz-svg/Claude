@@ -1,12 +1,14 @@
 name: Site checks
 
-# Runs on every pull request and every push to main.
+# Runs on every pull request and every push to the production branch.
 # Fails if a page has a broken internal link, is missing SEO basics
 # (title, description, canonical, one H1), or a Netlify Function has a syntax error.
 on:
   pull_request:
   push:
-    branches: [main]
+    # The production branch is currently claude/mace-buildz-website-azandq;
+    # "main" is listed too so nothing breaks if it's renamed later.
+    branches: [main, claude/mace-buildz-website-azandq]
   workflow_dispatch:
 
 permissions:
