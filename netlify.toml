@@ -1,5 +1,16 @@
+# Netlify reads this file on every deploy. Once the site is linked to GitHub:
+#   - a push/merge to the production branch deploys to macebuildz.com (production)
+#   - every pull request gets its own preview URL (deploy preview), posted on the PR
 [build]
   publish = "public"
+  # No build command: public/ is served as-is. Netlify still runs `npm install`
+  # because package.json exists, which the Functions need (@netlify/blobs).
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
+
+# Deploy previews are not indexed by Google (Netlify adds X-Robots-Tag: noindex
+# to preview URLs automatically), so they're safe to share with clients.
