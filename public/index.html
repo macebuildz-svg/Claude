@@ -48,8 +48,8 @@
   gtag('config', 'G-K82MWVRFGR');
 </script>
 
-<title>Mace Buildz — Websites That Bring The Work In | Bronx, NYC &amp; Remote</title>
-<meta name="description" content="Fast, clean, conversion-focused websites for small businesses and creatives. Flat rates from $700, live in 3–7 days, SEO built in. Bronx / NYC and remote.">
+<title>Mace Buildz — Small Business Websites, Anywhere in the US</title>
+<meta name="description" content="Fast, conversion-focused websites for small businesses and creatives anywhere in the US. Flat rates from $700, live in 3–7 days, SEO built in.">
 <meta name="author" content="Mace Buildz">
 <link rel="canonical" href="https://macebuildz.com/">
 
@@ -70,10 +70,9 @@
 <meta name="twitter:title" content="Mace Buildz — Websites That Bring The Work In">
 <meta name="twitter:description" content="Flat-rate websites for small businesses and creatives. From $700. Live in 3–7 days. SEO built in.">
 
-<!-- Geo / local -->
-<meta name="geo.region" content="US-NY">
-<meta name="geo.placename" content="Bronx, New York">
-<meta name="keywords" content="web design Bronx, website builder NYC, small business website, local SEO Bronx, affordable web design, portfolio website designer">
+<!-- Nationwide: the studio is based in the Bronx, but clients can be anywhere in the US.
+     No geo.* tags on purpose: they'd tie the site to one city. -->
+<meta name="keywords" content="small business web design, affordable website designer USA, local SEO for small business, remote web designer, flat rate website, portfolio website designer, web design Bronx NYC">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +90,7 @@
       "@type": "LocalBusiness",
       "@id": "https://macebuildz.com/#business",
       "name": "Mace Buildz",
-      "description": "Web design studio building fast, clean, conversion-focused websites for small local businesses and independent creatives.",
+      "description": "Web design studio based in the Bronx, NY, building fast, clean, conversion-focused websites for small businesses and independent creatives anywhere in the United States.",
       "url": "https://macebuildz.com/",
       "email": "macebuildz@gmail.com",
       "priceRange": "$75-$7500",
@@ -106,12 +105,7 @@
         "latitude": 40.8448,
         "longitude": -73.8648
       },
-      "areaServed": [
-        { "@type": "City", "name": "Bronx" },
-        { "@type": "City", "name": "New York" },
-        { "@type": "AdministrativeArea", "name": "Westchester County" },
-        { "@type": "Country", "name": "Remote / United States" }
-      ],
+      "areaServed": { "@type": "Country", "name": "United States" },
       "sameAs": ["https://www.instagram.com/macebuildz/"],
       "makesOffer": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultation" }, "price": "75", "priceCurrency": "USD" },
@@ -128,7 +122,7 @@
       "@id": "https://macebuildz.com/#service-webdesign",
       "serviceType": "Website Design and Development",
       "provider": { "@id": "https://macebuildz.com/#business" },
-      "areaServed": "Bronx, New York, Westchester, Connecticut, Remote",
+      "areaServed": { "@type": "Country", "name": "United States" },
       "description": "Hand-coded marketing sites, portfolios, booking systems and storefronts with local SEO built in.",
       "offers": {
         "@type": "AggregateOffer",
@@ -143,12 +137,13 @@
       "serviceType": "Local SEO and Site Management",
       "provider": { "@id": "https://macebuildz.com/#business" },
       "description": "Ongoing site management from $120/mo and SEO management from $500/mo.",
-      "areaServed": "Bronx, New York, Westchester, Connecticut, Remote"
+      "areaServed": { "@type": "Country", "name": "United States" }
     },
     {
       "@type": "FAQPage",
       "@id": "https://macebuildz.com/#faq",
       "mainEntity": [
+        { "@type": "Question", "name": "Do you work with businesses outside New York?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We work with small businesses anywhere in the US. The whole process is remote: a video or phone consultation, a live preview link you can check from your phone, and messages whenever you need us. The local SEO is built around your city and service area, not ours." } },
         { "@type": "Question", "name": "How long does a site take?", "acceptedAnswer": { "@type": "Answer", "text": "Standard builds are 3–5 days from the point we have your content. Interactive builds run 1–4 weeks depending on scope. We give you a real date up front, not an estimate that slides." } },
         { "@type": "Question", "name": "Do I need to have my content ready?", "acceptedAnswer": { "@type": "Answer", "text": "It helps, but no. If you don't have copy or photos, tell us — we can write the copy and work with stock or your existing social images." } },
         { "@type": "Question", "name": "What if I don't like it?", "acceptedAnswer": { "@type": "Answer", "text": "Every build includes a revision round. We show you a live preview partway through so you're not seeing it for the first time at the end." } },
@@ -908,6 +903,7 @@ body.menu-open{overflow:hidden;}
   .tpl__grid{grid-template-columns:repeat(2,1fr);}
   .price__grid{grid-template-columns:1fr 1fr;}
   .proc__grid{grid-template-columns:repeat(2,1fr);}
+  .proc__grid--3{grid-template-columns:1fr;}
   .price-col,.form-card,.contact-card{padding:32px 28px;}
   .case__body{padding:30px 28px 28px;}
   .footer__grid{grid-template-columns:1.5fr 1fr 1fr;}
@@ -924,6 +920,7 @@ body.menu-open{overflow:hidden;}
   .tpl__grid{grid-template-columns:repeat(3,1fr);}
   .tpl__grid > .tpl:last-child:nth-child(3n+1){grid-column:1 / -1;max-width:calc((100% - 44px)/3);margin-inline:auto;}
   .proc__grid{grid-template-columns:repeat(4,1fr);}
+  .proc__grid--3{grid-template-columns:repeat(3,1fr);}
   .addon__grid{grid-template-columns:repeat(4,1fr);}
   .form__grid{grid-template-columns:1.55fr 1fr;gap:30px;}
 }
@@ -995,7 +992,7 @@ body.menu-open{overflow:hidden;}
   <div class="hero__grain" aria-hidden="true"></div>
 
   <div class="container">
-    <p class="hero__tag reveal"><span class="dot" aria-hidden="true"></span>Taking new builds — Bronx / NYC &amp; remote</p>
+    <p class="hero__tag reveal"><span class="dot" aria-hidden="true"></span>Taking new builds — clients anywhere in the US</p>
 
     <h1 class="reveal">Websites that <span class="accent">actually bring the work in.</span></h1>
 
@@ -1036,7 +1033,7 @@ body.menu-open{overflow:hidden;}
         </div>
         <div>
           <div class="trust__t">SEO from day one</div>
-          <div class="trust__d">Schema, meta, local keywords, sitemap</div>
+          <div class="trust__d">Schema, meta, sitemap, keywords for your city</div>
         </div>
       </div>
 
@@ -1056,13 +1053,41 @@ body.menu-open{overflow:hidden;}
         </div>
         <div>
           <div class="trust__t">Direct line</div>
-          <div class="trust__d">You talk to the team building it, not a support queue</div>
+          <div class="trust__d">You talk to the person building it, by call, video or email</div>
         </div>
       </div>
 
     </div>
   </div>
 </section>
+
+<!-- ==================== NATIONWIDE ==================== -->
+<section class="section" id="nationwide" aria-labelledby="nationwide-h">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Anywhere in the US</p>
+      <h2 class="h2" id="nationwide-h">Wherever your business is, <span class="accent">we build for your market.</span></h2>
+      <p class="sub">Based in the Bronx, working with small businesses in every state. Same flat rates, same turnaround, no matter where you are.</p>
+    </div>
+
+    <div class="proc__grid proc__grid--3 reveal">
+      <div class="step">
+        <h3 class="step__t">Fully remote, start to finish</h3>
+        <p class="step__d">Consultation by video or phone, a live preview link you can check from your phone, and a direct line to the person building your site. No office visit needed.</p>
+      </div>
+      <div class="step">
+        <h3 class="step__t">SEO for your city, not ours</h3>
+        <p class="step__d">Schema, keywords and service-area pages built around where your customers actually search, whether that's Phoenix, Atlanta or a town of 5,000.</p>
+      </div>
+      <div class="step">
+        <h3 class="step__t">One price, every state</h3>
+        <p class="step__d">Flat rates from $700 wherever you're located. Time zones aren't a problem: we schedule around yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
 
 <!-- ==================== WORK ==================== -->
 <section class="section" id="work">
@@ -1719,12 +1744,12 @@ body.menu-open{overflow:hidden;}
       <div class="step">
         <span class="step__n" aria-hidden="true">01</span>
         <h3 class="step__t">Tell us what you need</h3>
-        <p class="step__d">A message with your business, your goal, and any site you currently have. Free, no obligation.</p>
+        <p class="step__d">A message with your business, where you're located, your goal, and any site you currently have. Free, no obligation, from anywhere in the US.</p>
       </div>
       <div class="step">
         <span class="step__n" aria-hidden="true">02</span>
         <h3 class="step__t">Book a $75 consultation</h3>
-        <p class="step__d">Paid upfront, non-refundable. In exchange you get real time and a real answer — the exact scope and the exact number, in writing.</p>
+        <p class="step__d">Paid upfront, non-refundable, held by video or phone. In exchange you get real time and a real answer — the exact scope and the exact number, in writing.</p>
       </div>
       <div class="step">
         <span class="step__n" aria-hidden="true">03</span>
@@ -1800,6 +1825,15 @@ body.menu-open{overflow:hidden;}
     </div>
 
     <div class="faq reveal" id="faq-list">
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a0" id="faq-q0">
+          <span>Do you work with businesses outside New York?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a0" role="region" aria-labelledby="faq-q0">
+          <p>Yes. We work with small businesses anywhere in the US. The whole process is remote: a video or phone consultation, a live preview link you can check from your phone, and messages whenever you need us. The local SEO is built around your city and service area, not ours.</p>
+        </div>
+      </div>
+
       <div class="faq__item">
         <button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
           <span>How long does a site take?</span><span class="faq__ico" aria-hidden="true"></span>
@@ -1915,6 +1949,7 @@ body.menu-open{overflow:hidden;}
           Mace Buildz
         </a>
         <p class="footer__tag">Websites for people who need the phone to ring.</p>
+        <p class="footer__tag">Based in the Bronx, NY. Building for small businesses across the US.</p>
       </div>
 
       <nav aria-label="Footer navigation">

@@ -69,8 +69,6 @@
 <meta name="twitter:title" content="Start a Build — Mace Buildz">
 <meta name="twitter:description" content="Five quick steps. A real scope and price back, usually same day.">
 
-<meta name="geo.region" content="US-NY">
-<meta name="geo.placename" content="Bronx, New York">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -620,6 +618,10 @@ body.menu-open{overflow:hidden;}
               <input type="text" id="f-biz" name="business" placeholder="e.g. Chams Delivery" autocomplete="organization">
             </div>
             <div class="field">
+              <label for="f-location">Where is the business based? (city, state)</label>
+              <input type="text" id="f-location" name="location" placeholder="e.g. Dallas, TX" autocomplete="address-level2">
+            </div>
+            <div class="field">
               <label for="f-about">What does your business do, and what do you want the site to accomplish?</label>
               <textarea id="f-about" name="about" placeholder="Tell us about your customers and your goal for the site."></textarea>
             </div>
@@ -874,6 +876,8 @@ body.menu-open{overflow:hidden;}
     });
     var biz = $('#f-biz').value.trim();
     if (biz) rows.push('<div class="summary__row"><span class="summary__k">Project</span><span class="summary__v">' + biz.replace(/</g,'&lt;') + '</span></div>');
+    var loc = $('#f-location').value.trim();
+    if (loc) rows.push('<div class="summary__row"><span class="summary__k">Location</span><span class="summary__v">' + loc.replace(/</g,'&lt;') + '</span></div>');
     var source = fieldVal('source');
     if (source) rows.push('<div class="summary__row"><span class="summary__k">' + LABELS.source + '</span><span class="summary__v">' + source.replace(/</g,'&lt;') + '</span></div>');
     $('#summary-rows').innerHTML = rows.length ? rows.join('') : '<div class="summary__row"><span class="summary__k">Nothing selected yet — that\'s fine, just fill in your name and email.</span></div>';
@@ -962,7 +966,7 @@ body.menu-open{overflow:hidden;}
     $('.progress').style.display = '';
     $$('.pick-card.is-selected').forEach(function (c) { c.classList.remove('is-selected'); });
     $$('.field.has-error').forEach(function (f) { f.classList.remove('has-error'); });
-    ['f-biz','f-about','f-name','f-email','f-phone'].forEach(function (id) { $('#' + id).value = ''; });
+    ['f-biz','f-location','f-about','f-name','f-email','f-phone'].forEach(function (id) { $('#' + id).value = ''; });
     ['looking','current','timeline','budget','source'].forEach(function (k) {
       var el = document.getElementById('hidden-' + k);
       if (el) el.value = '';
