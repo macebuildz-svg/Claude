@@ -1,0 +1,31 @@
+name: Site checks
+
+# Runs on every pull request and every push to main.
+# Fails if a page has a broken internal link, is missing SEO basics
+# (title, description, canonical, one H1), or a Netlify Function has a syntax error.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Check pages (links, SEO, sitemap, alt text)
+        run: node scripts/check-site.mjs
+      - name: Check Netlify Functions compile
+        run: |
+          for f in netlify/functions/*.mts; do
+            npx --yes esbuild@0.24.0 "$f" --bundle --platform=node --format=esm --external:@netlify/* --log-level=warning --outfile=/dev/null
+          done
