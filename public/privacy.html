@@ -11,7 +11,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#09090B">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K82MWVRFGR"></script>
@@ -32,17 +32,23 @@
 <meta property="og:title" content="Privacy Policy | Mace Buildz">
 <meta property="og:description" content="What information Mace Buildz collects through macebuildz.com, how we use it, who we share it with, and how to ask us to delete it.">
 <meta property="og:url" content="https://macebuildz.com/privacy.html">
+<meta property="og:image" content="https://macebuildz.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mace Buildz: small business websites that bring the work in.">
 <meta property="og:locale" content="en_US">
 
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | Mace Buildz">
 <meta name="twitter:description" content="What information Mace Buildz collects through macebuildz.com, how we use it, who we share it with, and how to ask us to delete it.">
+<meta name="twitter:image" content="https://macebuildz.com/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23FF8A00' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23C8FF3D' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
@@ -74,19 +80,24 @@
    TOKENS + RESET — identical to index.html
    ============================================================ */
 :root{
-  --bg:#FAFAFA;
-  --surface:#FFFFFF;
-  --surface-2:#F3F3F5;
-  --border:#E4E4E7;
-  --border-strong:#D4D4D8;
-  --text:#111113;
-  --muted:#52525B;
-  --muted-dim:#666670;
-  --accent:#B45309;
-  --accent-hover:#92400E;
-  --accent-soft:rgba(180,83,9,.08);
-  --cool:#3B82F6;
-  --cool-soft:rgba(59,130,246,.10);
+  /* MIDNIGHT + SIGNAL LIME (Dec 2026 rebrand). Dark studio palette.
+     Contrast on --bg: text 18.6:1, muted 8.0:1, muted-dim 6.1:1, accent 16.9:1.
+     Anything sitting ON the accent (buttons, badges) uses --on-accent (dark ink). */
+  color-scheme:dark;
+  --bg:#09090B;
+  --surface:#111114;
+  --surface-2:#18181D;
+  --border:#24242B;
+  --border-strong:#34343D;
+  --text:#F5F5F2;
+  --muted:#A3A3AD;
+  --muted-dim:#8C8C96;
+  --accent:#C8FF3D;
+  --accent-hover:#DAFF7A;
+  --accent-soft:rgba(200,255,61,.08);
+  --on-accent:#09090B;
+  --cool:#7C9CFF;
+  --cool-soft:rgba(124,156,255,.12);
 
   --font-display:"Space Grotesk","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -113,7 +124,7 @@ ul{margin:0;padding:0;list-style:none;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
 .skip-link{
   position:absolute;top:-100px;left:16px;z-index:200;
-  background:var(--accent);color:#FFFFFF;font-weight:600;
+  background:var(--accent);color:var(--on-accent);font-weight:600;
   padding:10px 18px;border-radius:0 0 var(--r-sm) var(--r-sm);transition:top var(--t);
 }
 .skip-link:focus{top:0;}
@@ -142,8 +153,8 @@ h2.h2{font-size:clamp(26px,3.8vw,38px);}
   cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t),box-shadow var(--t);
   white-space:nowrap;
 }
-.btn--primary{background:var(--accent);color:#FFFFFF;}
-.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.28);}
+.btn--primary{background:var(--accent);color:var(--on-accent);}
+.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,255,61,.28);}
 .btn--ghost{background:transparent;color:var(--text);border-color:var(--border-strong);}
 .btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
 .btn--sm{padding:10px 18px;font-size:14px;}
@@ -154,7 +165,7 @@ h2.h2{font-size:clamp(26px,3.8vw,38px);}
    ============================================================ */
 .nav{
   position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);display:flex;align-items:center;
-  background:rgba(250,250,250,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:rgba(9,9,11,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-bottom:1px solid transparent;transition:background var(--t),border-color var(--t);
 }
 .nav.is-stuck{background:var(--bg);border-bottom-color:var(--border);}
@@ -257,7 +268,7 @@ body.menu-open{overflow:hidden;}
 }
 @media (min-width:768px){
   .section{padding-block:80px;}
-  .footer__grid{grid-template-columns:1.5fr 1fr 1fr;}
+  .footer__grid{grid-template-columns:1.5fr 1fr 1fr 1fr;}
 }
 @media (min-width:1024px){
   .nav__links{display:flex;}
@@ -289,13 +300,13 @@ body.menu-open{overflow:hidden;}
     </a>
     <nav class="nav__links" aria-label="Main navigation">
       <a class="nav__link" href="index.html#work">Work</a>
-      <a class="nav__link" href="index.html#templates">Templates</a>
+      <a class="nav__link" href="index.html#templates">Services</a>
       <a class="nav__link" href="index.html#pricing">Pricing</a>
       <a class="nav__link" href="index.html#process">Process</a>
       <a class="nav__link" href="index.html#faq">FAQ</a>
     </nav>
     <div class="nav__right">
-      <a class="btn btn--primary btn--sm nav__cta" href="start.html">Start a Build</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="start.html">Start a Project</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -305,11 +316,11 @@ body.menu-open{overflow:hidden;}
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <a href="index.html#work">Work</a>
-  <a href="index.html#templates">Templates</a>
+  <a href="index.html#templates">Services</a>
   <a href="index.html#pricing">Pricing</a>
   <a href="index.html#process">Process</a>
   <a href="index.html#faq">FAQ</a>
-  <a class="btn btn--primary btn--block" href="start.html">Start a Build</a>
+  <a class="btn btn--primary btn--block" href="start.html">Start a Project</a>
 </div>
 <main id="main">
 <section class="story-hero">
@@ -397,12 +408,22 @@ body.menu-open{overflow:hidden;}
         <div class="footer__h">Sections</div>
         <div class="footer__links">
           <a href="index.html#work">Work</a>
-          <a href="index.html#templates">Templates</a>
+          <a href="index.html#templates">Services</a>
           <a href="index.html#pricing">Pricing</a>
           <a href="index.html#process">Process</a>
           <a href="index.html#addons">Add-Ons</a>
           <a href="index.html#faq">FAQ</a>
           <a href="start.html">Start a Build</a>
+        </div>
+      </nav>
+
+      <nav aria-label="Services" class="footer-services">
+        <div class="footer__h">Services</div>
+        <div class="footer__links">
+          <a href="services/small-business-website-design.html">Small Business Websites</a>
+          <a href="services/local-seo-services.html">Local SEO</a>
+          <a href="services/website-redesign.html">Website Redesign</a>
+          <a href="services/web-design-for-contractors.html">Websites for Contractors</a>
         </div>
       </nav>
 

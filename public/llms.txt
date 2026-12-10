@@ -24,6 +24,10 @@
 - [UNFAZEDREALITY](https://macebuildz.com/work/unfazedreality.html): photography portfolio
 - [$.P.A. 4.0](https://macebuildz.com/work/spa-4-0.html): Shopify streetwear storefront
 
+## Policies
+- [Terms of Service](https://macebuildz.com/terms.html)
+- [Privacy Policy](https://macebuildz.com/privacy.html)
+
 ## Contact
 - [Start a project](https://macebuildz.com/start.html)
 - Email: macebuildz@gmail.com
