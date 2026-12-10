@@ -41,7 +41,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#09090B">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K82MWVRFGR"></script>
@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23FF8A00' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23C8FF3D' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
 {
@@ -106,19 +106,24 @@
    TOKENS + RESET — identical to index.html
    ============================================================ */
 :root{
-  --bg:#FAFAFA;
-  --surface:#FFFFFF;
-  --surface-2:#F3F3F5;
-  --border:#E4E4E7;
-  --border-strong:#D4D4D8;
-  --text:#111113;
-  --muted:#52525B;
-  --muted-dim:#666670;
-  --accent:#B45309;
-  --accent-hover:#92400E;
-  --accent-soft:rgba(180,83,9,.08);
-  --cool:#3B82F6;
-  --cool-soft:rgba(59,130,246,.10);
+  /* MIDNIGHT + SIGNAL LIME (Dec 2026 rebrand). Dark studio palette.
+     Contrast on --bg: text 18.6:1, muted 8.0:1, muted-dim 6.1:1, accent 16.9:1.
+     Anything sitting ON the accent (buttons, badges) uses --on-accent (dark ink). */
+  color-scheme:dark;
+  --bg:#09090B;
+  --surface:#111114;
+  --surface-2:#18181D;
+  --border:#24242B;
+  --border-strong:#34343D;
+  --text:#F5F5F2;
+  --muted:#A3A3AD;
+  --muted-dim:#8C8C96;
+  --accent:#C8FF3D;
+  --accent-hover:#DAFF7A;
+  --accent-soft:rgba(200,255,61,.08);
+  --on-accent:#09090B;
+  --cool:#7C9CFF;
+  --cool-soft:rgba(124,156,255,.12);
 
   --font-display:"Space Grotesk","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -145,7 +150,7 @@ ul{margin:0;padding:0;list-style:none;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
 .skip-link{
   position:absolute;top:-100px;left:16px;z-index:200;
-  background:var(--accent);color:#FFFFFF;font-weight:600;
+  background:var(--accent);color:var(--on-accent);font-weight:600;
   padding:10px 18px;border-radius:0 0 var(--r-sm) var(--r-sm);transition:top var(--t);
 }
 .skip-link:focus{top:0;}
@@ -169,8 +174,8 @@ ul{margin:0;padding:0;list-style:none;}
   cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t),transform var(--t),box-shadow var(--t);
   white-space:nowrap;
 }
-.btn--primary{background:var(--accent);color:#FFFFFF;}
-.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.28);}
+.btn--primary{background:var(--accent);color:var(--on-accent);}
+.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,255,61,.28);}
 .btn--primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
 .btn--ghost{background:transparent;color:var(--text);border-color:var(--border-strong);}
 .btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
@@ -182,7 +187,7 @@ ul{margin:0;padding:0;list-style:none;}
    ============================================================ */
 .nav{
   position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);display:flex;align-items:center;
-  background:rgba(250,250,250,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:rgba(9,9,11,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-bottom:1px solid transparent;transition:background var(--t),border-color var(--t);
 }
 .nav.is-stuck{background:var(--bg);border-bottom-color:var(--border);}
@@ -249,7 +254,7 @@ body.menu-open{overflow:hidden;}
   transition:background var(--t),border-color var(--t),color var(--t);
 }
 .progress__step.is-active .progress__dot{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
-.progress__step.is-done .progress__dot{background:var(--accent);border-color:var(--accent);color:#FFFFFF;}
+.progress__step.is-done .progress__dot{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .progress__label{font-size:11px;font-weight:600;color:var(--muted-dim);letter-spacing:.04em;text-align:center;display:none;}
 .progress__step.is-active .progress__label{color:var(--accent);}
 
@@ -284,7 +289,7 @@ body.menu-open{overflow:hidden;}
   display:grid;place-items:center;transition:border-color var(--t),background var(--t);
 }
 .pick-card.is-selected .pick-card__check{border-color:var(--accent);background:var(--accent);}
-.pick-card__check svg{width:9px;height:9px;color:#FFFFFF;opacity:0;transition:opacity var(--t);}
+.pick-card__check svg{width:9px;height:9px;color:var(--on-accent);opacity:0;transition:opacity var(--t);}
 .pick-card.is-selected .pick-card__check svg{opacity:1;}
 .pick-card__row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;}
 
@@ -296,10 +301,10 @@ body.menu-open{overflow:hidden;}
   padding:12px 14px;font-size:15px;transition:border-color var(--t),box-shadow var(--t);
 }
 .field textarea{min-height:110px;resize:vertical;line-height:1.6;}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,83,9,.15);}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,255,61,.15);}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted-dim);}
 .field.has-error input{border-color:#EF4444;}
-.field__err{display:none;font-size:12.5px;color:#B91C1C;margin-top:6px;}
+.field__err{display:none;font-size:12.5px;color:#F87171;margin-top:6px;}
 .field.has-error .field__err{display:block;}
 .field-row{display:grid;grid-template-columns:1fr;gap:0;}
 
@@ -321,8 +326,8 @@ body.menu-open{overflow:hidden;}
 .wiz-success__ico{
   width:56px;height:56px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
 }
-.wiz-success__ico--ok{background:var(--accent-soft);border:1px solid rgba(180,83,9,.3);color:var(--accent);}
-.wiz-success__ico--err{display:none;background:rgba(185,28,28,.08);border:1px solid rgba(185,28,28,.3);color:#B91C1C;}
+.wiz-success__ico--ok{background:var(--accent-soft);border:1px solid rgba(200,255,61,.3);color:var(--accent);}
+.wiz-success__ico--err{display:none;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:#F87171;}
 .wiz-success h3{font-size:24px;}
 .wiz-success p{color:var(--muted);font-size:15px;margin-top:12px;max-width:46ch;margin-inline:auto;}
 .wiz-success__msg--err{display:none;}
@@ -333,8 +338,8 @@ body.menu-open{overflow:hidden;}
 .wiz-success.is-error p.wiz-success__msg--err{display:block;}
 .wiz-success.is-error .wiz-success__ico--err{display:grid;}
 .consult-cta{
-  margin-top:26px;padding:22px;border:1px solid rgba(180,83,9,.3);border-radius:var(--r);
-  background:linear-gradient(120deg,var(--surface),rgba(180,83,9,.06));text-align:left;
+  margin-top:26px;padding:22px;border:1px solid rgba(200,255,61,.3);border-radius:var(--r);
+  background:linear-gradient(120deg,var(--surface),rgba(200,255,61,.06));text-align:left;
 }
 .consult-cta h4{font-size:17px;}
 .consult-cta p{color:var(--muted);font-size:13.5px;margin-top:6px;}
@@ -354,12 +359,12 @@ body.menu-open{overflow:hidden;}
 .contact-item:hover{border-color:var(--accent);transform:translateX(3px);}
 .contact-item__ico{
   width:36px;height:36px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(180,83,9,.2);
+  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(200,255,61,.2);
 }
 .contact-item__ico svg{width:16px;height:16px;}
 .contact-item__l{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-dim);font-weight:600;}
 .contact-item__v{font-size:15px;font-weight:600;margin-top:1px;word-break:break-word;}
-.fast{margin-top:16px;padding:14px;border:1px solid rgba(180,83,9,.25);border-radius:var(--r-sm);background:var(--accent-soft);font-size:13.5px;color:var(--text);line-height:1.6;}
+.fast{margin-top:16px;padding:14px;border:1px solid rgba(200,255,61,.25);border-radius:var(--r-sm);background:var(--accent-soft);font-size:13.5px;color:var(--text);line-height:1.6;}
 .fast b{color:var(--accent);}
 
 /* ============================================================
@@ -436,7 +441,7 @@ body.menu-open{overflow:hidden;}
     </a>
     <nav class="nav__links" aria-label="Main navigation">
       <a class="nav__link" href="index.html#work">Work</a>
-      <a class="nav__link" href="index.html#templates">Templates</a>
+      <a class="nav__link" href="index.html#templates">Services</a>
       <a class="nav__link" href="index.html#pricing">Pricing</a>
       <a class="nav__link" href="index.html#process">Process</a>
       <a class="nav__link" href="index.html#faq">FAQ</a>
@@ -452,7 +457,7 @@ body.menu-open{overflow:hidden;}
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <a href="index.html#work">Work</a>
-  <a href="index.html#templates">Templates</a>
+  <a href="index.html#templates">Services</a>
   <a href="index.html#pricing">Pricing</a>
   <a href="index.html#process">Process</a>
   <a href="index.html#faq">FAQ</a>
@@ -745,7 +750,7 @@ body.menu-open{overflow:hidden;}
         <div class="footer__h">Sections</div>
         <div class="footer__links">
           <a href="index.html#work">Work</a>
-          <a href="index.html#templates">Templates</a>
+          <a href="index.html#templates">Services</a>
           <a href="index.html#pricing">Pricing</a>
           <a href="index.html#process">Process</a>
           <a href="index.html#addons">Add-Ons</a>
