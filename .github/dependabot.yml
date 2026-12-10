@@ -1,0 +1,11 @@
+# Dependabot opens a small PR when one of the GitHub Actions this repo uses has an update
+# (security fixes included). The site itself has no npm packages to update.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

@@ -638,7 +638,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
           <input type="hidden" name="budget" id="hidden-budget">
           <input type="hidden" name="source" id="hidden-source">
           <p style="position:absolute;left:-9999px;" aria-hidden="true">
-            <label>Leave this blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            <label>Leave this blank: <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label>
           </p>
 
           <!-- STEP 1 -->
@@ -746,15 +746,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             </div>
             <div class="field">
               <label for="f-biz">Business or project name</label>
-              <input type="text" id="f-biz" name="business" placeholder="e.g. Chams Delivery" autocomplete="organization">
+              <input type="text" id="f-biz" name="business" maxlength="120" placeholder="e.g. Chams Delivery" autocomplete="organization">
             </div>
             <div class="field">
               <label for="f-location">Where is the business based? (city, state)</label>
-              <input type="text" id="f-location" name="location" placeholder="e.g. Dallas, TX" autocomplete="address-level2">
+              <input type="text" id="f-location" name="location" maxlength="120" placeholder="e.g. Dallas, TX" autocomplete="address-level2">
             </div>
             <div class="field">
               <label for="f-about">What does your business do, and what do you want the site to accomplish?</label>
-              <textarea id="f-about" name="about" placeholder="Tell us about your customers and your goal for the site."></textarea>
+              <textarea id="f-about" name="about" maxlength="2000" placeholder="Tell us about your customers and your goal for the site."></textarea>
             </div>
             <p class="wiz-sub">How did you find us?</p>
             <div class="card-grid">
@@ -781,18 +781,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <div class="field-row">
               <div class="field">
                 <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="e-name">
+                <input type="text" id="f-name" name="name" maxlength="100" placeholder="Your name" autocomplete="name" required aria-describedby="e-name">
                 <span class="field__err" id="e-name">Please enter your name.</span>
               </div>
               <div class="field">
                 <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email" required aria-describedby="e-email">
+                <input type="email" id="f-email" name="email" maxlength="254" placeholder="you@email.com" autocomplete="email" required aria-describedby="e-email">
                 <span class="field__err" id="e-email">Please enter a valid email address.</span>
               </div>
             </div>
             <div class="field">
               <label for="f-phone">Phone <span style="color:var(--muted-dim);font-weight:400;">(optional)</span></label>
-              <input type="tel" id="f-phone" name="phone" placeholder="(347) 000-0000" autocomplete="tel">
+              <input type="tel" id="f-phone" name="phone" maxlength="30" placeholder="(347) 000-0000" autocomplete="tel">
             </div>
 
             <div class="summary" id="summary" aria-live="polite">
@@ -1058,6 +1058,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   nameInput.addEventListener('input',  function () { if (nameInput.value.trim()) setError(nameInput, false); });
   emailInput.addEventListener('input', function () { if (EMAIL_RE.test(emailInput.value.trim())) setError(emailInput, false); });
 
+  var PAGE_LOADED_AT = Date.now();
   function val(id) { var el = document.getElementById(id); return el && el.value.trim() ? el.value.trim() : '—'; }
 
   function showResult(ok) {
@@ -1082,6 +1083,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     setError(emailInput, !okEmail);
     if (!okName)  { nameInput.focus();  return; }
     if (!okEmail) { emailInput.focus(); return; }
+
+    // Spam guard: bots fill the hidden "bot-field" or submit within seconds of the page
+    // loading. Show them the normal thank-you screen but don't send anything.
+    var trap = document.getElementById('bot-field');
+    if ((trap && trap.value) || Date.now() - PAGE_LOADED_AT < 4000) { showResult(true); return; }
 
     $('#hidden-subject').value = 'New build request — ' + val('f-name') + (val('f-biz') !== '—' ? ' (' + val('f-biz') + ')' : '');
 
