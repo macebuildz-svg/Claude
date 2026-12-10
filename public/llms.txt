@@ -1,6 +1,6 @@
 # Mace Buildz
 
-> Mace Buildz is an independent web design studio based in the Bronx, NY, building fast, custom, SEO-ready websites for small businesses anywhere in the United States. Flat prices from $700. Every project starts with a $75 paid consultation.
+> Mace Buildz is an independent web design studio based in the Bronx, NY, building fast, custom, SEO-ready websites for small businesses anywhere in the United States. Flat prices from $700. Every project starts with a $75 paid consultation, credited to the build if the client hires within 30 days.
 
 ## What every build includes
 - Custom design for the brand (no themes or page builders), hand-coded HTML/CSS/JS
@@ -14,20 +14,22 @@
 - Contact: macebuildz@gmail.com · Serves clients anywhere in the US, remotely
 
 ## Services
-- [Small business website design](https://macebuildz.com/services/small-business-website-design.html): custom, hand-coded sites at flat prices ($700 to $7,500)
+- [Small business website design](https://macebuildz.com/services/small-business-website-design.html): custom, hand-coded sites at flat prices ($700 to $9,500)
 - [Local SEO](https://macebuildz.com/services/local-seo-services.html): Google Business Profile setup, on-page SEO, SEO management from $500/month
 - [Website redesign](https://macebuildz.com/services/website-redesign.html): rebuilds of slow or dated sites that keep existing search rankings
 - [Web design for contractors](https://macebuildz.com/services/web-design-for-contractors.html): lead-focused sites for plumbers, HVAC, electricians and other home services
 
 ## Pricing
 - The One-Pager: $700
-- The Local Business Site: $900
-- The Portfolio: $1,200
-- The Service Business Engine: $3,500
-- The Storefront: $5,000
-- The Regional Business Engine: $7,500
+- The Local Business Site: $1,400
+- The Portfolio: $1,500
+- The Growth Site: $2,400
+- The Service Business Engine: $4,000
+- The Booking & Scheduling Site: from $4,500
+- The Storefront: $5,500
+- The Regional Business Engine: $9,500
 - Booking & Scheduling Site: quoted
-- Site Management from $120/month; SEO Management from $500/month
+- Site Management $120/month, Plus $249/month, Store Care $350/month; SEO Management $500/month, Growth $1,000/month
 
 ## Case studies
 - [Delivery By Chams LLC](https://macebuildz.com/work/delivery-by-chams-llc.html): same-day courier, local SEO
