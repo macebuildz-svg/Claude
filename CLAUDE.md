@@ -35,10 +35,15 @@ scripts/check-site.mjs      site checks (see below)
 netlify.toml                publish = public, redirects
 ```
 
-Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style (Dec 2026 redesign):
-near-black background `--bg:#09090B`, lime accent `--accent:#C8FF3D` with dark `--on-accent` text on
-lime buttons, Space Grotesk headings, Inter body (Google Fonts). Copy an existing page as the starting
-point for a new one (a new case study → copy `public/work/spa-4-0.html`; a new service page → copy one in
+Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: light "aurora glass" look
+(`--bg:#F6F8FC`, indigo accent `--accent:#4F46E5`, gradient `--grad`, white text on accent via `--on-accent`),
+Space Grotesk headings, Inter body, JetBrains Mono labels (Google Fonts). Logo: white "M" with a cyan dot on an
+indigo-to-cyan gradient tile (`.wordmark__mark`; `public/logo-512.png`, `apple-touch-icon.png`, inline SVG favicon).
+Colors live in each page's `:root` tokens. The futuristic effects live in two marked layers on every page:
+`FX:START … FX:END` (glass, aurora, spotlight, tilt, scroll bar) and `FX2:START … FX2:END` (hero constellation,
+headline reveal, process line, ripple, cursor ring), CSS and a script before `</body>`. Edit them on all pages
+together, and keep motion off when `prefers-reduced-motion` is set. Copy an existing page as the starting point
+for a new one (a new case study → copy `public/work/spa-4-0.html`; a new service page → copy one in
 `public/services/`). Share image: `public/og-image.png` (1200x630), used by og:image on every page.
 
 ## Rules that are easy to break

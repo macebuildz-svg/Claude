@@ -2,6 +2,17 @@
 
 > Mace Buildz is an independent web design studio based in the Bronx, NY, building fast, custom, SEO-ready websites for small businesses anywhere in the United States. Flat prices from $700. Every project starts with a $75 paid consultation.
 
+## What every build includes
+- Custom design for the brand (no themes or page builders), hand-coded HTML/CSS/JS
+- Mobile-first layout that loads fast on any phone
+- Technical SEO: titles, descriptions, schema markup, XML sitemap, clean headings
+- A live preview link partway through the build and one revision round
+- Full source code handoff and a domain in the client's name; no lock-in
+
+## Brand
+- Logo: a white "M" with a cyan node on an indigo-to-cyan gradient tile (https://macebuildz.com/logo-512.png)
+- Contact: macebuildz@gmail.com · Serves clients anywhere in the US, remotely
+
 ## Services
 - [Small business website design](https://macebuildz.com/services/small-business-website-design.html): custom, hand-coded sites at flat prices ($700 to $7,500)
 - [Local SEO](https://macebuildz.com/services/local-seo-services.html): Google Business Profile setup, on-page SEO, SEO management from $500/month
