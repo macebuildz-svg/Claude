@@ -45,7 +45,7 @@
 </script>
 
 <title>Small Business Web Design &amp; Local SEO | Mace Buildz</title>
-<meta name="description" content="Mace Buildz is a web design studio building fast, SEO-ready websites for small businesses across the US. Flat prices from $700. Live in days.">
+<meta name="description" content="Custom, hand-coded websites for small businesses across the US: fast, mobile-first and built to rank on Google. Flat prices from $700, live in days.">
 <meta name="author" content="Mace Buildz">
 <link rel="canonical" href="https://macebuildz.com/">
 
@@ -53,7 +53,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mace Buildz">
 <meta property="og:title" content="Mace Buildz — Websites That Bring The Work In">
-<meta property="og:description" content="We design and build complete sites for small businesses and creatives — structured for search, fast on mobile, and live in days, not months.">
+<meta property="og:description" content="Mace Buildz is a web design and local SEO studio. We design and hand-code complete websites for small businesses and creatives anywhere in the US: structured for Google, fast on any phone, flat-priced from $700 and live in days, not months.">
 <meta property="og:url" content="https://macebuildz.com/">
 <meta property="og:image" content="https://macebuildz.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%234F46E5' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F46E5'/%3E%3Cstop offset='.55' stop-color='%237C3AED'/%3E%3Cstop offset='1' stop-color='%230891B2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7.5' fill='url(%23g)'/%3E%3Cpath d='M8.5 23V9.5l7.5 7.5 7.5-7.5V23' stroke='%23fff' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.3' fill='%23A5F3FC'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script type="application/ld+json">
@@ -88,7 +88,7 @@
       "@id": "https://macebuildz.com/#website",
       "url": "https://macebuildz.com/",
       "name": "Mace Buildz",
-      "description": "Web design and local SEO for small businesses across the US.",
+      "description": "Mace Buildz designs and hand-codes fast, mobile-first, SEO-ready websites for small businesses and creatives across the US, with flat prices from $700 and local SEO built in.",
       "publisher": { "@id": "https://macebuildz.com/#business" },
       "inLanguage": "en-US"
     },
@@ -98,10 +98,11 @@
       "name": "Mace Buildz",
       "alternateName": "Mace Buildz Web Design",
       "slogan": "Small business websites that actually bring the work in.",
-      "logo": "https://macebuildz.com/logo-512.png",
+      "logo": { "@type": "ImageObject", "url": "https://macebuildz.com/logo-512.png", "width": 512, "height": 512, "caption": "Mace Buildz logo: a white M on an indigo-to-cyan gradient tile" },
       "image": "https://macebuildz.com/og-image.png",
       "knowsAbout": ["Web design", "Small business websites", "Local SEO", "Search engine optimization", "Website redesign", "Shopify", "Conversion rate optimization"],
-      "description": "Web design studio based in the Bronx, NY, building fast, clean, conversion-focused websites for small businesses and independent creatives anywhere in the United States.",
+      "description": "Web design and local SEO studio based in the Bronx, NY. Mace Buildz designs and hand-codes fast, conversion-focused websites for small businesses and independent creatives anywhere in the United States: one-page sites, local business sites, portfolios, lead-generation sites, booking systems and online stores. Every build includes mobile-first design, technical SEO, schema markup and full code ownership, at flat published prices.",
+      "knowsAbout": ["Web design", "Local SEO", "Small business websites", "Website redesign", "Shopify storefronts", "Online booking systems", "Schema markup", "Google Business Profile"],
       "url": "https://macebuildz.com/",
       "email": "macebuildz@gmail.com",
       "priceRange": "$75-$7500",
@@ -1037,6 +1038,80 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @keyframes fx-shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
 @media (prefers-reduced-motion:reduce){.fx-build,.fx-build__chip,.fx-build__body b{animation:none!important;}}
 /* FX:END */
+/* FX2:START — logo, hero constellation, headline reveal, cursor ring, process line, ripple, marquee. Edit in all pages together. */
+.wordmark__mark{width:30px;height:30px;border:0!important;border-radius:9px;background:var(--grad);position:relative;overflow:hidden;
+  box-shadow:0 6px 16px rgba(79,70,229,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;}
+.wordmark__mark svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;}
+.wordmark__mark circle{fill:#A5F3FC;stroke:none;transition:transform .35s ease;transform-origin:16px 17px;}
+.wordmark__mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;}
+.wordmark:hover{opacity:1;}
+.wordmark:hover .wordmark__mark{transform:rotate(-6deg) scale(1.06);box-shadow:0 10px 24px rgba(79,70,229,.42);}
+.wordmark:hover .wordmark__mark::after{transform:translateX(120%);}
+.wordmark:hover .wordmark__mark circle{transform:scale(1.35);}
+.wordmark__b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* Hero constellation canvas */
+.fx-net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9;}
+/* Headline word reveal (JS adds .fx-split only when motion is allowed) */
+.fx-split .fx-w{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-35deg);filter:blur(6px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease;transition-delay:calc(var(--i)*45ms);}
+.fx-split.fx-on .fx-w{opacity:1;transform:none;filter:none;}
+.accent .fx-w{background:var(--grad);background-size:var(--gw,100%) 100%;-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* Eyebrow decode */
+.fx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.eyebrow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--grad);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 0 rgba(79,70,229,.45);animation:fx-ping 2.4s ease-out infinite;}
+@keyframes fx-ping{0%{box-shadow:0 0 0 0 rgba(79,70,229,.45);}80%,100%{box-shadow:0 0 0 8px rgba(79,70,229,0);}}
+/* Cursor ring (mouse only, adds to — never replaces — the normal cursor) */
+.fx-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(79,70,229,.55);
+  pointer-events:none;z-index:400;transition:width .25s ease,height .25s ease,margin .25s ease,background .25s ease,border-color .25s ease,opacity .25s ease;opacity:0;}
+.fx-ring.is-on{opacity:1;}
+.fx-ring.is-hot{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(79,70,229,.08);border-color:rgba(124,58,237,.6);}
+/* Tap / click ripple on buttons (works on touch too) */
+.btn{position:relative;overflow:hidden;isolation:isolate;}
+.fx-rip{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.45;background:rgba(255,255,255,.9);animation:fx-rip .6s ease-out forwards;z-index:-1;}
+.btn--ghost .fx-rip{background:rgba(79,70,229,.35);}
+@keyframes fx-rip{to{transform:scale(1);opacity:0;}}
+/* Process: a gradient line that fills as you scroll, steps light up */
+.proc__grid{position:relative;}
+.proc__grid::after{content:"";position:absolute;left:0;top:0;z-index:2;height:3px;width:calc(var(--p,0)*100%);background:var(--grad);box-shadow:0 0 14px rgba(79,70,229,.45);transition:width .15s linear;}
+.step{transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease;}
+.step .step__n{transition:color .4s ease,text-shadow .4s ease;}
+.step.is-lit{border-color:rgba(79,70,229,.45)!important;box-shadow:0 14px 40px rgba(79,70,229,.12);}
+.step.is-lit .step__n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* Trust strip: icons spin up on hover, items lift */
+.trust__item{transition:transform .3s ease;}
+.trust__ico{transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease;}
+.trust__item:hover{transform:translateY(-3px);}
+.trust__item:hover .trust__ico{transform:rotate(-10deg) scale(1.12);background:var(--grad);color:#fff;}
+/* Featured price column: slowly rotating gradient edge */
+@property --fx-a{syntax:"<angle>";inherits:false;initial-value:0deg;}
+.price-col--quote{border-color:transparent!important;background:
+  linear-gradient(var(--surface),var(--surface)) padding-box,
+  conic-gradient(from var(--fx-a),#4F46E5,#7C3AED,#0891B2,#4F46E5) border-box!important;animation:fx-spin 6s linear infinite;}
+@keyframes fx-spin{to{--fx-a:360deg;}}
+/* FAQ: open item gets a glowing edge */
+.faq__item{transition:background .3s ease,box-shadow .3s ease;border-radius:12px;}
+.faq__q[aria-expanded="true"]{color:var(--accent);}
+.faq__item:has(.faq__q[aria-expanded="true"]){background:var(--glass);box-shadow:0 10px 30px rgba(79,70,229,.08);}
+/* Industries marquee (homepage) */
+.fx-marquee{overflow:hidden;padding:18px 0;border-block:1px solid var(--border);background:rgba(255,255,255,.5);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
+.fx-marquee__track{display:flex;gap:44px;width:max-content;animation:fx-mq 38s linear infinite;}
+.fx-marquee:hover .fx-marquee__track{animation-play-state:paused;}
+.fx-marquee span{font:600 15px/1 var(--font-display);letter-spacing:-.01em;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:44px;}
+.fx-marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad);}
+@keyframes fx-mq{to{transform:translateX(-50%);}}
+/* Service-page promise chips */
+.fx-promise{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+.fx-promise li{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font:500 14px/1.2 var(--font-body);color:var(--text);
+  background:var(--glass);border:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(15,23,42,.05);}
+.fx-promise li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad);}
+.tpl__win{margin-top:10px;font:600 13px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+@media (prefers-reduced-motion:reduce){
+  .fx-marquee__track,.eyebrow::before,.price-col--quote{animation:none!important;}
+  .fx-marquee__track{flex-wrap:wrap;width:auto;justify-content:center;row-gap:12px;}
+  .fx-marquee [aria-hidden="true"]{display:none;}
+  .proc__grid::after{transition:none;}
+}
+/* FX2:END */
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"54874826132a3d16b363c93dae3870ab"})});</script>
 </head>
@@ -1048,8 +1123,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a class="wordmark" href="#top" aria-label="Mace Buildz — back to top">
-      <span class="wordmark__mark" aria-hidden="true">M</span>
-      Mace Buildz
+      <span class="wordmark__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M8.5 23V9.5l7.5 7.5 7.5-7.5V23"/><circle cx="16" cy="17" r="2.3"/></svg></span>
+      Mace <span class="wordmark__b">Buildz</span>
     </a>
 
     <nav class="nav__links" aria-label="Main navigation">
@@ -1122,6 +1197,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 </section>
 
 <!-- ==================== TRUST STRIP ==================== -->
+<div class="fx-marquee" role="region" aria-label="Industries we build for">
+  <div class="fx-marquee__track"><div style="display:flex;gap:44px"><span>Plumbers</span><span>HVAC</span><span>Electricians</span><span>Barbers &amp; salons</span><span>Urgent care</span><span>Couriers</span><span>Clothing brands</span><span>Photographers</span><span>Contractors</span><span>Cleaners</span><span>Landscapers</span><span>Tattoo studios</span><span>Consultants</span><span>Food trucks</span><span>Movers</span><span>Creatives</span></div><div style="display:flex;gap:44px" aria-hidden="true"><span>Plumbers</span><span>HVAC</span><span>Electricians</span><span>Barbers &amp; salons</span><span>Urgent care</span><span>Couriers</span><span>Clothing brands</span><span>Photographers</span><span>Contractors</span><span>Cleaners</span><span>Landscapers</span><span>Tattoo studios</span><span>Consultants</span><span>Food trucks</span><span>Movers</span><span>Creatives</span></div></div>
+</div>
+
 <section class="trust" aria-label="Why work with Mace Buildz">
   <div class="container">
     <div class="trust__grid">
@@ -1478,8 +1557,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <div class="container">
     <div class="section-head center reveal">
       <p class="eyebrow">Services</p>
-      <h2 class="h2">Website design services, <span class="accent">built around your business.</span></h2>
-      <p class="sub">Every site is designed for your brand, not pulled from a theme. These are the starting structures, each with a fixed price so you know the number before we talk. Drag any card to turn it.</p>
+      <h2 class="h2">Website design services <span class="accent">engineered to bring in business.</span></h2>
+      <p class="sub">Every build is designed around your brand and hand-coded, never pulled from a theme. Pick the starting point that fits, see the flat price up front, and know exactly what you get before we ever get on a call. Drag any card to turn it.</p>
       <p class="sub" style="font-size:15px;">Looking for something specific? <a class="accent" href="services/small-business-website-design.html">Small business websites</a> · <a class="accent" href="services/local-seo-services.html">Local SEO</a> · <a class="accent" href="services/website-redesign.html">Website redesign</a> · <a class="accent" href="services/web-design-for-contractors.html">Websites for contractors</a></p>
     </div>
 
@@ -1496,7 +1575,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The One-Pager</h3>
             <span class="tpl__price">$700 flat</span>
           </div>
-          <p class="tpl__tagline">Single scrolling page. Everything above one fold and one scroll.</p>
+          <p class="tpl__tagline">Your whole business on one sharp, fast page. People who search your name find something that looks established, not a dead link or an old Facebook post.</p>
+          <p class="tpl__win">→ Look legit by the end of the week</p>
           <ul class="tpl__list">
             <li>Hero + headline</li>
             <li>About block</li>
@@ -1524,7 +1604,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Local Business Site</h3>
             <span class="tpl__price">$900 flat</span>
           </div>
-          <p class="tpl__tagline">Built to be found by people searching your service in your area.</p>
+          <p class="tpl__tagline">Built to show up when someone nearby searches for what you do, then turn that search into a phone call with one tap.</p>
+          <p class="tpl__win">→ Rank in your city, ring your phone</p>
           <ul class="tpl__list">
             <li>Everything in the One-Pager</li>
             <li>Services grid</li>
@@ -1553,7 +1634,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Portfolio</h3>
             <span class="tpl__price">$1,200 flat</span>
           </div>
-          <p class="tpl__tagline">Image-first. The work does the talking.</p>
+          <p class="tpl__tagline">Image-first and gallery-fast. Your best work fills the screen, and the booking form is always one scroll away.</p>
+          <p class="tpl__win">→ Let the work sell the next job</p>
           <ul class="tpl__list">
             <li>Full-bleed gallery layout</li>
             <li>Lightbox image viewer</li>
@@ -1583,7 +1665,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Service Business Engine</h3>
             <span class="tpl__price">$3,500 flat</span>
           </div>
-          <p class="tpl__tagline">A lead machine, not a brochure. Fixed price, no scoping call required.</p>
+          <p class="tpl__tagline">A lead machine, not a brochure. Every service gets its own page built to rank, and every quote request tells you where it came from. Fixed price, no scoping call required.</p>
+          <p class="tpl__win">→ Know which page brought in which job</p>
           <ul class="tpl__list">
             <li>Everything in the Local Business Site</li>
             <li>Multiple dedicated service landing pages, each independently SEO-targeted</li>
@@ -1613,7 +1696,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Booking &amp; Scheduling Site</h3>
             <span class="tpl__price tpl__price--quote">Request a Quote</span>
           </div>
-          <p class="tpl__tagline">Customers book themselves. You stop playing phone tag.</p>
+          <p class="tpl__tagline">Customers pick a time, pay a deposit and get reminders on their own. You stop playing phone tag and stop losing money to no-shows.</p>
+          <p class="tpl__win">→ Fill the calendar while you work</p>
           <ul class="tpl__list">
             <li>Calendar availability view</li>
             <li>Appointment booking flow</li>
@@ -1643,7 +1727,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Storefront</h3>
             <span class="tpl__price">$5,000 flat</span>
           </div>
-          <p class="tpl__tagline">Sell products directly, no marketplace cut. Fixed price, no scoping call required.</p>
+          <p class="tpl__tagline">Sell straight from your own site with no marketplace cut. Checkout, inventory and abandoned-cart emails are set up and ready on day one. Fixed price, no scoping call required.</p>
+          <p class="tpl__win">→ Turn DMs into checkouts</p>
           <ul class="tpl__list">
             <li>Shopify integration and setup</li>
             <li>Product catalog with variants</li>
@@ -1674,7 +1759,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
             <h3 class="tpl__name">The Regional Business Engine</h3>
             <span class="tpl__price">$7,500 flat</span>
           </div>
-          <p class="tpl__tagline">One brand, several locations, one search strategy that covers all of them.</p>
+          <p class="tpl__tagline">One brand, many locations, one search strategy. Every location gets its own page built to win its own local map results.</p>
+          <p class="tpl__win">→ Own the search results in every market</p>
           <ul class="tpl__list">
             <li>10-page multi-location build</li>
             <li>Dedicated landing page per location, independently SEO-targeted</li>
@@ -2130,8 +2216,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="footer__grid">
       <div>
         <a class="wordmark" href="#top">
-          <span class="wordmark__mark" aria-hidden="true">M</span>
-          Mace Buildz
+          <span class="wordmark__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M8.5 23V9.5l7.5 7.5 7.5-7.5V23"/><circle cx="16" cy="17" r="2.3"/></svg></span>
+      Mace <span class="wordmark__b">Buildz</span>
         </a>
         <p class="footer__tag">Websites for people who need the phone to ring.</p>
         <p class="footer__tag">Based in the Bronx, NY. Building for small businesses across the US.</p>
@@ -2798,5 +2884,95 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 })();
 </script>
 <!-- FX:END -->
+<script>
+/* FX2:START — hero constellation, headline reveal, eyebrow decode, cursor ring,
+   process line, button ripple. Pure vanilla JS, no libraries. Respects reduced motion. */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var io=('IntersectionObserver' in window);
+
+  /* 1. Ripple on every button tap/click (touch included) */
+  if(!reduce)document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('.btn');if(!b)return;
+    var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+    s.className='fx-rip';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+    b.appendChild(s);setTimeout(function(){s.remove();},650);
+  },{passive:true});
+
+  /* 2. Process line fills as you scroll; steps light up in turn */
+  var grid=document.querySelector('.proc__grid');
+  if(grid){var steps=grid.querySelectorAll('.step'),tk=false;
+    var upd=function(){tk=false;var r=grid.getBoundingClientRect(),vh=window.innerHeight;
+      var p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));grid.style.setProperty('--p',p.toFixed(3));
+      steps.forEach(function(s,i){s.classList.toggle('is-lit',p>=(i+.5)/steps.length);});};
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});upd();}
+
+  if(reduce)return;
+
+  /* 3. Headline word reveal: h1 on load, h2 when scrolled into view. Text stays in the page for SEO and screen readers. */
+  function split(h){
+    if(h.dataset.fxSplit)return;h.dataset.fxSplit='1';var i=0;
+    (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){if(!c.nodeValue.trim())return;var f=document.createDocumentFragment();
+        c.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}
+          var s=document.createElement('span');s.className='fx-w';s.style.setProperty('--i',i++);s.textContent=w;f.appendChild(s);});
+        c.parentNode.replaceChild(f,c);}
+      else if(c.nodeType===1&&!/^(BR|SVG)$/i.test(c.nodeName))walk(c);});})(h);
+    h.classList.add('fx-split');
+  }
+  var heads=document.querySelectorAll('h1, h2.h2, .story__section h2');
+  heads.forEach(split);
+  if(io){var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('fx-on');ho.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    heads.forEach(function(h){ho.observe(h);});}
+  else heads.forEach(function(h){h.classList.add('fx-on');});
+  setTimeout(function(){heads.forEach(function(h){var r=h.getBoundingClientRect();if(r.top<window.innerHeight)h.classList.add('fx-on');});},2500);
+
+  /* 4. Eyebrow labels "decode" into place when they appear (real text kept for screen readers) */
+  var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_';
+  document.querySelectorAll('.eyebrow').forEach(function(el){
+    var txt=el.textContent.trim();if(!txt||txt.length>40||el.children.length)return;
+    el.textContent='';var sr=document.createElement('span');sr.className='fx-sr';sr.textContent=txt;
+    var vis=document.createElement('span');vis.setAttribute('aria-hidden','true');vis.textContent=txt;el.appendChild(sr);el.appendChild(vis);
+    var run=function(){var f=0,tot=txt.length*2+8;(function tick(){var o='';for(var k=0;k<txt.length;k++){o+=(k<(f-8)/2||txt[k]===' ')?txt[k]:GL[(Math.random()*GL.length)|0];}
+      vis.textContent=o;if(++f<=tot)requestAnimationFrame(tick);else vis.textContent=txt;})();};
+    if(io){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){run();o.disconnect();}});o.observe(el);}
+  });
+
+  /* 5. Hero constellation: drifting nodes that link up and lean toward the cursor. Pauses off-screen. */
+  var hero=document.querySelector('.hero, .story-hero');
+  if(hero&&window.HTMLCanvasElement){
+    var cv=document.createElement('canvas');cv.className='fx-net';cv.setAttribute('aria-hidden','true');
+    var au=hero.querySelector('.fx-aurora');hero.insertBefore(cv,au?au.nextSibling:hero.firstChild);
+    var cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),pts=[],mx=-9999,my=-9999,vis=true,raf=0;
+    var size=function(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(70,Math.max(24,W*H/16000)));pts=[];for(var k=0;k<n;k++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});};
+    var draw=function(){raf=0;if(!vis||document.hidden)return;cx.clearRect(0,0,W,H);var L=130;
+      for(var a=0;a<pts.length;a++){var p=pts[a];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        var dx=mx-p.x,dy=my-p.y,dm=Math.sqrt(dx*dx+dy*dy);if(dm<180){p.x+=dx*.012;p.y+=dy*.012;}
+        for(var b=a+1;b<pts.length;b++){var q=pts[b],ex=p.x-q.x,ey=p.y-q.y,d=Math.sqrt(ex*ex+ey*ey);
+          if(d<L){cx.strokeStyle='rgba(79,70,229,'+(0.22*(1-d/L)).toFixed(3)+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}}
+        if(dm<180){cx.strokeStyle='rgba(8,145,178,'+(0.35*(1-dm/180)).toFixed(3)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke();}
+        cx.fillStyle=a%3?'rgba(79,70,229,.55)':'rgba(8,145,178,.6)';cx.beginPath();cx.arc(p.x,p.y,a%5?1.6:2.4,0,6.283);cx.fill();}
+      raf=requestAnimationFrame(draw);};
+    var go=function(){if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(draw);};
+    size();go();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,200);});
+    if(io)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go();}).observe(hero);
+    document.addEventListener('visibilitychange',go);
+    if(fine){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+      hero.addEventListener('pointerleave',function(){mx=my=-9999;});}
+  }
+
+  if(!fine)return;
+  /* 6. Cursor ring that grows over anything clickable */
+  var ring=document.createElement('div');ring.className='fx-ring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
+  var tx=0,ty=0,rx=0,ry=0,on=false;
+  document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;if(!on){on=true;rx=tx;ry=ty;ring.classList.add('is-on');loop();}
+    ring.classList.toggle('is-hot',!!(e.target.closest&&e.target.closest('a,button,summary,label,input,select,textarea,[role="button"]')));},{passive:true});
+  document.addEventListener('pointerleave',function(){ring.classList.remove('is-on');on=false;});
+  function loop(){if(!on)return;rx+=(tx-rx)*.22;ry+=(ty-ry)*.22;ring.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';requestAnimationFrame(loop);}
+})();
+</script>
+<!-- FX2:END -->
 </body>
 </html>
