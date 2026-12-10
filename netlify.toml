@@ -3,14 +3,16 @@
 #   - every pull request gets its own preview URL (deploy preview), posted on the PR
 [build]
   publish = "public"
-  # No build command: public/ is served as-is. Netlify still runs `npm install`
-  # because package.json exists, which the Functions need (@netlify/blobs).
+  # No build command: public/ is served as-is.
 
 [build.environment]
   NODE_VERSION = "22"
 
-[functions]
-  directory = "netlify/functions"
+# The SEO Bootcamp was retired in Dec 2026. Send its old address to the homepage.
+[[redirects]]
+  from = "/bootcamp-course.html"
+  to = "/"
+  status = 301
 
 # Deploy previews are not indexed by Google (Netlify adds X-Robots-Tag: noindex
 # to preview URLs automatically), so they're safe to share with clients.

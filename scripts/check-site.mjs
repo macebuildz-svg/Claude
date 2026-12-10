@@ -17,7 +17,7 @@ const LIVE = process.argv.includes("--live");
 // Pages that are not real content and should be skipped by the SEO checks.
 const NON_CONTENT = new Set(["google40f2cada0403c2e0.html"]);
 // Pages that are deliberately left out of sitemap.xml. Add a page here only on purpose.
-const SITEMAP_EXEMPT = new Set(["bootcamp-course.html"]);
+const SITEMAP_EXEMPT = new Set([]);
 
 const errors = [];
 const warnings = [];

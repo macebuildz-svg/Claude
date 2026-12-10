@@ -1,7 +1,7 @@
 # Mace Buildz — macebuildz.com
 
 Business site for Mace Buildz (owner: Malachi H, GitHub `macebuildz-svg`): flat-rate small-business websites
-(from $700, $75 paid consultation), client case studies, and the Local SEO Bootcamp ($497 preorder).
+(from $700, $75 paid consultation), and client case studies. (The Local SEO Bootcamp was retired in Dec 2026; its old URL 301-redirects home.)
 Hosted on Netlify. Contact email on the site: macebuildz@gmail.com.
 
 ## How the owner wants to work
@@ -23,18 +23,12 @@ Hosted on Netlify. Contact email on the site: macebuildz@gmail.com.
 public/                     the whole website, served as-is (no build step)
   index.html                homepage: services, pricing, portfolio, contact
   start.html                5-step "start a build" intake → scope & price
-  bootcamp-course.html      Local SEO Bootcamp preorder + student area (see comment block at top of file)
   work/*.html               client case studies (one page per client)
   sitemap.xml, robots.txt   SEO; every public page must be in sitemap.xml
   _headers                  security headers incl. Content-Security-Policy
   google40f2…html           Google Search Console verification — do not delete
-netlify/functions/          serverless API for the bootcamp (/api/*)
-  _shared/config.mjs        preorder drop date + price (also duplicated in bootcamp-course.html)
-  _shared/students.mjs      student records in Netlify Blobs ("bootcamp-students")
-  verify-purchase.mts       checks a Stripe Checkout session (STRIPE_SECRET_KEY env var)
-  lessons/progress/download/my-status.mts   need a logged-in Netlify Identity user who bought
 scripts/check-site.mjs      site checks (see below)
-netlify.toml                publish = public, functions dir
+netlify.toml                publish = public, redirects
 ```
 
 Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: dark background,
@@ -45,17 +39,11 @@ starting point for a new one (e.g. a new case study → copy `public/work/spa-4-
 
 - **Content-Security-Policy** lives in `public/_headers`. Any new outside script, font, image host, iframe
   or analytics tag must be added to the matching directive there, or it will be silently blocked in production.
-  Currently allowed: Google Tag Manager/Analytics (`G-K82MWVRFGR`), Metricool tracker, cdnjs, Netlify Identity.
+  Currently allowed: Google Tag Manager/Analytics (`G-K82MWVRFGR`), Metricool tracker, cdnjs.
 - **New page checklist:** unique `<title>` (≤ 60 chars), `<meta name="description">` (≤ 155 chars),
   `<link rel="canonical" href="https://macebuildz.com/<path>">`, exactly one `<h1>`, `og:title`,
   alt text on every image, the same analytics snippets as other pages, a link to it from somewhere
   (usually `index.html`), and an entry in `public/sitemap.xml`.
-- `bootcamp-course.html` is deliberately left out of the sitemap (listed in `SITEMAP_EXEMPT` in the check script).
-- The bootcamp drop date and price exist in two places: `netlify/functions/_shared/config.mjs` and the
-  `DROP_DATE_ISO` in `public/bootcamp-course.html`. Change both together. The price must also match the
-  Stripe Payment Link, which only the owner can change.
-- Functions need a real Netlify build (git deploy), not a drag-and-drop zip upload, because the
-  `@netlify/blobs` dependency has to be installed. Netlify Identity must be enabled in the dashboard.
 
 ## Checks
 
@@ -64,8 +52,8 @@ node scripts/check-site.mjs          # broken internal links, SEO basics, sitema
 node scripts/check-site.mjs --live   # + live site, security headers, every external link
 ```
 
-Run the first one before opening any PR. It runs automatically on every PR and production push (`.github/workflows/site-checks.yml`),
-along with a compile check of the Functions. Errors fail the PR; warnings are advice.
+Run the first one before opening any PR. It runs automatically on every PR and production push (`.github/workflows/site-checks.yml`).
+Errors fail the PR; warnings are advice.
 
 ## Automation
 
