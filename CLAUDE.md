@@ -40,6 +40,8 @@ starting point for a new one (e.g. a new case study → copy `public/work/spa-4-
 - **Content-Security-Policy** lives in `public/_headers`. Any new outside script, font, image host, iframe
   or analytics tag must be added to the matching directive there, or it will be silently blocked in production.
   Currently allowed: Google Tag Manager/Analytics (`G-K82MWVRFGR`), Metricool tracker, cdnjs.
+  `check-site.mjs` fails a PR if a page loads a script/stylesheet/iframe from a host the CSP doesn't list,
+  or if anything in the repo looks like a secret key. Security contact: `public/.well-known/security.txt` + `SECURITY.md`.
 - **New page checklist:** unique `<title>` (≤ 60 chars), `<meta name="description">` (≤ 155 chars),
   `<link rel="canonical" href="https://macebuildz.com/<path>">`, exactly one `<h1>`, `og:title`,
   alt text on every image, the same analytics snippets as other pages, a link to it from somewhere

@@ -162,6 +162,71 @@ async function check(url, opts = {}) {
   }
 }
 
+// ---- security ----
+// 1. Secrets must never be committed (this repo is public). Scans every text file in the repo.
+const SECRET_PATTERNS = [
+  [/\b(sk|rk)_(live|test)_[0-9a-zA-Z]{16,}/, "Stripe secret key"],
+  [/\bwhsec_[0-9a-zA-Z]{16,}/, "Stripe webhook secret"],
+  [/\bsk-ant-[0-9a-zA-Z_-]{20,}/, "Anthropic API key"],
+  [/\b(ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{30,}|\bgithub_pat_[0-9A-Za-z_]{40,}/, "GitHub token"],
+  [/\bnfp_[0-9A-Za-z]{30,}/, "Netlify access token"],
+  [/\bAKIA[0-9A-Z]{16}\b/, "AWS access key"],
+  [/\bxox[abposr]-[0-9A-Za-z-]{10,}/, "Slack token"],
+  [/-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, "private key"],
+];
+const repoFiles = (await walk(ROOT)).filter(
+  (f) => !/[\\/](\.git|node_modules)[\\/]/.test(f) && /\.(html|js|mjs|cjs|ts|json|toml|ya?ml|md|txt|xml|env|_headers|_redirects)$|[\\/](_headers|_redirects|\.env[^\\/]*)$/.test(f)
+);
+for (const f of repoFiles) {
+  const text = await readFile(f, "utf8");
+  for (const [re, label] of SECRET_PATTERNS) {
+    if (re.test(text)) err(relative(ROOT, f), `looks like it contains a ${label}. Never commit secrets: remove it and rotate the key.`);
+  }
+}
+
+// 2. Every script/stylesheet/iframe host a page loads must be allowed by the CSP in public/_headers,
+//    or the browser silently blocks it in production.
+const headersText = await readFile(join(PUBLIC, "_headers"), "utf8").catch(() => "");
+const cspLine = headersText.match(/^\s*Content-Security-Policy:\s*(.+)$/im)?.[1] ?? "";
+if (!cspLine) err("public/_headers", "no Content-Security-Policy found");
+for (const h of ["X-Frame-Options", "X-Content-Type-Options", "Strict-Transport-Security", "Referrer-Policy", "Permissions-Policy"]) {
+  if (!new RegExp(`^\\s*${h}:`, "im").test(headersText)) err("public/_headers", `missing the ${h} header`);
+}
+const csp = Object.fromEntries(
+  cspLine.split(";").map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map(([k, ...v]) => [k.toLowerCase(), v])
+);
+function cspAllows(directive, url) {
+  const list = csp[directive] ?? csp["default-src"] ?? [];
+  let host;
+  try { host = new URL(url).host; } catch { return true; }
+  return list.some((src) => {
+    const m = src.match(/^(https?:\/\/)?(\*\.)?([^/]+)/);
+    if (!m || src.startsWith("'")) return false;
+    return m[2] ? host.endsWith("." + m[3]) : host === m[3];
+  });
+}
+for (const [i, file] of files.entries()) {
+  const page = pages[i];
+  const raw = await readFile(file, "utf8");
+  const html = raw.replace(/<!--[\s\S]*?-->/g, "");
+  const loads = [];
+  for (const m of html.matchAll(/<script\b[^>]*\ssrc=["'](https?:\/\/[^"']+)/gi)) loads.push(["script-src", m[1]]);
+  // Scripts added from JavaScript, e.g. s.src = 'https://cdn.../lib.js'
+  for (const m of html.matchAll(/\.src\s*=\s*["'](https?:\/\/[^"']+\.js[^"']*)/gi)) loads.push(["script-src", m[1]]);
+  for (const m of html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)) {
+    const href = attr(m[0], "href");
+    if (href && /^https?:/.test(href)) loads.push(["style-src", href]);
+  }
+  for (const m of html.matchAll(/<iframe\b[^>]*\ssrc=["'](https?:\/\/[^"']+)/gi)) loads.push(["frame-src", m[1]]);
+  for (const [dir, url] of loads) {
+    if (!cspAllows(dir, url)) err(page, `loads ${url}, but its host isn't in ${dir} in public/_headers, so it will be blocked in production`);
+  }
+  // Links that open a new tab should not give that tab control of ours.
+  for (const m of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+    if (!/noopener|noreferrer/i.test(attr(m[0], "rel") ?? "")) warn(page, `target="_blank" link without rel="noopener": ${m[0].slice(0, 80)}`);
+  }
+}
+
 if (LIVE) {
   // Every page on the live site loads
   for (const page of pages) {
@@ -173,7 +238,7 @@ if (LIVE) {
   // Security headers are being served
   try {
     const home = await fetch(`${SITE}/`);
-    for (const h of ["content-security-policy", "strict-transport-security", "x-frame-options"]) {
+    for (const h of ["content-security-policy", "strict-transport-security", "x-frame-options", "x-content-type-options"]) {
       if (!home.headers.get(h)) err("live", `homepage is missing the ${h} header (check public/_headers)`);
     }
   } catch (e) {
