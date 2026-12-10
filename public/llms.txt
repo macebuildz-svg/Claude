@@ -1,0 +1,30 @@
+# Mace Buildz
+
+> Mace Buildz is an independent web design studio based in the Bronx, NY, building fast, custom, SEO-ready websites for small businesses anywhere in the United States. Flat prices from $700. Every project starts with a $75 paid consultation.
+
+## Services
+- [Small business website design](https://macebuildz.com/services/small-business-website-design.html): custom, hand-coded sites at flat prices ($700 to $7,500)
+- [Local SEO](https://macebuildz.com/services/local-seo-services.html): Google Business Profile setup, on-page SEO, SEO management from $500/month
+- [Website redesign](https://macebuildz.com/services/website-redesign.html): rebuilds of slow or dated sites that keep existing search rankings
+- [Web design for contractors](https://macebuildz.com/services/web-design-for-contractors.html): lead-focused sites for plumbers, HVAC, electricians and other home services
+
+## Pricing
+- The One-Pager: $700
+- The Local Business Site: $900
+- The Portfolio: $1,200
+- The Service Business Engine: $3,500
+- The Storefront: $5,000
+- The Regional Business Engine: $7,500
+- Booking & Scheduling Site: quoted
+- Site Management from $120/month; SEO Management from $500/month
+
+## Case studies
+- [Delivery By Chams LLC](https://macebuildz.com/work/delivery-by-chams-llc.html): same-day courier, local SEO
+- [Urgent Care of NJ](https://macebuildz.com/work/urgent-care-of-nj.html): bilingual two-location medical practice
+- [UNFAZEDREALITY](https://macebuildz.com/work/unfazedreality.html): photography portfolio
+- [$.P.A. 4.0](https://macebuildz.com/work/spa-4-0.html): Shopify streetwear storefront
+
+## Contact
+- [Start a project](https://macebuildz.com/start.html)
+- Email: macebuildz@gmail.com
+- Instagram: https://www.instagram.com/macebuildz/

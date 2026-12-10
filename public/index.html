@@ -16,12 +16,8 @@
   tags, og:url, and every schema @id across both pages point here. If the
   domain ever changes again, update it in both index.html and start.html.
 
-  OG IMAGE: intentionally omitted (no og:image / twitter:image tag) on both
-  pages. No 1200x630 asset exists yet, and a tag pointing at a missing file
-  renders worse in link previews than no tag at all. Once real art exists,
-  add <meta property="og:image" content="<domain>/og-image.jpg"> (+ width/
-  height) and the matching twitter:image tag, and switch twitter:card back
-  to "summary_large_image" — on both pages.
+  SHARE IMAGE: public/og-image.png (1200x630) is used by og:image / twitter:image
+  on every page. Regenerate it if the headline or palette changes.
 
   STRIPE CONSULTATION PAYMENT LINK — LIVE, not a placeholder. The $75
   consultation "Pay & Book" buttons on this page (pricing note, FAQ) point
@@ -59,16 +55,17 @@
 <meta property="og:title" content="Mace Buildz — Websites That Bring The Work In">
 <meta property="og:description" content="We design and build complete sites for small businesses and creatives — structured for search, fast on mobile, and live in days, not months.">
 <meta property="og:url" content="https://macebuildz.com/">
-<!-- og:image intentionally omitted: no image asset exists yet. A missing tag
-     degrades gracefully to a text-only preview card; a tag pointing at a
-     404 can render as a broken-image icon on some platforms, which is worse.
-     Add og:image + twitter:image (1200x630) once real art exists. -->
+<meta property="og:image" content="https://macebuildz.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mace Buildz: small business websites that bring the work in.">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mace Buildz — Websites That Bring The Work In">
 <meta name="twitter:description" content="Flat-rate websites for small businesses and creatives. From $700. Live in 3–7 days. SEO built in.">
+<meta name="twitter:image" content="https://macebuildz.com/og-image.png">
 
 <!-- Nationwide: the studio is based in the Bronx, but clients can be anywhere in the US.
      No geo.* tags on purpose: they'd tie the site to one city. -->
@@ -80,15 +77,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23C8FF3D' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": "WebSite",
+      "@id": "https://macebuildz.com/#website",
+      "url": "https://macebuildz.com/",
+      "name": "Mace Buildz",
+      "description": "Web design and local SEO for small businesses across the US.",
+      "publisher": { "@id": "https://macebuildz.com/#business" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ProfessionalService",
       "@id": "https://macebuildz.com/#business",
       "name": "Mace Buildz",
+      "alternateName": "Mace Buildz Web Design",
+      "slogan": "Small business websites that actually bring the work in.",
+      "logo": "https://macebuildz.com/logo-512.png",
+      "image": "https://macebuildz.com/og-image.png",
+      "knowsAbout": ["Web design", "Small business websites", "Local SEO", "Search engine optimization", "Website redesign", "Shopify", "Conversion rate optimization"],
       "description": "Web design studio based in the Bronx, NY, building fast, clean, conversion-focused websites for small businesses and independent creatives anywhere in the United States.",
       "url": "https://macebuildz.com/",
       "email": "macebuildz@gmail.com",
@@ -120,6 +132,7 @@
       "@type": "Service",
       "@id": "https://macebuildz.com/#service-webdesign",
       "serviceType": "Website Design and Development",
+      "url": "https://macebuildz.com/services/small-business-website-design.html",
       "provider": { "@id": "https://macebuildz.com/#business" },
       "areaServed": { "@type": "Country", "name": "United States" },
       "description": "Hand-coded marketing sites, portfolios, booking systems and storefronts with local SEO built in.",
@@ -134,6 +147,7 @@
       "@type": "Service",
       "@id": "https://macebuildz.com/#service-seo",
       "serviceType": "Local SEO and Site Management",
+      "url": "https://macebuildz.com/services/local-seo-services.html",
       "provider": { "@id": "https://macebuildz.com/#business" },
       "description": "Ongoing site management from $120/mo and SEO management from $500/mo.",
       "areaServed": { "@type": "Country", "name": "United States" }
@@ -895,7 +909,7 @@ body.menu-open{overflow:hidden;}
   .proc__grid--3{grid-template-columns:1fr;}
   .price-col,.form-card,.contact-card{padding:32px 28px;}
   .case__body{padding:30px 28px 28px;}
-  .footer__grid{grid-template-columns:1.5fr 1fr 1fr;}
+  .footer__grid{grid-template-columns:1.5fr 1fr 1fr 1fr;}
 }
 @media (min-width:1024px){
   .nav__links{display:flex;}
@@ -1381,6 +1395,7 @@ body.menu-open{overflow:hidden;}
       <p class="eyebrow">Services</p>
       <h2 class="h2">Website design services, <span class="accent">built around your business.</span></h2>
       <p class="sub">Every site is designed for your brand, not pulled from a theme. These are the starting structures, each with a fixed price so you know the number before we talk. Drag any card to turn it.</p>
+      <p class="sub" style="font-size:15px;">Looking for something specific? <a class="accent" href="services/small-business-website-design.html">Small business websites</a> · <a class="accent" href="services/local-seo-services.html">Local SEO</a> · <a class="accent" href="services/website-redesign.html">Website redesign</a> · <a class="accent" href="services/web-design-for-contractors.html">Websites for contractors</a></p>
     </div>
 
     <div class="tpl__grid" id="tpl-grid">
@@ -2047,6 +2062,16 @@ body.menu-open{overflow:hidden;}
           <a href="#addons">Add-Ons</a>
           <a href="#faq">FAQ</a>
           <a href="start.html">Start a Build</a>
+        </div>
+      </nav>
+
+      <nav aria-label="Services" class="footer-services">
+        <div class="footer__h">Services</div>
+        <div class="footer__links">
+          <a href="services/small-business-website-design.html">Small Business Websites</a>
+          <a href="services/local-seo-services.html">Local SEO</a>
+          <a href="services/website-redesign.html">Website Redesign</a>
+          <a href="services/web-design-for-contractors.html">Websites for Contractors</a>
         </div>
       </nav>
 
