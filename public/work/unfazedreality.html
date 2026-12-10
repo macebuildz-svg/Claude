@@ -454,6 +454,70 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .proc__grid::after{transition:none;}
 }
 /* FX2:END */
+/* DEV:START — 3D device showcase for case studies + page-to-page morph. */
+@view-transition{navigation:auto;}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1);}
+.dev{display:block;position:relative;perspective:1700px;padding:7% 6% 11%;border-radius:20px;color:inherit;text-decoration:none;
+  background:radial-gradient(120% 90% at 30% 0%,#EEF2FF 0%,rgba(238,242,255,0) 60%),radial-gradient(90% 80% at 100% 100%,#ECFEFF,rgba(236,254,255,0) 60%),linear-gradient(180deg,#F8FAFF,#EEF2FA);
+  border:1px solid var(--border);overflow:hidden;isolation:isolate;}
+.dev::before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(79,70,229,.28),transparent);filter:blur(10px);z-index:-1;}
+.dev__stage{display:block;position:relative;transform-style:preserve-3d;transform:rotateX(var(--drx,9deg)) rotateY(var(--dry,-15deg)) rotateZ(1deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+.dev__laptop{display:block;width:84%;transform-style:preserve-3d;}
+.dev__lid{display:block;border-radius:14px 14px 6px 6px;background:linear-gradient(160deg,#1E293B,#0F172A);padding:1.8%;box-shadow:0 50px 80px -30px rgba(15,23,42,.55),0 0 0 1px rgba(255,255,255,.06) inset;}
+.dev__bar{display:flex;align-items:center;gap:5px;padding:5px 8px 6px;}
+.dev__bar i{width:7px;height:7px;border-radius:50%;background:#334155;flex:none;}
+.dev__bar b{margin-left:8px;font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dev__screen{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#fff;container-type:size;}
+.dev__screen img{display:block;width:100%;height:auto;transition:transform 7s cubic-bezier(.45,0,.2,1);}
+.dev__base{display:block;height:12px;margin:0 -7%;border-radius:2px 2px 18px 18px;background:linear-gradient(180deg,#E2E8F0,#A5B4CB);box-shadow:0 18px 30px -12px rgba(15,23,42,.45);}
+.dev__phone{position:absolute;right:1%;bottom:-3%;width:23%;aspect-ratio:9/19.5;border-radius:22px;padding:2.2%;display:block;
+  background:linear-gradient(160deg,#334155,#0F172A);transform:translateZ(90px) rotateY(10deg);box-shadow:0 40px 60px -20px rgba(15,23,42,.6),0 0 0 1px rgba(255,255,255,.08) inset;}
+.dev__pscreen{display:block;height:100%;border-radius:16px;overflow:hidden;background:#fff;container-type:size;}
+.dev__pscreen img{display:block;width:100%;height:auto;animation:dev-scroll 16s ease-in-out infinite alternate;animation-play-state:paused;}
+.dev.is-live .dev__pscreen img{animation-play-state:running;}
+@keyframes dev-scroll{0%,12%{transform:translateY(0);}88%,100%{transform:translateY(calc(-100% + 100cqh));}}
+.dev:hover .dev__screen img,.dev:focus-visible .dev__screen img{transform:translateY(calc(-100% + 100cqh));}
+.dev:hover .dev__stage,.dev:focus-visible .dev__stage{--drx:4deg;--dry:-6deg;}
+.dev__cta{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);opacity:0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--border);
+  font:600 13px/1 var(--font-body);color:var(--accent);box-shadow:0 10px 30px rgba(15,23,42,.12);transition:opacity .3s ease,transform .3s ease;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.dev:hover .dev__cta,.dev:focus-visible .dev__cta{opacity:1;transform:translate(-50%,0);}
+.dev:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+@media (hover:none){.dev__screen img{animation:dev-scroll 18s ease-in-out infinite alternate;animation-play-state:paused;}.dev.is-live .dev__screen img{animation-play-state:running;}.dev__cta{opacity:1;transform:translate(-50%,0);}}
+.case .dev{margin:-1px -1px 0;border-radius:var(--r) var(--r) 0 0;border-width:0 0 1px;}
+/* Case study pages: snapshot, feature tour, more work, sticky bar */
+.story-hero .dev{margin-top:44px;max-width:980px;}
+.cs-snap{padding:8px 0 24px;}
+.cs-snap__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:0;}
+.cs-snap__grid div{background:var(--glass);padding:20px 22px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+.cs-snap__grid dt{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dim);margin-bottom:10px;}
+.cs-snap__grid dd{margin:0;font-weight:600;color:var(--text);font-size:15px;line-height:1.4;}
+.cs-snap__grid dd a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.cs-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:8px;}
+.cs-feat{position:relative;padding:24px;border-radius:var(--r);border:1px solid var(--border);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(15,23,42,.05);}
+.cs-feat__n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font:700 13px/1 "JetBrains Mono",ui-monospace,monospace;margin-bottom:16px;box-shadow:0 8px 18px rgba(79,70,229,.3);}
+.cs-feat h3{font-size:18px;margin-bottom:8px;}
+.cs-feat p{color:var(--muted);font-size:15px;line-height:1.55;}
+.cs-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px;}
+.cs-more a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--surface);color:inherit;text-decoration:none;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;}
+.cs-more a:hover,.cs-more a:focus-visible{transform:translateY(-4px);box-shadow:0 24px 50px rgba(79,70,229,.14);border-color:rgba(79,70,229,.4);}
+.cs-more img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--border);}
+.cs-more span{display:block;padding:16px 18px;}
+.cs-more small{display:block;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dim);margin-bottom:8px;}
+.cs-more b{font-family:var(--font-display);font-size:18px;}
+.cs-bar{position:fixed;left:50%;bottom:18px;z-index:250;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid var(--border);box-shadow:0 18px 50px rgba(15,23,42,.16);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;max-width:calc(100vw - 24px);}
+.cs-bar.is-on{transform:translate(-50%,0);opacity:1;}
+.cs-bar__name{font:600 14px/1.2 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cs-bar .btn{white-space:nowrap;}
+@media (max-width:560px){.cs-bar__name{display:none;}.cs-bar{padding:6px;}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none;}
+  .dev__stage,.dev__screen img,.cs-bar,.cs-more a{transition:none!important;}
+  .dev__pscreen img,.dev__screen img{animation:none!important;}
+  .dev:hover .dev__screen img{transform:none;}
+}
+/* DEV:END */
 </style>
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"54874826132a3d16b363c93dae3870ab"})});</script>
 </head>
@@ -507,21 +571,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <a class="btn btn--ghost" href="../start.html">Start Your Build →</a>
     </div>
 
-    <div class="mock reveal">
-      <div class="mock__win">
-        <div class="mock__bar">
-          <div class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="mock__url">new.express.adobe.com/webpage/sY9KW8hGJbBlg</div>
-        </div>
-        <div class="mock__view mock__view--photo" role="img" aria-label="Preview of the UNFAZEDREALITY website.">
-          <span class="mock__kicker">Photography</span>
-          <div class="mock__h">UNFAZEDREALITY</div>
-          <div class="mock__bars" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-    </div>
+    <a class="dev" href="https://new.express.adobe.com/webpage/sY9KW8hGJbBlg" target="_blank" rel="noopener noreferrer" style="view-transition-name:dev-unfazedreality" aria-label="Open the live UNFAZEDREALITY website (opens in a new tab)">
+  <span class="dev__stage">
+    <span class="dev__laptop"><span class="dev__lid"><span class="dev__bar" aria-hidden="true"><i></i><i></i><i></i><b>new.express.adobe.com</b></span><span class="dev__screen"><img src="../work/img/unfazedreality-desktop.webp" alt="Illustrated preview of the UNFAZEDREALITY website on a laptop" width="1200" height="2456" decoding="async"></span></span><span class="dev__base" aria-hidden="true"></span></span>
+    <span class="dev__phone"><span class="dev__pscreen"><img src="../work/img/unfazedreality-mobile.webp" alt="Illustrated preview of the UNFAZEDREALITY website on a phone" width="520" height="1352" decoding="async"></span></span>
+  </span>
+  <span class="dev__cta" aria-hidden="true">Open live site ↗</span>
+</a>
   </div>
   <div class="story-hero__foot"></div>
+</section>
+
+<section class="cs-snap" aria-label="Project snapshot">
+  <div class="container">
+    <dl class="cs-snap__grid reveal"><div><dt>Client</dt><dd>UNFAZEDREALITY</dd></div><div><dt>Industry</dt><dd>Photography / creative portfolio</dd></div><div><dt>Audience</dt><dd>People arriving from social media, mostly on phones</dd></div><div><dt>Built on</dt><dd>Adobe Express web page</dd></div><div><dt>Scope</dt><dd>Single scrolling portfolio with booking path</dd></div><div><dt>Live site</dt><dd><a href="https://new.express.adobe.com/webpage/sY9KW8hGJbBlg" target="_blank" rel="noopener noreferrer">new.express.adobe.com ↗<span class="sr-only"> (opens in a new tab)</span></a></dd></div></dl>
+  </div>
 </section>
 
 <section class="story__section">
@@ -585,6 +649,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <section class="story__section">
   <div class="container">
     <div class="section-head reveal">
+      <p class="eyebrow">Inside the build</p>
+      <h2 class="h2">The features doing the work</h2>
+    </div>
+    <div class="cs-feats"><article class="cs-feat reveal"><span class="cs-feat__n" aria-hidden="true">01</span><h3>Full-bleed gallery</h3><p>The photographs fill the screen edge to edge, so the work is the first and last thing people see.</p></article><article class="cs-feat reveal"><span class="cs-feat__n" aria-hidden="true">02</span><h3>A scroll rhythm that breathes</h3><p>A clean vertical flow gives each frame its own moment, with no splash screens or scroll traps.</p></article><article class="cs-feat reveal"><span class="cs-feat__n" aria-hidden="true">03</span><h3>Type that stays out of the way</h3><p>Minimal typographic overlay, so nothing competes with the images.</p></article><article class="cs-feat reveal"><span class="cs-feat__n" aria-hidden="true">04</span><h3>Straight to booking</h3><p>A direct contact path for inquiries, built to load fast on the phones social traffic arrives on.</p></article></div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<section class="story__section">
+  <div class="container">
+    <div class="section-head reveal">
       <p class="eyebrow">05 — Built With</p>
       <h2 class="h2">Tools &amp; techniques</h2>
     </div>
@@ -594,6 +670,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       <span class="chip">Responsive</span>
       <span class="chip">Portfolio UX</span>
     </div>
+  </div>
+</section>
+
+<section class="story__section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">More work</p>
+      <h2 class="h2">Next case study</h2>
+    </div>
+    <nav class="cs-more reveal" aria-label="Other case studies"><a href="urgent-care-of-nj.html"><img src="img/urgent-care-of-nj-desktop.webp" alt="" width="1200" height="1690" loading="lazy" decoding="async"><span><small>Healthcare</small><b>Urgent Care of NJ</b></span></a><a href="spa-4-0.html"><img src="img/spa-4-0-desktop.webp" alt="" width="1200" height="1516" loading="lazy" decoding="async"><span><small>Streetwear</small><b>$.P.A. 4.0</b></span></a><a href="delivery-by-chams-llc.html"><img src="img/delivery-by-chams-desktop.webp" alt="" width="1200" height="1676" loading="lazy" decoding="async"><span><small>Same-day courier</small><b>Delivery By Chams LLC</b></span></a></nav>
   </div>
 </section>
 
@@ -609,6 +695,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
 </section>
 
+<div class="cs-bar" inert><span class="cs-bar__name">UNFAZEDREALITY</span><a class="btn btn--ghost btn--sm" href="https://new.express.adobe.com/webpage/sY9KW8hGJbBlg" target="_blank" rel="noopener noreferrer">Visit live site ↗<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--primary btn--sm" href="../start.html">Start your build</a></div>
 </main>
 
 <footer class="footer">
@@ -833,5 +920,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 })();
 </script>
 <!-- FX2:END -->
+<script>
+/* DEV:START — device mockups follow the cursor; phone screens scroll only while on screen; sticky case-study bar. */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var devs=document.querySelectorAll('.dev');
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-live',e.isIntersecting);});},{threshold:.25});devs.forEach(function(d){o.observe(d);});}
+  if(fine&&!reduce)devs.forEach(function(d){var s=d.querySelector('.dev__stage');
+    d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      s.style.setProperty('--dry',(-6+x*14).toFixed(2)+'deg');s.style.setProperty('--drx',(4-y*10).toFixed(2)+'deg');});
+    d.addEventListener('pointerleave',function(){s.style.removeProperty('--dry');s.style.removeProperty('--drx');});});
+  var bar=document.querySelector('.cs-bar'),hero=document.querySelector('.story-hero');
+  if(bar&&hero){var tk=false;var f=function(){tk=false;var r=hero.getBoundingClientRect(),cta=document.querySelector('.callout');
+      var past=r.bottom<0,end=cta&&cta.getBoundingClientRect().top<window.innerHeight;bar.classList.toggle('is-on',past&&!end);bar.toggleAttribute('inert',!(past&&!end));};
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f);}},{passive:true});f();}
+})();
+</script>
+<!-- DEV:END -->
 </body>
 </html>
