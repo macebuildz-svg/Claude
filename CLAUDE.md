@@ -24,6 +24,10 @@ public/                     the whole website, served as-is (no build step)
   index.html                homepage: services, pricing, portfolio, contact
   start.html                5-step "start a build" intake → scope & price
   work/*.html               client case studies (one page per client)
+  services/*.html           service landing pages (SEO), linked from the homepage and every footer
+  terms.html, privacy.html  Terms of Service and Privacy Policy
+  404.html                  page-not-found (root-absolute links, noindex)
+  llms.txt                  plain-text summary for AI search tools; keep prices in sync
   sitemap.xml, robots.txt   SEO; every public page must be in sitemap.xml
   _headers                  security headers incl. Content-Security-Policy
   google40f2…html           Google Search Console verification — do not delete
@@ -33,10 +37,14 @@ netlify.toml                publish = public, redirects
 
 Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: light "aurora glass" look
 (`--bg:#F6F8FC`, indigo accent `--accent:#4F46E5`, gradient `--grad`, white text on accent via `--on-accent`),
-Space Grotesk headings, Inter body, JetBrains Mono labels (Google Fonts). Colors live in each page's `:root` tokens;
-the futuristic effects (glass cards, cursor spotlight, tilt, aurora, scroll bar) live in the `/* FX:START … FX:END */`
-CSS block and the FX script before `</body>`, and must stay off when `prefers-reduced-motion` is set. Copy an existing page as the
-starting point for a new one (e.g. a new case study → copy `public/work/spa-4-0.html`).
+Space Grotesk headings, Inter body, JetBrains Mono labels (Google Fonts). Logo: white "M" with a cyan dot on an
+indigo-to-cyan gradient tile (`.wordmark__mark`; `public/logo-512.png`, `apple-touch-icon.png`, inline SVG favicon).
+Colors live in each page's `:root` tokens. The futuristic effects live in two marked layers on every page:
+`FX:START … FX:END` (glass, aurora, spotlight, tilt, scroll bar) and `FX2:START … FX2:END` (hero constellation,
+headline reveal, process line, ripple, cursor ring), CSS and a script before `</body>`. Edit them on all pages
+together, and keep motion off when `prefers-reduced-motion` is set. Copy an existing page as the starting point
+for a new one (a new case study → copy `public/work/spa-4-0.html`; a new service page → copy one in
+`public/services/`). Share image: `public/og-image.png` (1200x630), used by og:image on every page.
 
 ## Rules that are easy to break
 
@@ -65,6 +73,8 @@ Errors fail the PR; warnings are advice.
 - **Site checks** — every PR and every push to the production branch.
 - **Weekly health** — Mondays, checks the live site and opens an issue labelled `site-health` if
   anything broke; closes it again once the check passes.
+- **The repo is public** (since 2026-12-10, so Netlify builds Claude's commits). Never commit secrets,
+  client contact details or private notes. The @claude workflow only runs for the repo owner.
 - **@claude** — writing `@claude <request>` in an issue or PR comment runs Claude in GitHub Actions
   (`.github/workflows/claude.yml`), which answers or opens a PR. Needs the `CLAUDE_CODE_OAUTH_TOKEN`
   or `ANTHROPIC_API_KEY` repository secret.
