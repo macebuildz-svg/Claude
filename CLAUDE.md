@@ -24,6 +24,10 @@ public/                     the whole website, served as-is (no build step)
   index.html                homepage: services, pricing, portfolio, contact
   start.html                5-step "start a build" intake → scope & price
   work/*.html               client case studies (one page per client)
+  services/*.html           service landing pages (SEO), linked from the homepage and every footer
+  terms.html, privacy.html  Terms of Service and Privacy Policy
+  404.html                  page-not-found (root-absolute links, noindex)
+  llms.txt                  plain-text summary for AI search tools; keep prices in sync
   sitemap.xml, robots.txt   SEO; every public page must be in sitemap.xml
   _headers                  security headers incl. Content-Security-Policy
   google40f2…html           Google Search Console verification — do not delete
@@ -31,9 +35,11 @@ scripts/check-site.mjs      site checks (see below)
 netlify.toml                publish = public, redirects
 ```
 
-Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: dark background,
-orange accent `#FF8A00`, Space Grotesk headings, Inter body (Google Fonts). Copy an existing page as the
-starting point for a new one (e.g. a new case study → copy `public/work/spa-4-0.html`).
+Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style (Dec 2026 redesign):
+near-black background `--bg:#09090B`, lime accent `--accent:#C8FF3D` with dark `--on-accent` text on
+lime buttons, Space Grotesk headings, Inter body (Google Fonts). Copy an existing page as the starting
+point for a new one (a new case study → copy `public/work/spa-4-0.html`; a new service page → copy one in
+`public/services/`). Share image: `public/og-image.png` (1200x630), used by og:image on every page.
 
 ## Rules that are easy to break
 
@@ -62,6 +68,8 @@ Errors fail the PR; warnings are advice.
 - **Site checks** — every PR and every push to the production branch.
 - **Weekly health** — Mondays, checks the live site and opens an issue labelled `site-health` if
   anything broke; closes it again once the check passes.
+- **The repo is public** (since 2026-12-10, so Netlify builds Claude's commits). Never commit secrets,
+  client contact details or private notes. The @claude workflow only runs for the repo owner.
 - **@claude** — writing `@claude <request>` in an issue or PR comment runs Claude in GitHub Actions
   (`.github/workflows/claude.yml`), which answers or opens a PR. Needs the `CLAUDE_CODE_OAUTH_TOKEN`
   or `ANTHROPIC_API_KEY` repository secret.
