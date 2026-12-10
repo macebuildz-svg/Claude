@@ -80,7 +80,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0B'/%3E%3Cpath d='M7 24V8l9 9 9-9v16' stroke='%23FF8A00' stroke-width='3' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
 <script type="application/ld+json">
 {
@@ -960,7 +959,6 @@ body.menu-open{overflow:hidden;}
       <a class="nav__link" href="#pricing">Pricing</a>
       <a class="nav__link" href="#process">Process</a>
       <a class="nav__link" href="#faq">FAQ</a>
-      <a class="nav__link" href="bootcamp-course.html">Bootcamp</a>
     </nav>
 
     <div class="nav__right">
@@ -978,7 +976,6 @@ body.menu-open{overflow:hidden;}
   <a href="#pricing">Pricing</a>
   <a href="#process">Process</a>
   <a href="#faq">FAQ</a>
-  <a href="bootcamp-course.html">Bootcamp</a>
   <a class="btn btn--primary btn--block" href="start.html">Start a Build</a>
 </div>
 
@@ -1570,22 +1567,6 @@ body.menu-open{overflow:hidden;}
 
 <hr class="hr">
 
-<!-- ==================== BOOTCAMP PREORDER ==================== -->
-<section class="section" id="bootcamp" style="background:var(--accent-soft);">
-  <div class="container">
-    <div class="section-head center reveal">
-      <p class="eyebrow">New — Preorder Now</p>
-      <h2 class="h2">Learn to do this yourself: the <span class="accent">Local SEO Bootcamp</span></h2>
-      <p class="sub">The exact local SEO process behind every site on this page — checklists, scripts, and templates included, not simplified for teaching. 12 lessons, 4 weeks. Doors open September 20, 2026 — preorder now to lock in $497.</p>
-    </div>
-    <div style="display:flex;justify-content:center;">
-      <a class="btn btn--primary" href="bootcamp-course.html">See the curriculum &amp; preorder</a>
-    </div>
-  </div>
-</section>
-
-<hr class="hr">
-
 <!-- ==================== PRICING ==================== -->
 <section class="section" id="pricing">
   <div class="container">
@@ -1961,7 +1942,6 @@ body.menu-open{overflow:hidden;}
           <a href="#process">Process</a>
           <a href="#addons">Add-Ons</a>
           <a href="#faq">FAQ</a>
-          <a href="bootcamp-course.html">Bootcamp</a>
           <a href="start.html">Start a Build</a>
         </div>
       </nav>
@@ -2573,24 +2553,9 @@ body.menu-open{overflow:hidden;}
 </script>
 
 <script>
-(function () {
-  // Netlify Identity's confirmation/recovery/invite emails link back to the site's root
-  // URL, not /bootcamp-course.html — the widget has to be present here too so that link
-  // actually gets processed wherever it lands, then hands the visitor on to their bootcamp.
-  var identity = window.netlifyIdentity;
-  if (!identity) return;
-
-  var hash = window.location.hash || '';
-  var isAuthCallback = /confirmation_token=|recovery_token=|invite_token=/.test(hash);
-
-  identity.on('init', function (user) {
-    if (isAuthCallback && user) {
-      window.location.href = 'bootcamp-course.html';
-    }
-  });
-
-  identity.init();
-})();
+// Old bootcamp students: account emails link to the homepage with a token in the URL.
+// Send them to the student page, which handles the login. Costs nothing for everyone else.
+if (/(confirmation|recovery|invite)_token=/.test(location.hash)) location.replace('bootcamp-course.html' + location.hash);
 </script>
 
 </body>
