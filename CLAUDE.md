@@ -31,8 +31,11 @@ scripts/check-site.mjs      site checks (see below)
 netlify.toml                publish = public, redirects
 ```
 
-Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: dark background,
-orange accent `#FF8A00`, Space Grotesk headings, Inter body (Google Fonts). Copy an existing page as the
+Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: light "aurora glass" look
+(`--bg:#F6F8FC`, indigo accent `--accent:#4F46E5`, gradient `--grad`, white text on accent via `--on-accent`),
+Space Grotesk headings, Inter body, JetBrains Mono labels (Google Fonts). Colors live in each page's `:root` tokens;
+the futuristic effects (glass cards, cursor spotlight, tilt, aurora, scroll bar) live in the `/* FX:START … FX:END */`
+CSS block and the FX script before `</body>`, and must stay off when `prefers-reduced-motion` is set. Copy an existing page as the
 starting point for a new one (e.g. a new case study → copy `public/work/spa-4-0.html`).
 
 ## Rules that are easy to break
