@@ -1,8 +1,0 @@
-{
-  "name": "mace-buildz-site",
-  "private": true,
-  "description": "Static site + Netlify Functions for macebuildz.com. No build step for the site itself (public/ is served as-is) — this file exists only so Netlify installs the runtime dependency Functions need.",
-  "dependencies": {
-    "@netlify/blobs": "^11.0.1"
-  }
-}

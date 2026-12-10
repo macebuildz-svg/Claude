@@ -2552,11 +2552,6 @@ body.menu-open{overflow:hidden;}
 })();
 </script>
 
-<script>
-// Old bootcamp students: account emails link to the homepage with a token in the URL.
-// Send them to the student page, which handles the login. Costs nothing for everyone else.
-if (/(confirmation|recovery|invite)_token=/.test(location.hash)) location.replace('bootcamp-course.html' + location.hash);
-</script>
 
 </body>
 </html>
