@@ -221,6 +221,17 @@ for (const [i, file] of files.entries()) {
   for (const [dir, url] of loads) {
     if (!cspAllows(dir, url)) err(page, `loads ${url}, but its host isn't in ${dir} in public/_headers, so it will be blocked in production`);
   }
+  // The CSP allows no inline JavaScript: scripts must be files in public/js/ loaded with src="...".
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = m[1];
+    if (/\ssrc\s*=/.test(attrs) || /type=["'](application\/ld\+json|application\/json|text\/template)["']/i.test(attrs)) continue;
+    if (m[2].trim()) err(page, `inline <script> found (${m[2].trim().slice(0, 50)}...). Move it to a file in public/js/ and load it with <script src="/js/NAME.js"></script>, or the security policy will block it`);
+  }
+  for (const m of html.matchAll(/<[a-z][^>]*\son[a-z]+\s*=\s*["'][^>]*>/gi)) {
+    err(page, `inline event handler (onclick= etc.) is blocked by the security policy: ${m[0].slice(0, 80)}. Use addEventListener in a public/js/ file`);
+  }
+  if (/\bhref\s*=\s*["']\s*javascript:/i.test(html)) err(page, `javascript: link is blocked by the security policy`);
+
   // Links that open a new tab should not give that tab control of ours.
   for (const m of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
     if (!/noopener|noreferrer/i.test(attr(m[0], "rel") ?? "")) warn(page, `target="_blank" link without rel="noopener": ${m[0].slice(0, 80)}`);

@@ -24,6 +24,7 @@ public/                     the whole website, served as-is (no build step)
   index.html                homepage: services, pricing, portfolio, contact
   start.html                5-step "start a build" intake → scope & price
   work/*.html               client case studies (one page per client)
+  js/*.js                   all JavaScript (no inline scripts: the CSP blocks them)
   services/*.html           service landing pages (SEO), linked from the homepage and every footer
   terms.html, privacy.html  Terms of Service and Privacy Policy
   404.html                  page-not-found (root-absolute links, noindex)
@@ -35,7 +36,9 @@ scripts/check-site.mjs      site checks (see below)
 netlify.toml                publish = public, redirects
 ```
 
-Pages are hand-written single-file HTML with inline CSS/JS. Match the existing style: light "aurora glass" look
+Pages are hand-written HTML with inline CSS. **JavaScript is never inline** (the security policy blocks it): it lives in
+`public/js/*.js` (`page.js` shared page logic, `fx.js`/`fx2.js` effects, `devices.js` mockups, `home.js`, `start.js`,
+`analytics-*.js`) and is loaded with `<script src="/js/NAME.js"></script>` in the same place the code used to sit. Match the existing style: light "aurora glass" look
 (`--bg:#F6F8FC`, indigo accent `--accent:#4F46E5`, gradient `--grad`, white text on accent via `--on-accent`),
 Space Grotesk headings, Inter body, JetBrains Mono labels (Google Fonts). Logo: white "M" with a cyan dot on an
 indigo-to-cyan gradient tile (`.wordmark__mark`; `public/logo-512.png`, `apple-touch-icon.png`, inline SVG favicon).

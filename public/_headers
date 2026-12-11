@@ -5,8 +5,9 @@
 # matching directive below or it will be silently blocked. `node scripts/check-site.mjs` fails the
 # PR when a page loads a script, stylesheet or iframe from a host that isn't listed here.
 #
-# 'unsafe-inline' is still allowed for scripts because every page keeps its JavaScript inline
-# (the analytics snippets and the page effects). Everything else is locked down.
+# Scripts: NO inline JavaScript is allowed. Every script lives in public/js/*.js and is loaded with
+# <script src="/js/...">. Inline <script> blocks and onclick="..." attributes would be blocked, and
+# check-site.mjs fails the PR if it finds one. (Inline styles are still allowed.)
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -15,7 +16,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://tracker.metricool.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://tracker.metricool.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tracker.metricool.com; frame-src 'none'; child-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://tracker.metricool.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://tracker.metricool.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://tracker.metricool.com; frame-src 'none'; child-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
 
 # Plain-text files should never be treated as anything else.
 /.well-known/security.txt
