@@ -16,3 +16,17 @@
 
 # Deploy previews are not indexed by Google (Netlify adds X-Robots-Tag: noindex
 # to preview URLs automatically), so they're safe to share with clients.
+
+# Netlify's own web addresses for the live site serve an exact copy of macebuildz.com. Send them to the
+# real domain so Google only ever sees (and ranks) macebuildz.com. Deploy previews are not affected.
+[[redirects]]
+  from = "https://macebuildz.netlify.app/*"
+  to = "https://macebuildz.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://claude-mace-buildz-website-azandq--macebuildz.netlify.app/*"
+  to = "https://macebuildz.com/:splat"
+  status = 301
+  force = true
