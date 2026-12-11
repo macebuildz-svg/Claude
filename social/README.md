@@ -11,7 +11,7 @@ Nothing in this folder is part of the website: it lives outside `public/`, so it
    (1080x1350, Instagram, Facebook, LinkedIn) next to the file, and fails if any text doesn't fit.
 3. Look at every image before it is used. Fix anything cramped, cut off or off-brand.
 4. Commit the folder and push it, then schedule each post in Metricool with the image's
-   `https://raw.githubusercontent.com/macebuildz-svg/claude/<commit sha>/social/posts/...` URL.
+   `https://raw.githubusercontent.com/macebuildz-svg/Claude/<commit sha>/social/posts/...` URL.
    Pin the URL to the commit sha, not a branch name, so it keeps working.
 
 ## Cadence
