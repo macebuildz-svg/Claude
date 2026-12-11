@@ -1,0 +1,118 @@
+{
+  "week": "2026-12-14",
+  "timezone": "America/New_York",
+  "posts": [
+    {
+      "id": "01-phone-ring",
+      "publish": "2026-12-14T12:20:00",
+      "networks": [
+        "gmb"
+      ],
+      "formats": [
+        "landscape",
+        "portrait"
+      ],
+      "design": {
+        "layout": "headline",
+        "theme": "light",
+        "pill": "Web design + local SEO",
+        "eyebrow": "For plumbers, HVAC, roofers and cleaners",
+        "title": "Websites that make the *phone ring.*",
+        "lead": "Fast, hand-coded sites for service businesses, built to show up on Google. One flat price, agreed before we start.",
+        "chips": [
+          "From $700 flat",
+          "Live in 3 to 7 days",
+          "Anywhere in the US"
+        ],
+        "footer": "Flat prices · You own the code",
+        "visual": "phone",
+        "phone": {
+          "brand": "RIVERA PLUMBING",
+          "tag": "Open 24/7 · Tulsa, OK",
+          "headline": "Burst pipe? We pick up.",
+          "sub": "Licensed plumbers. Upfront prices.",
+          "button": "Get a free quote",
+          "services": [
+            "Water heaters",
+            "Drains",
+            "Leaks",
+            "Repipes"
+          ],
+          "stars": "Trusted by neighbors",
+          "toastTitle": "Incoming call",
+          "toastText": "New customer · water heater"
+        }
+      },
+      "alt": "Mace Buildz graphic: Websites that make the phone ring. Fast, hand-coded sites for service businesses from $700 flat, live in 3 to 7 days, anywhere in the US.",
+      "text": "Your website should make the phone ring.\n\nMace Buildz builds fast, hand-coded websites for service businesses: plumbers, HVAC, roofers, electricians, cleaners, couriers and clinics. You get one flat price, agreed before we start.\n\n• One-Pager: $700, live in about 3 days\n• Local Business Site: $1,400, with a tap-to-call bar, your service area and a Google Map built in\n• You own every line of code\n\nWe work with businesses anywhere in the US. See the work and prices at macebuildz.com"
+    },
+    {
+      "id": "02-three-things",
+      "publish": "2026-12-16T12:20:00",
+      "networks": [
+        "gmb"
+      ],
+      "formats": [
+        "landscape",
+        "portrait"
+      ],
+      "design": {
+        "layout": "list",
+        "theme": "dark",
+        "pill": "Website tip",
+        "title": "3 things your website needs to *get more calls*",
+        "items": [
+          {
+            "title": "Tap-to-call at the top",
+            "text": "Most people find you on a phone. Your number should be one tap away on every page."
+          },
+          {
+            "title": "Your services and area, in plain words",
+            "text": "\"Water heater repair in Tulsa\" tells Google and customers what you do. \"Quality solutions\" doesn't."
+          },
+          {
+            "title": "Proof people can see",
+            "text": "Real reviews and photos of your own jobs build trust faster than stock photos."
+          }
+        ],
+        "footer": "Sites with all three from $700"
+      },
+      "alt": "Mace Buildz website tip: 3 things your website needs to get more calls. 1, tap-to-call at the top. 2, your services and area in plain words. 3, real reviews and photos of your own jobs.",
+      "text": "3 things every service business website needs to get more calls:\n\n1. Tap-to-call at the top. Most people find you on their phone, so your number should be one tap away on every page.\n\n2. Your services and service area in plain words. \"Water heater repair in Tulsa\" tells Google and customers exactly what you do. \"Quality solutions\" doesn't.\n\n3. Proof people can see. Real reviews and photos of your own jobs build trust faster than stock photos.\n\nMissing one? Every Mace Buildz site comes with all three, from $700. macebuildz.com"
+    },
+    {
+      "id": "03-care-plan",
+      "publish": "2026-12-18T12:20:00",
+      "networks": [
+        "gmb"
+      ],
+      "formats": [
+        "landscape",
+        "portrait"
+      ],
+      "design": {
+        "layout": "price",
+        "theme": "light",
+        "pill": "Care plans",
+        "eyebrow": "Site Management",
+        "title": "Your website, *looked after.*",
+        "price": "$120",
+        "per": "/month",
+        "checks": [
+          "Updates and fixes",
+          "Uptime monitoring",
+          "Month to month, cancel anytime"
+        ],
+        "note": "**Plus, $249/month:** up to 2 hours of content changes and a monthly report.",
+        "footer": "Pairs with any Mace Buildz build",
+        "visual": "care",
+        "care": {
+          "site": "yourbusiness.com",
+          "state": "Online"
+        }
+      },
+      "alt": "Mace Buildz care plan graphic: Your website, looked after. Site Management is $120 a month for updates, fixes and uptime monitoring, month to month. Plus is $249 a month with up to 2 hours of content changes and a monthly report.",
+      "text": "A website is never really finished. Site Management keeps yours running for $120 a month: updates, fixes and uptime monitoring. Month to month, cancel anytime.\n\nNeed regular changes too? Site Management Plus is $249 a month and adds up to 2 hours of content changes plus a monthly report.\n\nIt pairs with any Mace Buildz build. Details at macebuildz.com"
+    }
+  ]
+}
