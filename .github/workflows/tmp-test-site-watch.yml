@@ -17,7 +17,7 @@ jobs:
           node-version: 22
       - name: Site Watch (report only, opens no issue)
         run: |
-          node scripts/site-watch.mjs; echo "exit code $?"
+          node scripts/site-watch.mjs && echo "exit 0" || echo "exit code $?"
           echo "--- problems file:"; cat site-watch-problems.txt
       - name: IndexNow dry runs
         env:
