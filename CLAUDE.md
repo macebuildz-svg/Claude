@@ -9,7 +9,8 @@ Hosted on Netlify. Contact email on the site: macebuildz@gmail.com.
 - **Claude does the code. Malachi approves changes and handles money.** Every change goes through a pull
   request. Never push straight to the production branch: it deploys to macebuildz.com automatically.
   The production (default) branch is currently `claude/mace-buildz-website-azandq`. If it gets renamed
-  to `main`, update this line and `.github/workflows/site-checks.yml`. Base every PR on the default branch.
+  to `main`, update this line, `.github/workflows/site-checks.yml` and `.github/workflows/indexnow.yml`.
+  Base every PR on the default branch.
 - Write PR descriptions in plain language (the owner isn't deeply technical). Fill in the PR template,
   and always say under **Needs Malachi** what only the owner can do (Stripe, Netlify dashboard, DNS,
   client sign-off, anything that costs money). Write "Nothing" if there's nothing.
@@ -25,14 +26,21 @@ public/                     the whole website, served as-is (no build step)
   start.html                5-step "start a build" intake → scope & price
   work/*.html               client case studies (one page per client)
   js/*.js                   all JavaScript (no inline scripts: the CSP blocks them)
-  services/*.html           service landing pages (SEO), linked from the homepage and every footer
+  services/*.html           service landing pages (SEO): the four main ones are in every footer; newer trade
+                            pages are linked from the homepage and the closest related service page
   terms.html, privacy.html  Terms of Service and Privacy Policy
   404.html                  page-not-found (root-absolute links, noindex)
   llms.txt                  plain-text summary for AI search tools; keep prices in sync
   sitemap.xml, robots.txt   SEO; every public page must be in sitemap.xml
   _headers                  security headers incl. Content-Security-Policy
   google40f2…html           Google Search Console verification — do not delete
+  BingSiteAuth.xml          Bing Webmaster Tools verification — do not delete
+  aa1748b6….txt             IndexNow key (public on purpose) — do not delete
 scripts/check-site.mjs      site checks (see below)
+scripts/site-watch.mjs      daily uptime + HTTPS certificate check of macebuildz.com and client sites
+scripts/indexnow.mjs        tells Bing and other IndexNow engines which pages changed after a deploy
+social/                     branded social post templates and weekly posts for Metricool (not deployed;
+                            see social/README.md)
 netlify.toml                publish = public, redirects
 ```
 
@@ -78,6 +86,11 @@ Errors fail the PR; warnings are advice.
 - **Site checks** — every PR and every push to the production branch.
 - **Weekly health** — Mondays, checks the live site and opens an issue labelled `site-health` if
   anything broke; closes it again once the check passes.
+- **Site Watch** — daily, checks that macebuildz.com and every client site load and that their HTTPS
+  certificates aren't expired or expiring within 14 days. Opens one `site-watch` issue, updates it only when
+  the problems change, and closes it when all pass. New client site → add it to `scripts/site-watch.mjs`.
+- **IndexNow** — after every production push that touches `public/`, waits for the deploy and submits the
+  changed pages listed in `sitemap.xml` to IndexNow (Bing, Yandex, Seznam, Naver). Google uses the sitemap.
 - **The repo is public** (since 2026-12-10, so Netlify builds Claude's commits). Never commit secrets,
   client contact details or private notes. The @claude workflow only runs for the repo owner.
 - **@claude** — writing `@claude <request>` in an issue or PR comment runs Claude in GitHub Actions

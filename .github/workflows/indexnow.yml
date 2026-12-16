@@ -1,0 +1,42 @@
+name: IndexNow
+
+# After a change goes live, tells Bing and the other IndexNow search engines
+# (Yandex, Seznam, Naver) which pages changed, so they re-crawl them soon.
+# Google doesn't use IndexNow; it reads sitemap.xml.
+#
+# Runs on every push to the production branch that touches public/. It waits
+# until Netlify is serving the new version, then submits the changed pages that
+# are listed in sitemap.xml. "Run workflow" by hand submits every page.
+# No secrets needed: the IndexNow key is public by design (public/<key>.txt).
+on:
+  push:
+    # The production branch is currently claude/mace-buildz-website-azandq;
+    # "main" is listed too so nothing breaks if it's renamed later.
+    branches: [main, claude/mace-buildz-website-azandq]
+    paths: ["public/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Submit changed pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: node scripts/indexnow.mjs
