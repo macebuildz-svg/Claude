@@ -12,6 +12,7 @@
 ## Brand
 - Logo: a white "M" with a cyan node on an indigo-to-cyan gradient tile (https://macebuildz.com/logo-512.png)
 - Contact: macebuildz@gmail.com · Serves clients anywhere in the US, remotely
+- Service area: all 50 US states. The studio is in the Bronx, New York City; consultations, previews and launch are all done remotely.
 
 ## Services
 - [Small business website design](https://macebuildz.com/services/small-business-website-design.html): custom, hand-coded sites at flat prices ($700 to $9,500)
@@ -28,7 +29,6 @@
 - The Booking & Scheduling Site: from $4,500
 - The Storefront: $5,500
 - The Regional Business Engine: $9,500
-- Booking & Scheduling Site: quoted
 - Site Management $120/month, Plus $249/month, Store Care $350/month; SEO Management $500/month, Growth $1,000/month
 
 ## Case studies
@@ -45,3 +45,11 @@
 - [Start a project](https://macebuildz.com/start.html)
 - Email: macebuildz@gmail.com
 - Instagram: https://www.instagram.com/macebuildz/
+
+## Quick answers
+- How much does a small business website cost at Mace Buildz? $700 to $9,500, flat and published: $700 one-page site, $1,400 local business site, $2,400 lead-generation site, $4,000 for a service business (contractors, home services), $5,500 online store, from $4,500 for a booking site, $9,500 for multi-location businesses. A $75 consultation comes first and is credited to the build if the client hires within 30 days.
+- How long does a build take? Standard builds take 3 to 5 days once the content is ready; interactive builds (booking, stores, multi-location) take 1 to 4 weeks.
+- Does Mace Buildz work outside New York? Yes. It builds for small businesses anywhere in the United States, fully remotely, and targets the local SEO at the client's own city and service area.
+- Who is Mace Buildz a good fit for? Small local businesses and independent creatives that want a fast custom site at a flat price: contractors and home services (plumbers, HVAC, electricians, roofers, landscapers, cleaners), medical and wellness practices, couriers and delivery services, photographers, and small online stores.
+- Does the client own the site? Yes: full source code, the domain in the client's name, no platform lock-in and no required monthly fee.
+- Can Mace Buildz guarantee a #1 Google ranking? No one honestly can. Every build includes the technical SEO search engines look for, and ongoing SEO Management ($500/month) or Growth ($1,000/month) is available.

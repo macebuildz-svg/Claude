@@ -95,9 +95,8 @@
       "slogan": "Small business websites that actually bring the work in.",
       "logo": { "@type": "ImageObject", "url": "https://macebuildz.com/logo-512.png", "width": 512, "height": 512, "caption": "Mace Buildz logo: a white M on an indigo-to-cyan gradient tile" },
       "image": "https://macebuildz.com/og-image.png",
-      "knowsAbout": ["Web design", "Small business websites", "Local SEO", "Search engine optimization", "Website redesign", "Shopify", "Conversion rate optimization"],
       "description": "Web design and local SEO studio based in the Bronx, NY. Mace Buildz designs and hand-codes fast, conversion-focused websites for small businesses and independent creatives anywhere in the United States: one-page sites, local business sites, portfolios, lead-generation sites, booking systems and online stores. Every build includes mobile-first design, technical SEO, schema markup and full code ownership, at flat published prices.",
-      "knowsAbout": ["Web design", "Local SEO", "Small business websites", "Website redesign", "Shopify storefronts", "Online booking systems", "Schema markup", "Google Business Profile"],
+      "knowsAbout": ["Web design", "Small business websites", "Local SEO", "Search engine optimization", "Website redesign", "Shopify storefronts", "Online booking systems", "Conversion rate optimization", "Schema markup", "Google Business Profile"],
       "url": "https://macebuildz.com/",
       "email": "macebuildz@gmail.com",
       "priceRange": "$75-$9500",
@@ -164,7 +163,10 @@
         { "@type": "Question", "name": "Do you charge for the consultation?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, $75, paid upfront before we book a time, and it comes off your build price if you hire us within 30 days. If you don't move forward, it's non-refundable: it pays for real time reviewing your business, and you keep the written scope and price either way." } },
         { "@type": "Question", "name": "Will my site show up on Google?", "acceptedAnswer": { "@type": "Answer", "text": "Every build ships with the technical SEO Google looks for: clean page structure, titles and descriptions, schema markup, a sitemap, fast mobile load times, and keywords for your services and area. No one can honestly promise a #1 ranking, and you should be wary of anyone who does. What we promise is a site built the right way to compete, plus ongoing SEO Management if you want us to keep pushing." } },
         { "@type": "Question", "name": "Why do you cost less than a big agency?", "acceptedAnswer": { "@type": "Answer", "text": "We're a small studio with no account managers, sales team or office overhead, and we build on fast, simple technology instead of heavy platforms. You pay for design and build time, not layers of people between you and the work." } },
-        { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "The $75 consultation is paid first, on its own, and is credited to your build if you hire us within 30 days. After that: standard builds are half up front, half at launch. Interactive builds are milestone-based, laid out in the quote before we start." } }
+        { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "The $75 consultation is paid first, on its own, and is credited to your build if you hire us within 30 days. After that: standard builds are half up front, half at launch. Interactive builds are milestone-based, laid out in the quote before we start." } },
+        { "@type": "Question", "name": "How much does a small business website cost?", "acceptedAnswer": { "@type": "Answer", "text": "At Mace Buildz, a small business website costs $700 to $9,500 at flat, published prices: $700 for a one-page site, $1,400 for a local business site, $2,400 for a lead-generation Growth Site, and $9,500 for a multi-location Regional Business Engine. Online stores are $5,500 and booking sites start at $4,500. Every project starts with a $75 consultation that comes off the build price if you hire us within 30 days. Domain and hosting are paid separately, usually $10 to $15 a year." }},
+        { "@type": "Question", "name": "What does a website need to show up in local Google search?", "acceptedAnswer": { "@type": "Answer", "text": "Five things do most of the work: a site that loads fast on a phone, a separate page for each service you offer, your city and service area in the page titles and headings, the same business name, phone and address as your Google Business Profile, and LocalBusiness schema markup so Google can read your details. Reviews on your Google Business Profile matter a lot too. Our builds handle the on-site parts; reviews and your profile are the parts you grow over time." }},
+        { "@type": "Question", "name": "Do you build websites for contractors, plumbers and other home services?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Contractors and home-service businesses (plumbers, HVAC, electricians, roofers, landscapers, cleaners) are one of our main specialties. Their sites are built around calls and quote requests: a tap-to-call button on every screen, a page for each service and the towns you cover, and a short quote form. The Service Business Engine ($4,000) is made for this, and smaller businesses often start with the Local Business Site ($1,400)." }}
       ]
     }
   ]
@@ -854,6 +856,7 @@ body.menu-open{overflow:hidden;}
 .faq__q[aria-expanded="true"] .faq__ico::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
 .faq__a{overflow:hidden;max-height:0;transition:max-height 260ms ease;}
 .faq__a p{color:var(--muted);font-size:15px;padding:0 40px 22px 4px;}
+.faq__a a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
 
 /* ============================================================
    14. FOOTER
@@ -2256,6 +2259,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         </button>
         <div class="faq__a" id="faq-a11" role="region" aria-labelledby="faq-q11">
           <p>We're a small studio with no account managers, sales team or office overhead, and we build on fast, simple technology instead of heavy platforms. You pay for design and build time, not layers of people between you and the work.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a12" id="faq-q12">
+          <span>How much does a small business website cost?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a12" role="region" aria-labelledby="faq-q12">
+          <p>At Mace Buildz, a small business website costs $700 to $9,500 at flat, published prices: $700 for a one-page site, $1,400 for a local business site, $2,400 for a lead-generation Growth Site, and $9,500 for a multi-location Regional Business Engine. Online stores are $5,500 and booking sites start at $4,500. Every project starts with a $75 consultation that comes off the build price if you hire us within 30 days. Domain and hosting are paid separately, usually $10 to $15 a year.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a13" id="faq-q13">
+          <span>What does a website need to show up in local Google search?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a13" role="region" aria-labelledby="faq-q13">
+          <p>Five things do most of the work: a site that loads fast on a phone, a separate page for each service you offer, your city and service area in the page titles and headings, the same business name, phone and address as your Google Business Profile, and LocalBusiness schema markup so Google can read your details. Reviews on your Google Business Profile matter a lot too. Our builds handle the on-site parts; reviews and your profile are the parts you grow over time. More on our <a href="services/local-seo-services.html">local SEO services</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false" aria-controls="faq-a14" id="faq-q14">
+          <span>Do you build websites for contractors, plumbers and other home services?</span><span class="faq__ico" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a14" role="region" aria-labelledby="faq-q14">
+          <p>Yes. Contractors and home-service businesses (plumbers, HVAC, electricians, roofers, landscapers, cleaners) are one of our main specialties. Their sites are built around calls and quote requests: a tap-to-call button on every screen, a page for each service and the towns you cover, and a short quote form. The Service Business Engine ($4,000) is made for this, and smaller businesses often start with the Local Business Site ($1,400). See <a href="services/web-design-for-contractors.html">web design for contractors</a>.</p>
         </div>
       </div>
     </div>
