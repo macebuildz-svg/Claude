@@ -48,6 +48,35 @@ function attr(tag, name) {
   return m ? (m[2] ?? m[3]) : null;
 }
 
+// Keys that appear more than once in the same JSON object (JSON.parse silently keeps the last one).
+function duplicateJsonKeys(text) {
+  const dups = new Set();
+  const stack = []; // one entry per open { or [: a Set of keys for objects, null for arrays
+  let i = 0;
+  while (i < text.length) {
+    const c = text[i];
+    if (c === '"') {
+      let j = i + 1;
+      while (j < text.length && text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      const str = text.slice(i + 1, j);
+      let k = j + 1;
+      while (/\s/.test(text[k] || "")) k++;
+      const top = stack[stack.length - 1];
+      if (text[k] === ":" && top) {
+        if (top.has(str)) dups.add(str);
+        top.add(str);
+      }
+      i = j + 1;
+      continue;
+    }
+    if (c === "{") stack.push(new Set());
+    else if (c === "[") stack.push(null);
+    else if (c === "}" || c === "]") stack.pop();
+    i++;
+  }
+  return [...dups];
+}
+
 // Strip HTML comments and <script>/<style> bodies so commented-out markup isn't checked.
 function stripNoise(html) {
   return html
@@ -117,6 +146,28 @@ for (let i = 0; i < files.length; i++) {
   // Images need alt text
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     if (attr(m[0], "alt") === null) err(page, `image without alt text: ${m[0].slice(0, 80)}`);
+  }
+
+  // Structured data (JSON-LD) must parse, with no key twice in one object. Google reports a repeated
+  // key as "Duplicate unique property" (Unparsable structured data) and ignores the whole block.
+  const visibleText = raw.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&");
+  for (const m of raw.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try {
+      data = JSON.parse(m[1]);
+    } catch (e) {
+      err(page, `structured data (JSON-LD) doesn't parse: ${e.message}`);
+      continue;
+    }
+    for (const key of duplicateJsonKeys(m[1])) err(page, `structured data has "${key}" twice in one object (Google: "Duplicate unique property")`);
+    // FAQ rich results only count questions that are also visible on the page.
+    const nodes = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+    for (const n of nodes) {
+      if (n["@type"] !== "FAQPage") continue;
+      for (const q of n.mainEntity || []) {
+        if (q.name && !visibleText.includes(q.name)) warn(page, `FAQ schema question isn't visible on the page: "${q.name}"`);
+      }
+    }
   }
 
   // Links and assets
