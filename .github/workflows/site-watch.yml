@@ -1,0 +1,65 @@
+name: Site Watch
+
+# Every day at 6:40 AM New York time in winter (11:40 UTC; 7:40 AM in summer),
+# checks that macebuildz.com and every client site load, and that their HTTPS
+# certificates are valid and not about to expire (14 days' warning).
+# If something is wrong it opens an issue labelled "site-watch". It updates that
+# issue only when the list of problems changes, so it doesn't nag every day, and
+# closes it once every site passes again. No AI and no secrets.
+on:
+  schedule:
+    - cron: "40 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check the sites
+        id: check
+        run: |
+          set +e
+          node scripts/site-watch.mjs
+          code=$?
+          [ -f site-watch-report.md ] && cat site-watch-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$([ $code -ne 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Open or update the site-watch issue
+        if: steps.check.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create site-watch --color D93F0B --description "Daily Site Watch found a site down or a certificate problem" 2>/dev/null || true
+          touch site-watch-report.md site-watch-problems.txt
+          fp="site-watch:$(sha256sum site-watch-problems.txt | cut -c1-16)"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="$(printf '<!-- %s -->\n%s\n\nLatest run: %s\n\nThis issue is updated only when the list of problems changes, and it closes itself once every site passes.' "$fp" "$(cat site-watch-report.md)" "$run_url")"
+          existing=$(gh issue list --label site-watch --state open --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            gh issue create --title "Site Watch: a site needs attention" --label site-watch --body "$body"
+          elif ! gh issue view "$existing" --json body --jq .body | grep -q "$fp"; then
+            gh issue edit "$existing" --body "$body"
+            gh issue comment "$existing" --body "The problems changed today, and the issue description now has the new report. Run: $run_url"
+          else
+            echo "Same problems as before, so issue #$existing is left as it is."
+          fi
+      - name: Close the site-watch issue when every site passes
+        if: steps.check.outputs.failed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label site-watch --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Every site passed today's check. Closing."
+          done
