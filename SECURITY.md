@@ -3,7 +3,7 @@
 If you find a security problem with macebuildz.com or this repository, please report it privately:
 
 - Use GitHub's **Report a vulnerability** button on this repository's Security tab, or
-- email **macebuildz@gmail.com**.
+- email **founder@macebuildz.com**.
 
 Please don't open a public issue for it, don't test against client websites, and don't access or
 change anyone else's data. We'll reply as soon as we can.

@@ -2,7 +2,8 @@
 
 Business site for Mace Buildz (owner: Malachi H, GitHub `macebuildz-svg`): flat-rate small-business websites
 (from $700, $75 paid consultation), and client case studies. (The Local SEO Bootcamp was retired in Dec 2026; its old URL 301-redirects home.)
-Hosted on Netlify. Contact email on the site: macebuildz@gmail.com.
+Hosted on Netlify. Contact email on the site: founder@macebuildz.com. Netlify form notifications still go to the
+old inbox, macebuildz@gmail.com (set in the Netlify dashboard), so keep that address where the code refers to them.
 
 ## How the owner wants to work
 
