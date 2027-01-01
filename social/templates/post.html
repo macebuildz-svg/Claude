@@ -103,7 +103,7 @@ h1{font-family:var(--display);font-weight:700;font-size:calc(var(--h1) * var(--k
 .price{display:flex;align-items:baseline;gap:.14em;font-family:var(--display);font-weight:700;line-height:.86}
 .amt{font-size:calc(var(--price) * var(--k));letter-spacing:-.045em;background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em .06em 0}
 .per{font-size:calc(var(--price) * .23 * var(--k));color:var(--muted);font-weight:600;letter-spacing:-.01em}
-.note{font-size:calc(var(--small) * .92 * var(--k));color:var(--muted);font-weight:500;line-height:1.4;padding:.8em 1.05em;border-radius:18px;background:var(--card);border:1.5px solid var(--card-ring);box-shadow:inset 0 1px 0 var(--card-edge)}
+.note{font-size:calc(var(--small) * .92 * var(--k));color:var(--muted);font-weight:500;line-height:1.4;text-wrap:balance;padding:.8em 1.05em;border-radius:18px;background:var(--card);border:1.5px solid var(--card-ring);box-shadow:inset 0 1px 0 var(--card-edge)}
 .note strong{color:var(--ink);font-weight:700}
 
 /* statement */
@@ -118,6 +118,7 @@ h1{font-family:var(--display);font-weight:700;font-size:calc(var(--h1) * var(--k
 .rings i:nth-child(2){width:calc(var(--pw) * 1.55);height:calc(var(--pw) * 1.55);border-color:rgba(79,70,229,.20)}
 .rings i:nth-child(3){width:calc(var(--pw) * 1.95);height:calc(var(--pw) * 1.95);border-color:rgba(14,116,144,.14)}
 .theme-dark .rings i{border-color:rgba(165,180,252,.22)}
+.theme-dark .rings i:nth-child(3){border-color:rgba(165,180,252,.09)}
 .phone{position:relative;font-size:var(--pf);width:18.75em;height:38.5em;border-radius:2.9em;padding:.62em;background:linear-gradient(160deg,#1F2A44,#0B1020 55%);
   box-shadow:0 2.4em 4em -1.6em rgba(30,27,75,.55),0 0 0 .09em rgba(255,255,255,.12) inset;transform:rotate(-4deg)}
 .phone::before{content:"";position:absolute;top:1.15em;left:50%;width:5.2em;height:1.35em;border-radius:1em;background:#0B1020;transform:translateX(-50%);z-index:3}
@@ -134,9 +135,9 @@ h1{font-family:var(--display);font-weight:700;font-size:calc(var(--h1) * var(--k
 .s-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:1em .9em 0}
 .s-grid span{font-size:.7em;font-weight:600;padding:.85em .8em;border-radius:.9em;background:#F1F5F9;border:.09em solid #E2E8F0;display:flex;align-items:center;gap:.5em}
 .s-grid span::before{content:"";width:.7em;height:.7em;border-radius:.25em;background:linear-gradient(135deg,#38BDF8,#2563EB);flex:none}
-.s-stars{display:flex;align-items:center;gap:.5em;margin:1em 1.1em 0;font-size:.72em;font-weight:600;color:#475569}
+.s-stars{display:flex;align-items:center;gap:.5em;margin:.8em 1.1em 0;font-size:.72em;font-weight:600;color:#475569}
 .s-stars svg{width:5.6em;height:1.1em}
-.s-area{margin:1em .9em 0;padding:.9em 1em;border-radius:1em;background:linear-gradient(135deg,#EFF6FF,#ECFEFF);border:.09em solid #DBEAFE;display:flex;align-items:center;gap:.7em}
+.s-area{margin:.6em .9em 0;padding:.65em 1em;border-radius:1em;background:linear-gradient(135deg,#EFF6FF,#ECFEFF);border:.09em solid #DBEAFE;display:flex;align-items:center;gap:.7em}
 .s-area svg{width:1.5em;height:1.5em;flex:none;fill:none;stroke:#2563EB;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .s-area b{display:block;font-size:.72em;font-weight:700}
 .s-area span{display:block;font-size:.62em;color:#475569;margin-top:.15em}
@@ -187,6 +188,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function rich(s){return esc(s||"").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,'<span class="g">$1</span>');}
 const LOGO='<span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8.5 23V9.5l7.5 7.5 7.5-7.5V23"/><circle cx="16" cy="17" r="2.3"/></svg></span>';
 const PHONE_ICON='<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const EYE_ICON='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const STAR='<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>';
 const STARS='<svg viewBox="0 0 120 24" fill="#F59E0B">'+[0,1,2,3,4].map(i=>`<g transform="translate(${i*24} 0)">${STAR}</g>`).join("")+'</svg>';
 
@@ -204,7 +206,7 @@ function visual(spec){
         <div class="s-area"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>${esc(p.areaTitle||"Serving Tulsa + 25 miles")}</b><span>${esc(p.areaText||"Broken Arrow · Owasso · Jenks")}</span></div></div>
         <div class="s-call">${PHONE_ICON}<span>Call now</span></div>
       </div>
-      ${p.toast===false?"":`<div class="toast"><span class="t-ic">${PHONE_ICON}</span><span><b>${esc(p.toastTitle||"Incoming call")}</b><em>${esc(p.toastText||"New customer · water heater")}</em></span></div>`}
+      ${p.toast===false?"":`<div class="toast"><span class="t-ic">${p.toastIcon==="eye"?EYE_ICON:PHONE_ICON}</span><span><b>${esc(p.toastTitle||"Incoming call")}</b><em>${esc(p.toastText||"New customer · water heater")}</em></span></div>`}
       </div>
     </div>`;
   }
@@ -213,7 +215,7 @@ function visual(spec){
     return `<div class="visual v-care"><div class="status">
       ${c.badge?`<span class="badge">${esc(c.badge)}</span>`:""}
       <div class="st-head"><i class="live"></i><span>${esc(c.site||"yourbusiness.com")}</span><em>${esc(c.state||"Online")}</em></div>
-      <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="area" d="M0 62 C30 58 45 64 70 52 S115 46 140 40 S190 44 215 30 S265 24 300 14 L300 80 L0 80Z"/><path d="M0 62 C30 58 45 64 70 52 S115 46 140 40 S190 44 215 30 S265 24 300 14"/></svg>
+      ${c.chart===false?"":`<svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="area" d="M0 62 C30 58 45 64 70 52 S115 46 140 40 S190 44 215 30 S265 24 300 14 L300 80 L0 80Z"/><path d="M0 62 C30 58 45 64 70 52 S115 46 140 40 S190 44 215 30 S265 24 300 14"/></svg>`}
       <ul class="st-rows">${(spec.checks||[]).map(x=>`<li>${rich(x)}</li>`).join("")}</ul>
     </div></div>`;
   }

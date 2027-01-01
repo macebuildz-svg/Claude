@@ -1,0 +1,81 @@
+{
+  "week": "2027-01-04",
+  "timezone": "America/New_York",
+  "posts": [
+    {
+      "id": "01-google-reviews",
+      "publish": "2027-01-04T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "list",
+        "theme": "dark",
+        "pill": "Reviews tip",
+        "title": "3 simple ways to get *more Google reviews*",
+        "items": [
+          { "title": "Ask the day the job is done", "text": "The work is fresh and the customer is happy. Don’t wait a month." },
+          { "title": "Send the direct link", "text": "Copy the review link from your Google profile and text it. One tap, no searching." },
+          { "title": "Reply to every review", "text": "Good or bad, a short and polite reply shows new customers you care." }
+        ],
+        "footer": "Free to do · Start with today’s job"
+      },
+      "alt": "Mace Buildz reviews tip: 3 simple ways to get more Google reviews. 1, ask the day the job is done. 2, send the direct review link from your Google profile. 3, reply to every review, good or bad, with a short and polite reply.",
+      "text": "3 simple ways to get more Google reviews this year:\n\n1. Ask the day the job is done. The work is fresh and the customer is happy. Don't wait a month.\n\n2. Send the direct link. Copy the review link from your Google Business Profile and text it to them. One tap, no searching.\n\n3. Reply to every review. Good or bad, a short and polite reply shows new customers you care.\n\nOne thing to skip: paying or giving discounts for reviews. Google doesn't allow it.\n\nNeed a website to show those reviews off? We build them for small businesses anywhere in the US. macebuildz.com/start.html"
+    },
+    {
+      "id": "02-growth-site",
+      "publish": "2027-01-06T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "price",
+        "theme": "light",
+        "pill": "The Growth Site",
+        "eyebrow": "Outgrown your one-page site?",
+        "title": "Five pages, *one flat price.*",
+        "price": "$2,400",
+        "per": "flat",
+        "checks": ["Five custom pages", "Blog, ready to post", "Google profile setup"],
+        "note": "**Live in 7 to 10 days** once we have your content, with two rounds of revisions.",
+        "footer": "You own the code and the domain",
+        "visual": "care",
+        "care": { "site": "Growth Site", "state": "Included", "chart": false }
+      },
+      "alt": "Mace Buildz offer graphic: Outgrown your one-page site? Five pages, one flat price. The Growth Site is $2,400 flat, with five custom pages, a blog ready to post and Google profile setup. Live in 7 to 10 days once we have your content, with two rounds of revisions.",
+      "text": "Outgrown your one-page website? The Growth Site is $2,400, one flat price agreed before we start.\n\nWhat you get:\n\n• Five custom pages: Home, About, Services, Reviews and Contact\n• A blog, ready to post\n• Google Business Profile setup\n• Click-to-call on phones and local SEO for your city\n• Two rounds of revisions\n\nDelivery is 7 to 10 days once we have your content, and you own the code and the domain.\n\nIt starts with a $75 consultation, which comes off the price if you hire us within 30 days. We work with businesses anywhere in the US. Start at macebuildz.com/start.html"
+    },
+    {
+      "id": "03-preview-link",
+      "publish": "2027-01-08T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "headline",
+        "theme": "dark",
+        "pill": "How we work",
+        "eyebrow": "No big reveal, no surprises",
+        "title": "See your site *before it’s done.*",
+        "lead": "Partway through every build, you get a live preview link. Open it on your phone and tell us what to change.",
+        "chips": ["Live preview link", "Revisions included", "100% remote"],
+        "footer": "Flat prices · Anywhere in the US",
+        "visual": "phone",
+        "phone": {
+          "brand": "NORTHFIELD HVAC",
+          "tag": "Heating & air · Boise, ID",
+          "headline": "No heat? We’re on the way.",
+          "sub": "Clear prices. Clean work.",
+          "button": "Book a visit",
+          "services": ["Furnaces", "Heat pumps", "Tune-ups", "Air quality"],
+          "stars": "Trusted by neighbors",
+          "areaTitle": "Serving Boise + 20 miles",
+          "areaText": "Meridian · Nampa · Eagle",
+          "toastIcon": "eye",
+          "toastTitle": "Your preview is ready",
+          "toastText": "Tap to take a look"
+        }
+      },
+      "alt": "Mace Buildz graphic: See your site before it's done. Partway through every build, you get a live preview link to open on your phone. Revisions included, 100% remote. Beside it, a phone shows a sample website for a made-up heating company.",
+      "text": "Hiring someone to build your website shouldn't mean waiting weeks for a big reveal.\n\nPartway through every Mace Buildz project, you get a live preview link. Open it on your phone, click around and tell us what you'd change. Every build includes at least one round of revisions, so your notes go in before launch.\n\nYou talk directly to the person building your site, by call, video or email. It's all remote, so it works the same wherever you are in the US.\n\nWhen it goes live, the code and the domain are yours.\n\nTell us about your business: macebuildz.com/start.html"
+    }
+  ]
+}

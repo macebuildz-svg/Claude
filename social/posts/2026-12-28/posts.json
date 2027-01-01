@@ -1,0 +1,66 @@
+{
+  "week": "2026-12-28",
+  "timezone": "America/New_York",
+  "posts": [
+    {
+      "id": "01-google-profile-checkup",
+      "publish": "2026-12-28T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "list",
+        "theme": "light",
+        "pill": "Google profile tip",
+        "title": "3 Google profile fixes *before New Year’s*",
+        "items": [
+          { "title": "Set your holiday hours", "text": "Add special hours for Dec 31 and Jan 1, so nobody drives to a locked door." },
+          { "title": "Add fresh photos", "text": "Your latest jobs, your team, your truck or storefront. Real beats stock." },
+          { "title": "Test your phone and website links", "text": "Tap both from your own phone. Fix anything old, slow or broken." }
+        ],
+        "footer": "Free to do · No web designer needed"
+      },
+      "alt": "Mace Buildz Google profile tip: 3 Google profile fixes before New Year's. 1, set your holiday hours for December 31 and January 1. 2, add fresh photos of your latest jobs, team, truck or storefront. 3, test your phone and website links from your own phone.",
+      "text": "3 quick fixes for your Google Business Profile before New Year's:\n\n1. Set your holiday hours. Add special hours for December 31 and January 1, so nobody drives to a locked door.\n\n2. Add fresh photos. Your latest jobs, your team, your truck or storefront. Real photos beat stock photos.\n\n3. Test your phone and website links. Tap both from your own phone and fix anything old, slow or broken.\n\nAll three are free, and you can do them yourself from your phone.\n\nIf the website link is the part that needs work, that's what we do, for small businesses anywhere in the US. macebuildz.com"
+    },
+    {
+      "id": "02-consultation",
+      "publish": "2026-12-30T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "price",
+        "theme": "dark",
+        "pill": "How we start",
+        "eyebrow": "New website in the new year?",
+        "title": "Start with *a clear plan.*",
+        "price": "$75",
+        "per": "consultation",
+        "checks": ["By video or phone", "Written scope and price", "Yours to keep"],
+        "note": "**It comes off your build:** hire us within 30 days and the full $75 is credited to your price.",
+        "footer": "Flat prices · Anywhere in the US",
+        "visual": "care",
+        "care": { "site": "Your project", "state": "Scoped", "chart": false }
+      },
+      "alt": "Mace Buildz offer graphic: New website in the new year? Start with a clear plan. $75 consultation by video or phone, with a written scope and price that are yours to keep. Hire us within 30 days and the full $75 is credited to your build price.",
+      "text": "Thinking about a new website in the new year? Start with a clear plan.\n\nEvery Mace Buildz project begins with a $75 consultation by video or phone. We go over your business and what the site needs to do, and you get a written scope and price.\n\nHire us within 30 days and the full $75 comes off your build. If you don't move forward, the fee is non-refundable, but the written scope and price are yours to keep.\n\nNo office visit needed. We work with small businesses anywhere in the US. Start at macebuildz.com/start.html"
+    },
+    {
+      "id": "03-happy-new-year",
+      "publish": "2027-01-01T12:20:00",
+      "networks": ["gmb"],
+      "formats": ["landscape", "portrait"],
+      "design": {
+        "layout": "statement",
+        "theme": "light",
+        "pill": "Happy New Year",
+        "eyebrow": "January 1, 2027",
+        "title": "Here’s to *your best year yet.*",
+        "lead": "To everyone who opens early, stays late and answers the phone on the first ring: happy New Year.",
+        "byline": "Mace · Mace Buildz",
+        "footer": "Happy 2027"
+      },
+      "alt": "Mace Buildz New Year graphic: Here's to your best year yet. To everyone who opens early, stays late and answers the phone on the first ring: happy New Year.",
+      "text": "Happy New Year from Mace Buildz.\n\nThis one is for the people who open early, stay late and answer the phone on the first ring. The plumbers, the cleaners, the drivers, the clinic staff, the shop owners. You keep your neighborhoods running, and most days nobody stops to say thank you. So, thank you.\n\nTake today slow if you can. Eat something good, call someone you love and let the to-do list wait until tomorrow.\n\nHere's to a healthy, busy and happy 2027, wherever in the country you're building something of your own.\n\nMace"
+    }
+  ]
+}

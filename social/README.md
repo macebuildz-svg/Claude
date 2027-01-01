@@ -25,9 +25,9 @@ the others with the portrait image.
 
 | Layout | Use it for | Extra fields |
 | --- | --- | --- |
-| `headline` | a big promise or announcement | `lead`, `chips`, optional `visual: "phone"` |
+| `headline` | a big promise or announcement | `lead`, `chips`, optional `visual: "phone"` (`phone.toastIcon: "eye"` swaps the phone icon in the pop-up) |
 | `list` | tips, checklists, "3 things" | `items: [{title, text}]` (3 is best, 4 at most) |
-| `price` | one service and its price | `price`, `per`, `note`, optional `visual: "care"` with `checks` |
+| `price` | one service and its price | `price`, `per`, `note`, optional `visual: "care"` with `checks` (`care.chart: false` hides the graph) |
 | `statement` | a short, punchy line | `lead`, `byline` |
 
 Every layout takes `pill` (top-right label), `eyebrow`, `title` and `footer`. In any text,
